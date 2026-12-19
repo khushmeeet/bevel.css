@@ -91,10 +91,10 @@
     --bv-color-focus: #1A5AE0;
 
     /* Navbar: a light bar, white at the top, with a hairline under it.
-       The current link is a raised chip in it. */
+       The current link sinks into it, as a pressed button does. */
     --bv-color-navbar: #FAF8F4;
     --bv-color-navbar-top: #FFFFFF;
-    --bv-color-navbar-current: #F7F4EE;
+    --bv-color-navbar-current: #EBE5DB;
     --bv-color-navbar-link: #726B61;
     --bv-color-navbar-link-active: #26221D;
     --bv-color-navbar-focus: #1A5AE0;
@@ -185,7 +185,7 @@
     --bv-shadow-field: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
     --bv-shadow-track: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
     --bv-shadow-navbar: 0 1px 0 #E6E0D6;
-    --bv-shadow-navbar-current: inset 0 1px 0 #FFFFFF, 0 1px 1px rgba(var(--bv-shadow-rgb), calc(0.08 * var(--bv-lift)));
+    --bv-shadow-navbar-current: inset 0 2px 4px rgba(var(--bv-shadow-rgb), 0.2);
 
     /* Motion: a press takes 80ms, a change of state 150ms. */
     --bv-duration-fast: 80ms;
@@ -230,7 +230,7 @@
 
       --bv-color-navbar: #1F1C19;
       --bv-color-navbar-top: #27231F;
-      --bv-color-navbar-current: #2B2723;
+      --bv-color-navbar-current: #161411;
       --bv-color-navbar-link: #A39B8E;
       --bv-color-navbar-link-active: #ECE6DC;
       --bv-color-navbar-focus: #79A8F7;
@@ -279,7 +279,7 @@
       --bv-shadow-field: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
       --bv-shadow-track: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
       --bv-shadow-navbar: 0 1px 0 #34302A;
-      --bv-shadow-navbar-current: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, calc(0.4 * var(--bv-lift)));
+      --bv-shadow-navbar-current: inset 0 2px 6px rgba(0, 0, 0, 0.5);
     }
   }
 
@@ -316,7 +316,7 @@
 
     --bv-color-navbar: #1F1C19;
     --bv-color-navbar-top: #27231F;
-    --bv-color-navbar-current: #2B2723;
+    --bv-color-navbar-current: #161411;
     --bv-color-navbar-link: #A39B8E;
     --bv-color-navbar-link-active: #ECE6DC;
     --bv-color-navbar-focus: #79A8F7;
@@ -365,7 +365,7 @@
     --bv-shadow-field: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
     --bv-shadow-track: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
     --bv-shadow-navbar: 0 1px 0 #34302A;
-    --bv-shadow-navbar-current: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, calc(0.4 * var(--bv-lift)));
+    --bv-shadow-navbar-current: inset 0 2px 6px rgba(0, 0, 0, 0.5);
   }
 
   /* A forced scheme turns native parts such as select arrows to match. */
@@ -896,19 +896,16 @@
   }
 
   /* A button in a nav, such as a light and dark switch, looks like a link.
-     Each is a 28px item, centered in the 40px bar, with room around it for
-     the current page's chip. */
+     Each fills the 40px bar from top to bottom, as in 0.6.0, so the current
+     page's tab runs the bar's full height. */
   .nav > :where(a, button:not([hidden])) {
     display: block;
-    padding: 0.25rem 0.625rem;
-    margin-block: 0.375rem;
+    padding: 0.6875rem 0.625rem;
     font-size: 0.8125rem;
     line-height: 1.125rem;
     color: var(--bv-color-navbar-link);
     text-decoration: none;
     white-space: nowrap;
-    border: 1px solid transparent;
-    border-radius: var(--bv-radius);
     transition: color var(--bv-duration) var(--bv-ease);
   }
 
@@ -934,14 +931,13 @@
     }
   }
 
-  /* The current page is a raised chip in the bar, with darker, bolder
-     text, so it doesn't rely on color alone. A hovered link darkens too. */
+  /* The current page sinks into the bar, as a pressed button does: a
+     darker tab the bar's full height, with a shadow inside its top edge.
+     Its text takes the stronger link color, and the tab's shape marks it
+     too, so it doesn't rely on color. A hovered link takes that color. */
   .nav > :where(a):is(.active, [aria-current="page"]) {
-    font-weight: 600;
     color: var(--bv-color-navbar-link-active);
     background-color: var(--bv-color-navbar-current);
-    background-image: linear-gradient(var(--bv-color-button-top), var(--bv-color-navbar-current));
-    border-color: var(--bv-color-button-border);
     box-shadow: var(--bv-shadow-navbar-current);
   }
 

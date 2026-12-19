@@ -165,7 +165,7 @@
         <li><span data-swatch style="background-color: var(--bv-color-code-bg)"></span><code>--bv-color-code-bg</code></li>
       </ul>
       <h2>Depth</h2>
-      <p>Depth means you can press it. Buttons, pagination links and the current navbar link are raised: a white line along their top inside edge and a 1px shadow under them. Fields and progress tracks are sunk. Pressed controls sink further and move down 1px. Content &mdash; tables, alerts, labels, wells, the hero unit &mdash; is flat, drawn with hairlines only. Dark mode has deeper shadows.</p>
+      <p>Depth means you can press it. Buttons and pagination links are raised: a white line along their top inside edge and a 1px shadow under them. Fields, progress tracks and the current navbar link are sunk. Pressed controls sink further and move down 1px. Content &mdash; tables, alerts, labels, wells, the hero unit &mdash; is flat, drawn with hairlines only. Dark mode has deeper shadows.</p>
       <div class="table-scroll" role="region" aria-label="Depth tokens" tabindex="0">
       <table class="table table-condensed" id="depth-tokens">
         <thead>
@@ -181,7 +181,7 @@
           <tr><td><code>--bv-shadow-field</code></td><td>Text fields, selects and textareas: sunk</td></tr>
           <tr><td><code>--bv-shadow-track</code></td><td>Progress tracks: sunk</td></tr>
           <tr><td><code>--bv-shadow-navbar</code></td><td>The hairline under the navbar</td></tr>
-          <tr><td><code>--bv-shadow-navbar-current</code></td><td>The current navbar link&rsquo;s raised chip</td></tr>
+          <tr><td><code>--bv-shadow-navbar-current</code></td><td>The current navbar link&rsquo;s sunken tab</td></tr>
         </tbody>
       </table>
       </div>
@@ -302,7 +302,7 @@ abcdefghijklmnopqrstuvwxyz
       <div class="page-header">
         <h1>Navbar</h1>
       </div>
-      <p>Links on the left, the brand on the right. Mark the current page with <code>aria-current="page"</code> (as in the bar at the top of this page) or <code>.active</code> (below); it becomes a raised chip in the bar, with darker, bolder text. Below 768px the links wrap onto more rows and the divider hides.</p>
+      <p>Links on the left, the brand on the right. Mark the current page with <code>aria-current="page"</code> (as in the bar at the top of this page) or <code>.active</code> (below); it sinks into the bar as a darker tab, with darker text. Below 768px the links wrap onto more rows and the divider hides.</p>
       <p>Add <code>.navbar-sticky</code> to keep the bar at the top while the page scrolls under it, as the bar on this page does. Below 768px it scrolls away with the page.</p>
       <p>Put a <code>.skip-link</code> first in the page, pointing at <code>&lt;main id="main"&gt;</code>. It stays off-screen until it takes keyboard focus, so keyboard users can jump past the navbar: press Tab at the top of this page to see it.</p>
 

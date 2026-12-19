@@ -159,7 +159,7 @@ Warm greys on a white page, one blue for everything you can press or follow, and
 | `--bv-color-danger-hover` | #A62B1B | #AA3427 | Bottom of a hovered danger button's face | 7.0:1 / 6.5:1 |
 | `--bv-color-danger-active` | #93241A | #8F2B20 | A danger button's edge |  |
 | `--bv-color-on-accent` | #FFFFFF | #FFFFFF | Text on primary and danger buttons and the current page in pagination |  |
-| `--bv-color-button-top` | #FFFFFF | #36312B | Top of a default button's face, and of pagination links and the current navbar chip |  |
+| `--bv-color-button-top` | #FFFFFF | #36312B | Top of a default button's face, and of pagination links |  |
 | `--bv-color-button` | #F7F4EE | #2B2723 | Bottom of a default button's face | 14.4:1 / 11.9:1 for text |
 | `--bv-color-button-hover` | #EFEAE1 | #322D28 | Bottom of a hovered default button's face | 13.2:1 / 11.0:1 |
 | `--bv-color-button-active` | #EDE8DF | #211E1A | Pressed default button, flat | 12.9:1 / 13.4:1 |
@@ -174,9 +174,9 @@ White text on a colored button is measured from the tops of the letters, about a
 | --- | --- | --- | --- | --- |
 | `--bv-color-navbar-top` | #FFFFFF | #27231F | Top of the bar's gradient |  |
 | `--bv-color-navbar` | #FAF8F4 | #1F1C19 | Bottom of the gradient; flat fallback |  |
-| `--bv-color-navbar-current` | #F7F4EE | #2B2723 | Bottom of the current link's raised chip |  |
+| `--bv-color-navbar-current` | #EBE5DB | #161411 | The current link's sunken tab |  |
 | `--bv-color-navbar-link` | #726B61 | #A39B8E | Links | 5.1:1 / 5.9:1 at the bar's midpoint |
-| `--bv-color-navbar-link-active` | #26221D | #ECE6DC | Hovered and current links | 15.0:1 / 11.2:1 on the chip |
+| `--bv-color-navbar-link-active` | #26221D | #ECE6DC | Hovered and current links | 12.6:1 / 14.8:1 on the tab |
 | `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.5:1 / 7.1:1 against the bar |
 | `--bv-color-brand` | #26221D | #ECE6DC | Brand | 15.3:1 / 13.2:1 |
 
@@ -256,7 +256,7 @@ The design language's sizes are 11, 12, 13, 14, 15, 20 and 28px. bevel keeps the
 | Heading subtitle | `h3 small` | 13px (0.8125rem) | 1 | 400 | `--bv-color-muted` |
 | Field label, legend | `label`, `legend` | 14px (0.875rem) | 20px (1.25rem) | 500 | `--bv-color-text` |
 | Button | `.btn` | 13px (0.8125rem); 12px small, 14px large | 18px; 20px large | 600 | per variant |
-| Navbar link | `.nav > a` | 13px (0.8125rem) | 18px | 400; 600 when current | `--bv-color-navbar-link` |
+| Navbar link | `.nav > a` | 13px (0.8125rem) | 18px | 400 | `--bv-color-navbar-link` |
 | Column head | `.table thead th` | 11px (0.6875rem) | 20px (1.25rem) | 700, uppercase, 0.08em | `--bv-color-muted` |
 | Label, badge | `.label`, `.badge` | 11px (0.6875rem) | 16px | 600 | per variant |
 | Stat label | `.stats dt` | 11px (0.6875rem) | 20px (1.25rem) | 700, uppercase, 0.1em | `--bv-color-muted` |
@@ -302,11 +302,11 @@ Depth means you can press it. Controls are raised or sunk; content is flat, draw
 | Token | Value | Used for |
 | --- | --- | --- |
 | `--bv-radius-sm` | 5px | Labels, inline code |
-| `--bv-radius` | 7px | Buttons, fields, add-ons, button groups, alerts, bordered tables, `pre`, the ends of a pagination strip, navbar links, form actions bar, skip link |
+| `--bv-radius` | 7px | Buttons, fields, add-ons, button groups, alerts, bordered tables, `pre`, the ends of a pagination strip, form actions bar, skip link |
 | `--bv-radius-lg` | 9px | Large buttons, hero unit, wells |
 | `--bv-radius-pill` | 999px | Badges, progress tracks |
 
-Every border is 1px, and solid except the dashed edge of an empty well. The navbar has no radius.
+Every border is 1px, and solid except the dashed edge of an empty well. The navbar and its links have no radius.
 
 ### Shadows
 
@@ -321,7 +321,7 @@ Raised controls have a white line along their top inside edge and a 1px shadow u
 | `--bv-shadow-field` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Text fields, selects, textareas |
 | `--bv-shadow-track` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Progress track |
 | `--bv-shadow-navbar` | 0 1px 0 #E6E0D6 | The hairline under the navbar, a shadow so the bar stays 40px |
-| `--bv-shadow-navbar-current` | as `--bv-shadow-button` | The current navbar link's chip |
+| `--bv-shadow-navbar-current` | inset 0 2px 4px rgba(80,55,20,.2) | The current navbar link's sunken tab; dark: inset 0 2px 6px rgba(0,0,0,.5) |
 
 - A button's face is a gradient from its `-top` color to its fill, under its own shadow. Hover changes the bottom color; pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
 - Wells, alerts, labels, badges, tables and the hero unit have no shadow.
@@ -410,9 +410,9 @@ A light bar across the top: 40px tall, white at the top, with a hairline under i
 | --- | --- |
 | Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a 1px hairline under it, drawn as a shadow so the bar stays 40px; no radius; full viewport width |
 | Row (`.navbar .container`) | Flex, wraps, items stretch to full bar height |
-| Link (`.nav > a`) | 13px on an 18px line; padding 4px 10px with a 1px transparent border, so it's a 28px item; 6px above and below, centering it in the bar; radius 7px; `--bv-color-navbar-link`; no underline; never wraps |
+| Link (`.nav > a`) | 13px on an 18px line; padding 11px 10px, so it fills the 40px bar from top to bottom, as in 0.6.0; no radius; `--bv-color-navbar-link`; no underline; never wraps |
 | Link, hover | `--bv-color-navbar-link-active` over 150ms; background unchanged; only on pointers that hover |
-| Link, current (`.active` or `aria-current="page"`) | A raised chip: weight 600 in `--bv-color-navbar-link-active`, on a face from `--bv-color-button-top` to `--bv-color-navbar-current`, with a `--bv-color-button-border` edge and `--bv-shadow-navbar-current`. Its shape, weight and darker text mark it, so it doesn't rely on color |
+| Link, current (`.active` or `aria-current="page"`) | Sinks into the bar, as in 0.6.0: a tab the bar's full height, filled with `--bv-color-navbar-current` under `--bv-shadow-navbar-current`, a shade inside its top edge; text in `--bv-color-navbar-link-active`. The tab's shape and the stronger text mark it, so it doesn't rely on color |
 | Button (`.nav > button`) | Looks like a link, for an action in the bar such as a light and dark switch: the link's type, padding and colors, no border or fill, `cursor: pointer`. Its content is centered in the bar with a 5px gap, so an icon on its own sits in the middle; name an icon-only button with a `.visually-hidden` span. A `hidden` button stays hidden |
 | Link and brand, focus | 2px `--bv-color-navbar-focus` outline with `outline-offset: -2px`, so it stays inside the bar and shows on it |
 | Divider (`.divider-vertical`) | 1px wide, margin 12px 9px; `--bv-color-field-border`, a hairline; hidden below 768px |
@@ -430,11 +430,11 @@ bevel targets WCAG 2.2 AA in light and dark, with the documented exceptions belo
 - **Focus:** every interactive element shows a visible indicator through `:focus-visible`: a 2px `--bv-color-focus` outline, 1px out, at 3:1 or more against everything it crosses; inside the navbar, `--bv-color-navbar-focus`, inset. A text field shows the same ring whenever it has focus, by mouse or keyboard, in `--bv-color-error-border` when it's in error. `outline: none` is never used without a replacement.
 - **Bypass:** a `.skip-link` first in the page lets keyboard users jump past the navbar.
 - **Keyboard:** bevel uses only native elements and no JavaScript, so keyboard behavior is the browser's own.
-- **Target size:** the smallest control is 30px tall (buttons, fields), above WCAG 2.2's 24×24px minimum, and 40px on a touch screen (`pointer: coarse`). Stacked checkboxes and radios sit 26px apart. Navbar links are 28px items in a 40px bar.
+- **Target size:** the smallest control is 30px tall (buttons, fields), above WCAG 2.2's 24×24px minimum, and 40px on a touch screen (`pointer: coarse`). Stacked checkboxes and radios sit 26px apart. Navbar links fill the 40px bar.
 - **Zoom and reflow:** type is in `rem`, so browser font settings apply. Pages reflow with no horizontal scrolling at 320px width and at 200% zoom, except inside `.table-scroll`.
 - **Motion:** `prefers-reduced-motion` is honored as described under *Motion*.
 - **State hooks:** `aria-current`, `aria-pressed`, `aria-disabled` and `aria-invalid` style components directly, so the accessible markup is also the styled markup. Error help is tied to its field with `aria-describedby`.
-- **Color is never the only signal:** labels carry words, badges carry numbers, errors carry text, links carry an underline, a pressed button and the current page in a pagination strip sink in, and the current navbar link is a raised chip in bolder, darker text.
+- **Color is never the only signal:** labels carry words, badges carry numbers, errors carry text, links carry an underline, a pressed button and the current page in a pagination strip sink in, and the current navbar link is a sunken tab in the stronger link color.
 - **Hidden text:** `.visually-hidden` gives a field a real `<label>`, or an icon-only button its words, without showing them. Prefer it to `aria-label`, so the name is translated with the page.
 
 ### Exceptions

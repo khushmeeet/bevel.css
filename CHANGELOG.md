@@ -19,7 +19,7 @@ A new look on the same classes: warm greys on a white page, one blue, and depth 
 - **Breaking:** radii are 5px, 7px and 9px, up from 3px, 4px and 6px; badges are fully round.
 - Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised the same way.
 - Content is flat, drawn with hairlines only: wells, alerts, labels, badges and the hero unit lose their shadows and emboss, and the hero unit gains a hairline edge. Tables lose row hover; `.table-striped` keeps a faint warm band. The `hr` is a single hairline.
-- **Breaking:** the navbar is a light bar, white at the top, with a hairline under it, in place of the graphite bar. Links are 13px muted; the current one is a raised chip with darker, bolder text. The brand is 13px bold with 0.14em tracking.
+- **Breaking:** the navbar is a light bar, white at the top, with a hairline under it, in place of the graphite bar. Links are 13px muted; the current one still sinks into the bar as a tab its full height, now a warm grey shade with darker text. The brand is 13px bold with 0.14em tracking.
 - Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px.
 - Progress tracks are round-ended and sunk; bars are flat with a lighter start, in place of the gloss.
 - Transitions: a press takes 80ms and a change of state 150ms, eased.
