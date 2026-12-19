@@ -2,6 +2,32 @@
 
 Each release ships as `bevel-<version>.css`. Before 1.0, breaking changes ship in minor versions and are flagged here.
 
+## [0.7.0] - 2026-12-19
+
+A new look on the same classes: warm greys on a white page, one blue, and depth only on what you can press. Class names, markup, layers and layout are unchanged, so an app upgrades by swapping the file. Every component is redrawn, so check each app after upgrading.
+
+### Added
+
+- `--bv-lift` scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength.
+- Tokens: `--bv-color-text-soft` (the lead and hero text), `--bv-color-field-border` (field, add-on and empty-well edges), `--bv-color-button-top`, `--bv-color-primary-top` and `--bv-color-danger-top` (the top of each button face), `--bv-shadow-rgb` (the warm brown shadows are drawn in) and `--bv-shadow-pressed-accent`.
+- On a touch screen (`pointer: coarse`), buttons and single-line fields grow to 40px.
+
+### Changed
+
+- **Breaking:** the palette is warm greys: text #26221D, muted #726B61, the page #FFFFFF, wells and the hero #F7F3ED, hairlines #ECE7DE. The one blue is #1A5AE0 for links, primary buttons and focus; danger is #B5301E. Every text pair still reaches 4.5:1, in light and dark. Dark mode takes the same warm cast.
+- **Breaking:** type is the system's own interface font (`system-ui`) in place of Helvetica Neue, still 14px on a 20px line. `h1` is 28px, an `h2` section label 11px and muted, the lead and hero text 15px on a 24px line, stat figures 28px.
+- **Breaking:** radii are 5px, 7px and 9px, up from 3px, 4px and 6px; badges are fully round.
+- Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised the same way.
+- Content is flat, drawn with hairlines only: wells, alerts, labels, badges and the hero unit lose their shadows and emboss, and the hero unit gains a hairline edge. Tables lose row hover; `.table-striped` keeps a faint warm band. The `hr` is a single hairline.
+- **Breaking:** the navbar is a light warm bar, #F7F3EC to #EFEAE1, a step darker than the page, with a hairline under it, in place of the graphite bar. Links are 13px muted; the current one still sinks into the bar as a tab its full height, now a warm grey shade with darker text. The brand is 13px bold with 0.14em tracking.
+- Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px.
+- Progress tracks are round-ended and sunk; bars are flat with a lighter start, in place of the gloss.
+- Transitions: a press takes 80ms and a change of state 150ms, eased.
+
+### Removed
+
+- **Breaking:** the tokens for the gloss, emboss and glow, and the shadows of flat things: `--bv-sheen`, `--bv-sheen-accent`, `--bv-emboss`, `--bv-emboss-dark`, `--bv-glow`, `--bv-color-etch`, `--bv-shadow-raised`, `--bv-shadow-focus`, `--bv-shadow-focus-error`, `--bv-shadow-well`, `--bv-shadow-label` and `--bv-duration-slow`. An app that sets or reads one should drop it.
+
 ## [0.6.0] - 2026-10-18
 
 Dark mode is lighter, the navbar stands apart from the page in light and dark, and a page can pick its scheme.

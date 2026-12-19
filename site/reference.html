@@ -37,12 +37,12 @@
     <!-- Contents ======================================================== -->
     <section class="section" id="contents">
       <div class="page-header">
-        <h1>Reference <small>bevel.css 0.6.0</small></h1>
+        <h1>Reference <small>bevel.css 0.7.0</small></h1>
       </div>
       <p class="lead">Every class, variant and state, with the markup to copy.</p>
       <p>Link bevel.css before your own stylesheet. It follows the system&rsquo;s light or dark setting; set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> to force one. Everything in it sits in <code>@layer bevel.*</code>, so your CSS, written outside any layer, overrides it without <code>!important</code>. States take the class or the ARIA attribute: <code>.active</code> or <code>aria-current</code>, <code>.disabled</code> or <code>aria-disabled</code>, <code>.error</code> or <code>aria-invalid</code>.</p>
 
-      <pre><code>&lt;link rel="stylesheet" href="/static/bevel-0.6.0.css"&gt;
+      <pre><code>&lt;link rel="stylesheet" href="/static/bevel-0.7.0.css"&gt;
 &lt;link rel="stylesheet" href="/static/app.css"&gt;</code></pre>
 
       <nav class="btn-toolbar" aria-label="On this page">
@@ -77,11 +77,13 @@
       <h2>Neutrals</h2>
       <ul class="row" data-chips>
         <li><span data-swatch style="background-color: var(--bv-color-text)"></span><code>--bv-color-text</code></li>
+        <li><span data-swatch style="background-color: var(--bv-color-text-soft)"></span><code>--bv-color-text-soft</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-muted)"></span><code>--bv-color-muted</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-surface)"></span><code>--bv-color-surface</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-surface-alt)"></span><code>--bv-color-surface-alt</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-stripe)"></span><code>--bv-color-stripe</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-field)"></span><code>--bv-color-field</code></li>
+        <li><span data-swatch style="background-color: var(--bv-color-field-border)"></span><code>--bv-color-field-border</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-track)"></span><code>--bv-color-track</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-border)"></span><code>--bv-color-border</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-border-soft)"></span><code>--bv-color-border-soft</code></li>
@@ -93,13 +95,16 @@
       <ul class="row" data-chips>
         <li><span data-swatch style="background-color: var(--bv-color-link)"></span><code>--bv-color-link</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-link-hover)"></span><code>--bv-color-link-hover</code></li>
+        <li><span data-swatch style="background-color: var(--bv-color-primary-top)"></span><code>--bv-color-primary-top</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-primary)"></span><code>--bv-color-primary</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-primary-hover)"></span><code>--bv-color-primary-hover</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-primary-active)"></span><code>--bv-color-primary-active</code></li>
+        <li><span data-swatch style="background-color: var(--bv-color-danger-top)"></span><code>--bv-color-danger-top</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-danger)"></span><code>--bv-color-danger</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-danger-hover)"></span><code>--bv-color-danger-hover</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-danger-active)"></span><code>--bv-color-danger-active</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-on-accent)"></span><code>--bv-color-on-accent</code></li>
+        <li><span data-swatch style="background-color: var(--bv-color-button-top)"></span><code>--bv-color-button-top</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-button)"></span><code>--bv-color-button</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-button-hover)"></span><code>--bv-color-button-hover</code></li>
         <li><span data-swatch style="background-color: var(--bv-color-button-active)"></span><code>--bv-color-button-active</code></li>
@@ -160,31 +165,23 @@
         <li><span data-swatch style="background-color: var(--bv-color-code-bg)"></span><code>--bv-color-code-bg</code></li>
       </ul>
       <h2>Depth</h2>
-      <p>Light comes from above: raised things have a highlight along their top edge and a shadow under them, sunken things a shade along their top inside edge. Dark mode has deeper shadows and no emboss.</p>
+      <p>Depth means you can press it. Buttons and pagination links are raised: a white line along their top inside edge and a 1px shadow under them. Fields, progress tracks and the current navbar link are sunk. Pressed controls sink further and move down 1px. Content &mdash; tables, alerts, labels, wells, the hero unit &mdash; is flat, drawn with hairlines only. Dark mode has deeper shadows.</p>
       <div class="table-scroll" role="region" aria-label="Depth tokens" tabindex="0">
       <table class="table table-condensed" id="depth-tokens">
         <thead>
           <tr><th>Token</th><th>Used on</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>--bv-sheen</code></td><td>Default buttons&rsquo; gloss: white over the top quarter, fading to the grey fill at the bottom. Drawn half again as tall as the button, so hovering slides it up</td></tr>
-          <tr><td><code>--bv-sheen-accent</code></td><td>Primary and danger buttons&rsquo; gloss, and progress bars: lighter at the top, darker at the bottom</td></tr>
-          <tr><td><code>--bv-shadow-button</code></td><td>Default buttons at rest</td></tr>
+          <tr><td><code>--bv-lift</code></td><td>Scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength</td></tr>
+          <tr><td><code>--bv-shadow-rgb</code></td><td>The warm brown the light-mode shadows are drawn in, as an <code>r, g, b</code> triple</td></tr>
+          <tr><td><code>--bv-shadow-button</code></td><td>Default buttons and pagination links at rest: a white line along the top inside edge and a 1px shadow under</td></tr>
           <tr><td><code>--bv-shadow-button-accent</code></td><td>Primary and danger buttons at rest</td></tr>
-          <tr><td><code>--bv-shadow-pressed</code></td><td>Pressed buttons, the current page in pagination</td></tr>
-          <tr><td><code>--bv-shadow-raised</code></td><td>Pagination links, the grid hero unit</td></tr>
-          <tr><td><code>--bv-shadow-field</code></td><td>Text fields, selects and textareas</td></tr>
-          <tr><td><code>--bv-shadow-focus</code></td><td>The glow around a focused field</td></tr>
-          <tr><td><code>--bv-shadow-focus-error</code></td><td>The glow around a focused field in error</td></tr>
-          <tr><td><code>--bv-shadow-navbar</code></td><td>The navbar</td></tr>
-          <tr><td><code>--bv-shadow-navbar-current</code></td><td>The current navbar link</td></tr>
-          <tr><td><code>--bv-shadow-well</code></td><td>Wells</td></tr>
-          <tr><td><code>--bv-shadow-track</code></td><td>Progress tracks</td></tr>
-          <tr><td><code>--bv-shadow-label</code></td><td>The edge of labels and badges</td></tr>
-          <tr><td><code>--bv-emboss</code></td><td>Text pressed into a light surface: default buttons, alerts, add-ons</td></tr>
-          <tr><td><code>--bv-emboss-dark</code></td><td>Text cut out of a dark one: colored buttons, navbar links, the brand, the current page in pagination</td></tr>
-          <tr><td><code>--bv-color-etch</code></td><td>The light half of an etched line: <code>hr</code>, the top of the form actions bar</td></tr>
-          <tr><td><code>--bv-glow</code></td><td>The current navbar link&rsquo;s text</td></tr>
+          <tr><td><code>--bv-shadow-pressed</code></td><td>Pressed and latched default buttons and pagination links</td></tr>
+          <tr><td><code>--bv-shadow-pressed-accent</code></td><td>Pressed primary and danger buttons, the current page in pagination</td></tr>
+          <tr><td><code>--bv-shadow-field</code></td><td>Text fields, selects and textareas: sunk</td></tr>
+          <tr><td><code>--bv-shadow-track</code></td><td>Progress tracks: sunk</td></tr>
+          <tr><td><code>--bv-shadow-navbar</code></td><td>The highlight along the navbar&rsquo;s top, the hairline under it and a faint shadow that raises it very slightly</td></tr>
+          <tr><td><code>--bv-shadow-navbar-current</code></td><td>The current navbar link&rsquo;s sunken tab</td></tr>
         </tbody>
       </table>
       </div>
@@ -215,8 +212,8 @@
       </div>
 
       <h2>Body text</h2>
-      <p class="lead">The lead paragraph: 18px on a 28px line, for the one sentence that sets up a page.</p>
-      <p id="link-demo">Body text is 14px on a 20px line, in Helvetica Neue, or Helvetica or Arial where it isn&rsquo;t installed. It carries <a href="#typography">links</a>, <strong>strong words</strong>, <small>small text that keeps the surrounding size</small> and inline code such as <code>hearth deploy recipes</code>.</p>
+      <p class="lead">The lead paragraph: 15px on a 24px line, in a softer color, for the one sentence that sets up a page.</p>
+      <p id="link-demo">Body text is 14px on a 20px line, in the system&rsquo;s own interface font: San Francisco on Apple systems, Segoe UI on Windows, Roboto on Android. It carries <a href="#typography">links</a>, <strong>strong words</strong>, <small>small text that keeps the surrounding size</small> and inline code such as <code>hearth deploy recipes</code>.</p>
       <p>A longer paragraph wraps at about 70 characters a line, however wide the page. Each app keeps a small manifest next to its code, and hearth reads it to decide how to pull, build and run the app, which port it listens on, and whether it should come back after the machine restarts. Everything else has a sensible default, so most manifests are four or five lines long.</p>
 
       <h2>Code blocks</h2>
@@ -250,7 +247,7 @@ abcdefghijklmnopqrstuvwxyz
       </div>
 
       <h2>Rule</h2>
-      <p>An <code>&lt;hr&gt;</code> is 2.0&rsquo;s etched line: a rule over a highlight.</p>
+      <p>An <code>&lt;hr&gt;</code> is a hairline, nothing more.</p>
       <hr>
     </section>
 
@@ -305,7 +302,7 @@ abcdefghijklmnopqrstuvwxyz
       <div class="page-header">
         <h1>Navbar</h1>
       </div>
-      <p>Links on the left, the brand on the right. Mark the current page with <code>aria-current="page"</code> (as in the bar at the top of this page) or <code>.active</code> (below); it turns white and glows, on a tab sunk into the bar. Below 768px the links wrap onto more rows and the divider hides.</p>
+      <p>Links on the left, the brand on the right. Mark the current page with <code>aria-current="page"</code> (as in the bar at the top of this page) or <code>.active</code> (below); it sinks into the bar as a darker tab, with darker text. Below 768px the links wrap onto more rows and the divider hides.</p>
       <p>Add <code>.navbar-sticky</code> to keep the bar at the top while the page scrolls under it, as the bar on this page does. Below 768px it scrolls away with the page.</p>
       <p>Put a <code>.skip-link</code> first in the page, pointing at <code>&lt;main id="main"&gt;</code>. It stays off-screen until it takes keyboard focus, so keyboard users can jump past the navbar: press Tab at the top of this page to see it.</p>
 
@@ -447,7 +444,7 @@ abcdefghijklmnopqrstuvwxyz
       </div>
 
       <h2>Pressed</h2>
-      <p>Pressed buttons lose their gloss and sink. Use <code>.active</code>, or <code>aria-pressed="true"</code> on a toggle.</p>
+      <p>Pressed buttons go flat, sink and move down 1px. Use <code>.active</code>, or <code>aria-pressed="true"</code> on a toggle.</p>
       <div class="btn-toolbar" id="buttons-pressed">
         <button class="btn active" type="button">.active</button>
         <button class="btn" type="button" aria-pressed="true">aria-pressed</button>
@@ -1015,7 +1012,7 @@ abcdefghijklmnopqrstuvwxyz
       <div class="page-header">
         <h1>Hero unit</h1>
       </div>
-      <p>Add <code>.hero-unit</code> when a page needs a large callout, such as an app&rsquo;s home page; leave it out and nothing changes. The heading is 44px from 768px up and 36px below it. Paragraphs inside are 18px on a 28px line.</p>
+      <p>Add <code>.hero-unit</code> when a page needs a large callout, such as an app&rsquo;s home page; leave it out and nothing changes. The heading is 36px from 768px up and 28px below it. Paragraphs inside are 15px on a 24px line.</p>
 
       <div class="hero-unit">
         <h1>Welcome to hearth</h1>
@@ -1050,7 +1047,7 @@ abcdefghijklmnopqrstuvwxyz
       <div class="page-header">
         <h1>Stats</h1>
       </div>
-      <p>Add <code>.stats</code> to a <code>&lt;dl&gt;</code> for the few numbers a home page opens with: each <code>&lt;dt&gt;</code> is a small muted label in capitals and each <code>&lt;dd&gt;</code> a 30px figure. Make the list a <code>.row</code> too, with each pair in a <code>&lt;div&gt;</code>, to set the figures side by side. A <code>&lt;small&gt;</code> in a figure holds its unit or the rest of a fraction.</p>
+      <p>Add <code>.stats</code> to a <code>&lt;dl&gt;</code> for the few numbers a home page opens with: each <code>&lt;dt&gt;</code> is a small muted label in capitals and each <code>&lt;dd&gt;</code> a 28px figure. Make the list a <code>.row</code> too, with each pair in a <code>&lt;div&gt;</code>, to set the figures side by side. A <code>&lt;small&gt;</code> in a figure holds its unit or the rest of a fraction.</p>
 
       <dl class="row cols-4 stats" id="stats-demo">
         <div><dt>Apps running</dt><dd>4 <small>of 5</small></dd></div>
@@ -1173,7 +1170,7 @@ abcdefghijklmnopqrstuvwxyz
       <div class="page-header">
         <h1>Utilities</h1>
       </div>
-      <p class="muted"><code>.muted</code> sets text in the muted grey, for asides and timestamps. It keeps 4.5:1 on white and on bevel&rsquo;s grey surfaces: striped and hovered table rows, the hero unit and the form actions bar.</p>
+      <p class="muted"><code>.muted</code> sets text in the muted grey, for asides and timestamps. It keeps 4.5:1 on white and on bevel&rsquo;s warm grey surfaces: striped table rows, the hero unit and the form actions bar.</p>
       <p class="text-right"><code>.text-right</code> aligns to the end of the line, for numbers and trailing actions. On a paragraph it also lifts the line-length cap, so the text reaches the end.</p>
       <p><code>.table-scroll</code> wraps a wide table; see <a href="#tables">Tables</a>.</p>
       <p id="visually-hidden-demo"><code>.visually-hidden</code> keeps text for screen readers and hides it from view: a label the page already makes clear, or the words for an icon-only button. The search field and the buttons below each have one.</p>
@@ -1201,7 +1198,7 @@ abcdefghijklmnopqrstuvwxyz
 
   <footer class="container">
     <hr>
-    <p class="muted">bevel.css 0.6.0, MIT licensed. Styles after Bootstrap 2.0 by @mdo and @fat. Source on <a href="https://github.com/khushmeeet/bevel.css">GitHub</a>.</p>
+    <p class="muted">bevel.css 0.7.0, MIT licensed. Styles after Bootstrap 2.0 by @mdo and @fat. Source on <a href="https://github.com/khushmeeet/bevel.css">GitHub</a>.</p>
   </footer>
 </body>
 </html>

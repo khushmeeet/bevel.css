@@ -1,7 +1,7 @@
 // Accessibility gate: axe-core against WCAG 2.2 AA, reflow at 320px, and
 // keyboard focus never hidden under the sticky navbar.
 //
-// The one documented exception, field borders at 1.6:1 (under the 3:1 target
+// The one documented exception, field borders at 1.5:1 (under the 3:1 target
 // for component boundaries), is not something axe checks, so no rule is
 // turned off here.
 

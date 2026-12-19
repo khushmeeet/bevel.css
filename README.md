@@ -1,6 +1,6 @@
 # bevel.css
 
-Bootstrap 2.0's look, brought up to date and in light and dark, for every app on hearth, in one plain stylesheet built only on CSS that has worked in every major browser for at least 30 months. No build step, no web fonts, no images, no JavaScript.
+A quiet, warm look for every app on hearth, on Bootstrap 2.0's class names: warm greys, one blue, and depth only on what you can press, in light and dark, in one plain stylesheet built only on CSS that has worked in every major browser for at least 30 months. No build step, no web fonts, no images, no JavaScript.
 
 The site lives in `site/`. Open `site/index.html` in a browser for what it is and why, and `site/reference.html` for every class, variant and state; `changelog.html` and `source.html` sit beside them. Their page-only styles are in `site/docs.css`, which isn't part of the library. Open `demo/index.html` to see the classes in a small made-up app, with no CSS of its own.
 
@@ -9,7 +9,7 @@ The site lives in `site/`. Open `site/index.html` in a browser for what it is an
 Copy a release file into your app's static folder and link it before your own stylesheet:
 
 ```html
-<link rel="stylesheet" href="/static/bevel-0.6.0.css">
+<link rel="stylesheet" href="/static/bevel-0.7.0.css">
 <link rel="stylesheet" href="/static/app.css">
 ```
 

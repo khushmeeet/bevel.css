@@ -1,14 +1,14 @@
 # bevel.css — Product Spec
 
-Oct 8, 2026 · @Khushmeet Singh
+Oct 8, 2026, look revised Dec 19, 2026 · @Khushmeet Singh
 
 ## Summary
 
-bevel.css is one plain stylesheet that gives every app hosted on hearth Bootstrap 2.0's look, brought up to date, built only on CSS that has worked in every major browser for at least 30 months.
+bevel.css is one plain stylesheet that gives every app hosted on hearth the same quiet, warm look, on Bootstrap 2.0's class names, built only on CSS that has worked in every major browser for at least 30 months.
 
-It is for one person's own apps: server-rendered Go pages with little or no JavaScript. The visual reference is the [Bootstrap 2.0.0 documentation](https://bootstrapdocs.com/v2.0.0/docs/), especially its [Components page](https://bootstrapdocs.com/v2.0.0/docs/components.html). The first approved preview is the *Bootstrap 2.0 docs (preview)* board on the [Hearth UI design canvas](https://claude.ai/artifact/AtJvchQdnzcs1GDoqpBPvC).
+It is for one person's own apps: server-rendered Go pages with little or no JavaScript. Since 0.7.0 the look follows the design language in [bevel.css spec: lean, warm, depth-means-interactive](https://claude.ai/artifact/3NdJZyxDVELxZQyUVdzhUC) and its canvas, [bevel — design language demo](https://claude.ai/artifact/6UMMV46Mn7GycJTPzznWm4): warm greys on a white page, one blue, the system's own font, 30px controls, and depth only on what you can press. The frame is still 2.0's: its class names, its layout and its components, so an app upgrades by swapping the file.
 
-The frame is 2012: Helvetica Neue, a dark bar across the top, buttons lit from above, sunken fields, grid paper to open an app, and 2.0's class names. The drawing is current: 14px text, neutral greys and one blue, softer shadows, and a dark mode. So is the engineering. Measurements below are bevel's own; where one keeps a 2.0.0 value, or departs from one for contrast, the text says so.
+That design language proposes its own lean class set (`.bar`, `.field`, `.seg`, `.row` and so on) in a file under 12 KB with no layers. bevel keeps 0.6.0's classes, layers, components and dark mode instead, and applies the look to them; it is larger for that. Where the two differ, this document describes bevel as built.
 
 ## Goals, principles and non-goals
 
@@ -16,18 +16,18 @@ The library succeeds if every app looks like it came from the same hand, loads i
 
 ### Goals
 
-1. **One look across all apps.** Bootstrap 2.0's visual language, brought up to date and applied consistently.
+1. **One look across all apps.** One warm, quiet visual language on Bootstrap 2.0's class names, applied consistently.
 2. **Light.** At most 20 KB gzipped, zero web fonts, zero images, zero JavaScript.
 3. **Durable.** One plain CSS file, no build step, only Baseline Widely available features.
 4. **Grown on demand.** Small core first; components are added only when a real app needs them.
 
 ### Design principles
 
-- **Physical, not flat.** Light comes from above: 2.0's gloss on buttons and a highlight along their top edge, darker bottom borders, recessed fields, wells and tracks, 1px text emboss, and a navbar lit from the top.
-- **One rhythm.** 14px text on a 20px line, with the grid paper ruled at the same 20px. Blocks keep 2.0's spacing in steps of 9px.
-- **Color means something.** Blue is action and links. Green, amber and red are status. Everything else is grey.
+- **Depth means you can press it.** Buttons and pagination links are raised, fields and tracks sunk, and a press sinks a control 1px. Content (tables, alerts, labels, wells, the hero) is flat, drawn with hairlines. Shadows are warm and faint, and `--bv-lift` scales them.
+- **One rhythm.** 14px text on a 20px line, with the grid paper ruled at the same 20px. Controls are 30px, 40px on a touch screen. Blocks keep 2.0's spacing in steps of 9px.
+- **Color means something.** Blue is action and links. Green, amber and red are status. Everything else is a warm grey.
 - **Light and dark.** Every color and shadow has a dark value, and the page follows the system's setting.
-- **Small, quick motion.** Transitions of 100–200ms on color, background and shadow only. Nothing moves the layout.
+- **Small, quick motion.** A press takes 80ms and a change of state 150ms. Nothing moves the layout.
 - **The app speaks, not the library.** Personal voice lives in each app's copy; the library stays neutral.
 
 ### Non-goals
@@ -45,7 +45,7 @@ v0.1 ships ten areas: enough for a page, a nav, text, a form, a table and feedba
 | --- | --- | --- |
 | Tokens and base typography | v0.1 | Color, type, spacing, radius, shadow and motion tokens; headings, paragraphs, links, `small`, `code`, `pre`, `hr` |
 | Layout | v0.1 | `.container`, `.row` with `.cols-2`, `.cols-3`, `.cols-4`; `.page-header` |
-| Navbar | v0.1 | Dark top bar, links, active state, vertical divider, brand on either side, `.nav-end` for links on the right, optional sticky bar |
+| Navbar | v0.1 | Top bar, links, active state, vertical divider, brand on either side, `.nav-end` for links on the right, optional sticky bar |
 | Buttons | v0.1 | Default, primary, danger; small and large; disabled; `.btn-group`, `.btn-toolbar` |
 | Forms | v0.1 | Stacked only: label, text inputs, select, textarea, checkbox, radio, help text, error state, `.form-actions` |
 | Tables | v0.1 | `.table` with bordered, striped and condensed modifiers; row hover |
@@ -124,159 +124,178 @@ An app's own CSS is written outside any layer, so it overrides the library witho
 
 ## Color
 
-Neutral greys with a cool cast, one blue for everything you can press or follow, and red for what can't be undone; green, amber and red also carry status. Every color has a light value and a dark one. The dark values apply under `prefers-color-scheme: dark`, and `color-scheme: light dark` turns native parts such as select arrows and scrollbars dark with them. Each text pair is measured where it renders, in both schemes, and reaches 4.5:1.
+Warm greys on a white page, one blue for everything you can press or follow, and red for what can't be undone; green, amber and red also carry status. The greys are warm, never cool, and so are the shadows. Every color has a light value and a dark one. The dark values apply under `prefers-color-scheme: dark`, and `color-scheme: light dark` turns native parts such as select arrows and scrollbars dark with them. Each text pair is measured where it renders, in both schemes, and reaches 4.5:1.
 
 ### Neutrals
 
 | Token | Light | Dark | Used for | Contrast, light / dark |
 | --- | --- | --- | --- | --- |
-| `--bv-color-text` | #1F2328 | #E4E7EB | Body text, headings, field text, inline code | 15.8:1 / 13.3:1 on the page |
-| `--bv-color-muted` | #59636E | #9CA4AE | Help text, subtitles, `.muted`, placeholders, column heads, stat labels, add-ons | 6.1:1 / 6.6:1 on the page; 5.7:1 / 5.8:1 on `--bv-color-surface-alt` |
-| `--bv-color-surface` | #FFFFFF | #1C1F24 | Page, pagination links, grid hero unit |  |
-| `--bv-color-surface-alt` | #F5F6F8 | #25292F | Hero unit, wells, form actions bar, add-ons, `pre`, row hover, disabled fields |  |
-| `--bv-color-stripe` | #FAFAFB | #21252A | Odd rows of a striped table |  |
-| `--bv-color-field` | #FFFFFF | #16191E | Text field background |  |
-| `--bv-color-track` | #EAECEF | #32363C | Progress track |  |
-| `--bv-color-border` | #DFE2E6 | #383D44 | Page header rule, `hr`, rule under a table's head, bordered tables, pagination, form actions top edge, disabled field border |  |
-| `--bv-color-border-soft` | #EBEDF0 | #2D3137 | Rules between table rows, well edge |  |
-| `--bv-color-border-strong` | #8C949E | #737B85 | Field and add-on borders, the `h2` leader, skip link border | 3.1:1 / 3.9:1 on the page, for a field's edge (WCAG 1.4.11) |
-| `--bv-color-grid` | rgba(31, 35, 40, 0.04) | rgba(228, 231, 235, 0.035) | `.grid-paper` and `.hero-unit-grid`; `transparent` turns both off |  |
+| `--bv-color-text` | #26221D | #ECE6DC | Body text, headings, field text, inline code | 15.8:1 / 14.1:1 on the page |
+| `--bv-color-text-soft` | #4D473F | #CFC7BA | The lead and hero text | 9.2:1 / 10.4:1 on the page |
+| `--bv-color-muted` | #726B61 | #A39B8E | Help text, subtitles, `.muted`, placeholders, `h2` labels, column heads, stat labels, add-ons | 5.3:1 / 6.4:1 on the page; 4.8:1 / 5.8:1 on `--bv-color-surface-alt` |
+| `--bv-color-surface` | #FFFFFF | #1C1916 | Page, disabled pagination links, grid hero unit |  |
+| `--bv-color-surface-alt` | #F7F3ED | #25211D | Hero unit, wells, form actions bar, add-ons, `pre`, disabled fields |  |
+| `--bv-color-stripe` | #FAF8F4 | #211E1A | Odd rows of a striped table |  |
+| `--bv-color-field` | #FFFFFF | #171411 | Text field background |  |
+| `--bv-color-field-border` | #D6CFC3 | #4C463E | Field and add-on edges, the empty well's dashed edge, the navbar divider | 1.5:1 / 2.0:1 on the page; see *Exceptions* |
+| `--bv-color-track` | #F3EFE8 | #2E2924 | Progress track |  |
+| `--bv-color-border` | #ECE7DE | #36312B | Hairlines: page header rule, `hr`, rule under a table's head, bordered tables, alerts' fallback, wells, hero edge, `pre`, form actions top edge |  |
+| `--bv-color-border-soft` | #F3EFE8 | #2C2823 | Rules between table rows |  |
+| `--bv-color-border-strong` | #C2BAAC | #6A6257 | A field's top edge, the `h2` leader, skip link border |  |
+| `--bv-color-grid` | rgba(80, 55, 20, 0.05) | rgba(236, 230, 220, 0.035) | `.grid-paper` and `.hero-unit-grid`; `transparent` turns both off |  |
 
 ### Action and focus
 
 | Token | Light | Dark | Used for | Contrast, light / dark |
 | --- | --- | --- | --- | --- |
-| `--bv-color-link` | #0B65C2 | #6CB0F5 | Links, checkbox and radio tint | 5.8:1 / 7.2:1 on the page; 5.2:1 / 6.4:1 or more on every grey surface and alert tint |
-| `--bv-color-link-hover` | #094A8F | #95C6F7 | Hovered links | 8.8:1 / 9.2:1 |
-| `--bv-color-primary` | #0B65C2 | #1F6BC4 | Primary button, current page in pagination | 5.8:1 / 5.3:1 for white text |
-| `--bv-color-primary-hover` | #0A5EB5 | #1D65BA | Fill under a hovered primary button's gloss; its border | 6.4:1 / 5.8:1 |
-| `--bv-color-primary-active` | #094A8F | #17539A | Pressed primary button; the current page's edge in pagination | 8.8:1 / 7.7:1 |
-| `--bv-color-danger` | #C4362E | #C23A31 | Danger button | 5.4:1 / 5.3:1 for white text |
-| `--bv-color-danger-hover` | #B6322A | #B6362E | Fill under a hovered danger button's gloss; its border | 6.0:1 / 5.9:1 |
-| `--bv-color-danger-active` | #8F2620 | #922B24 | Pressed danger button | 8.5:1 / 8.1:1 |
+| `--bv-color-link` | #1A5AE0 | #79A8F7 | Links, checkbox and radio tint | 5.9:1 / 7.3:1 on the page; 5.3:1 / 6.4:1 or more on every warm surface and alert tint |
+| `--bv-color-link-hover` | #1448BD | #A3C3FA | Hovered links | 7.8:1 / 9.8:1 |
+| `--bv-color-primary-top` | #4379E5 | #4477E4 | Top of a primary button's face |  |
+| `--bv-color-primary` | #1A5AE0 | #2360DA | Bottom of a primary button's face; its pressed fill; the current page in pagination | 5.9:1 / 5.6:1 for white text |
+| `--bv-color-primary-hover` | #1752D2 | #1F58CB | Bottom of a hovered primary button's face | 6.6:1 / 6.3:1 |
+| `--bv-color-primary-active` | #1448BD | #1A4BAF | A primary button's edge; the current page's edge in pagination |  |
+| `--bv-color-danger-top` | #D35444 | #CF5245 | Top of a danger button's face |  |
+| `--bv-color-danger` | #B5301E | #B93A2B | Bottom of a danger button's face; its pressed fill | 6.2:1 / 5.7:1 for white text |
+| `--bv-color-danger-hover` | #A62B1B | #AA3427 | Bottom of a hovered danger button's face | 7.0:1 / 6.5:1 |
+| `--bv-color-danger-active` | #93241A | #8F2B20 | A danger button's edge |  |
 | `--bv-color-on-accent` | #FFFFFF | #FFFFFF | Text on primary and danger buttons and the current page in pagination |  |
-| `--bv-color-button` | #E6E9ED | #2B2F35 | Default button, under its gloss: the color at its bottom edge | 13.0:1 / 10.9:1 for text, more where the gloss lightens it |
-| `--bv-color-button-hover` | #E6E9ED | #383D44 | Fill under a hovered default button's gloss. In light it matches the fill, as 2.0's did, and the slide alone darkens the face; in dark it lightens | 13.0:1 / 8.8:1 |
-| `--bv-color-button-active` | #D9DEE4 | #202328 | Pressed default button, with no gloss | 11.7:1 / 12.7:1 |
-| `--bv-color-button-border` | #C9CED4 | #43484F | Default button border; its bottom edge is mixed 12% toward black |  |
-| `--bv-color-focus` | #0B65C2 | #6CB0F5 | Focus outline, focused field border | 5.8:1 / 7.2:1 on the page; 5.3:1 / 6.4:1 on `--bv-color-surface-alt` |
+| `--bv-color-button-top` | #FFFFFF | #36312B | Top of a default button's face, and of pagination links |  |
+| `--bv-color-button` | #F7F4EE | #2B2723 | Bottom of a default button's face | 14.4:1 / 11.9:1 for text |
+| `--bv-color-button-hover` | #EFEAE1 | #322D28 | Bottom of a hovered default button's face | 13.2:1 / 11.0:1 |
+| `--bv-color-button-active` | #EDE8DF | #211E1A | Pressed default button, flat | 12.9:1 / 13.4:1 |
+| `--bv-color-button-border` | #D6CFC3 | #48423A | Default button border; its bottom edge is mixed 10% toward black |  |
+| `--bv-color-focus` | #1A5AE0 | #79A8F7 | Focus outline | 5.9:1 / 7.3:1 on the page; 5.3:1 / 6.7:1 on `--bv-color-surface-alt` |
 
-White text on a colored button is measured under its gloss from the tops of the letters, about a third of the way down, to the bottom: the gloss lightens the fill above the middle and darkens it below, and every pair stays at 4.8:1 or more.
+White text on a colored button is measured from the tops of the letters, about a third of the way down the face, to the bottom: the face darkens toward the bottom, and every pair stays at 4.5:1 or more, about 4.6:1 at the letter tops. The design reference's #4A85F5 top is darkened to #4379E5 for this.
 
 ### Navbar
 
 | Token | Light | Dark | Used for | Contrast, light / dark |
 | --- | --- | --- | --- | --- |
-| `--bv-color-navbar-top` | #2B3036 | #2F3339 | Top of the bar's gradient |  |
-| `--bv-color-navbar` | #1F2328 | #21252A | Bottom of the gradient; flat fallback |  |
-| `--bv-color-navbar-current` | #16191D | #15171B | The current link's sunken tab |  |
-| `--bv-color-navbar-link` | #8C939C | #8C939C | Links | 4.7:1 / 4.5:1 at the bar's midpoint |
-| `--bv-color-navbar-link-active` | #FFFFFF | #FFFFFF | Hovered and current links | 17.6:1 / 17.9:1 on the tab; 3.1:1 brighter than the other links |
-| `--bv-color-navbar-focus` | #6CB0F5 | #6CB0F5 | Focus ring inside the bar | 5.8:1 / 5.5:1 or more against the bar and the tab |
-| `--bv-color-brand` | #FFFFFF | #FFFFFF | Brand | 13.3:1 / 12.7:1 or more |
+| `--bv-color-navbar-top` | #F7F3EC | #27231F | Top of the bar's gradient |  |
+| `--bv-color-navbar` | #EFEAE1 | #1F1C19 | Bottom of the gradient; flat fallback |  |
+| `--bv-color-navbar-current` | #E2DBCF | #161411 | The current link's sunken tab |  |
+| `--bv-color-navbar-link` | #6E675D | #A39B8E | Links | 4.8:1 / 5.9:1 at the bar's midpoint; 4.7:1 light at its bottom |
+| `--bv-color-navbar-link-active` | #26221D | #ECE6DC | Hovered and current links | 11.5:1 / 14.8:1 on the tab |
+| `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.1:1 / 7.1:1 against the bar |
+| `--bv-color-brand` | #26221D | #ECE6DC | Brand | 13.7:1 / 13.2:1 |
 
-Text on the bar's gradient is measured at its midpoint, as text on 0.2.0's gradient buttons was.
+**Kept for later: the sand bar.** A stronger light bar, two steps darker than the page, was the runner-up when the bar's tone was chosen. To try it, set these in light mode; dark mode is unchanged.
+
+| Token | Sand value | Contrast |
+| --- | --- | --- |
+| `--bv-color-navbar-top` | #EFE9DF |  |
+| `--bv-color-navbar` | #E4DDD0 |  |
+| `--bv-color-navbar-current` | #D6CDBF |  |
+| `--bv-color-navbar-link` | #665F55 | 4.7:1 at the bar's bottom |
+| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #D2C9BA, 0 1px 4px rgba(80,55,20,.14 × lift) |  |
+| Divider (`.divider-vertical` background) | #C9C0B1 |  |
+
+The current link's text, #26221D, is 10.0:1 on the sand tab.
 
 ### Labels and badges
 
 | Variant | Light background / text | Dark background / text | Text contrast, light / dark |
 | --- | --- | --- | --- |
-| Default (`.label`, `.badge`) | #EEF0F2 / #4B535D | #2C3036 / #B4BBC4 | 6.8:1 / 6.9:1 |
-| Success | #E6F4EA / #1A6E33 | #1D2E22 / #86D49A | 5.6:1 / 8.1:1 |
-| Warning | #FCF1D6 / #875200 | #322A19 / #E8C177 | 5.8:1 / 8.3:1 |
-| Important | #FDECEA / #B42318 | #35211F / #F4A59C | 5.8:1 / 7.7:1 |
-| Info | #E7F0FB / #0B5CAD | #1B2B41 / #8EC1F5 | 5.8:1 / 7.6:1 |
-| Inverse | #1F2328 / #FFFFFF | #E4E7EB / #1C1F24 | 15.8:1 / 13.3:1 |
+| Default (`.label`, `.badge`) | #F3EFE8 / #4D473F | #2E2A25 / #C9C1B4 | 8.0:1 / 8.0:1 |
+| Success | #E6F4E8 / #22663A | #1C2E21 / #86D49A | 6.1:1 / 8.1:1 |
+| Warning | #FCF0D6 / #7A5208 | #33291A / #E8C177 | 6.1:1 / 8.4:1 |
+| Important | #FDE6E2 / #A12A1C | #37221E / #F4A59C | 6.1:1 / 7.6:1 |
+| Info | #F2F7FF / #1A5AE0 | #1B2740 / #8EBCF7 | 5.4:1 / 7.6:1 |
+| Inverse | #26221D / #FFFFFF | #ECE6DC / #1C1916 | 15.8:1 / 14.1:1 |
 
-A chip is a tint and its text, with a faint neutral edge (`--bv-shadow-label`). The four status hues are 2.0's, so blue, green, amber and red mean what they did. Inverse is the one chip meant to stand out. Tokens follow `--bv-label-<variant>-bg` and `-text`.
+A chip is a tint and its text, flat, with no edge. Tokens follow `--bv-label-<variant>-bg` and `-text`.
 
 ### Alerts
 
 | Variant | Light background / border / text | Dark background / border / text | Text contrast, light / dark |
 | --- | --- | --- | --- |
-| Warning (default `.alert`) | #FDF6E3 / #F3E2B5 / #875200 | #2B2417 / #524423 / #E8C177 | 6.0:1 / 9.0:1 |
-| Error (`.alert-error`) | #FEF1EF / #F7D0CB / #B42318 | #2E1D1B / #57322E / #F4A59C | 6.0:1 / 8.2:1 |
-| Success (`.alert-success`) | #EDF7F0 / #CFE8D7 / #1A6E33 | #1A271F / #2B4A34 / #86D49A | 5.8:1 / 8.8:1 |
-| Info (`.alert-info`) | #EEF4FC / #CFE0F5 / #0B5CAD | #182537 / #2A4771 / #8EC1F5 | 6.0:1 / 8.2:1 |
+| Warning (default `.alert`) | #FDF6E6 / #F3DFB0 / #7A5208 | #2B2418 / #534526 / #E8C177 | 6.4:1 / 9.0:1 |
+| Error (`.alert-error`) | #FEF1EE / #F5CFC7 / #A12A1C | #2E1E1B / #58332E / #F4A59C | 6.6:1 / 8.1:1 |
+| Success (`.alert-success`) | #EEF7EF / #CBE5D0 / #22663A | #1A271E / #2C4A33 / #86D49A | 6.3:1 / 8.8:1 |
+| Info (`.alert-info`) | #F2F7FF / #CFE0FA / #1448BD | #19243A / #2C4672 / #8EBCF7 | 7.3:1 / 7.9:1 |
 
-Paler tints than the labels, with the same text colors. Tokens follow `--bv-alert-<variant>-bg`, `-border` and `-text`.
+Paler tints than the labels, flat, edged with a hairline. Tokens follow `--bv-alert-<variant>-bg`, `-border` and `-text`.
 
 ### Progress bars
 
 | Variant | Light | Dark | Against the track, light / dark |
 | --- | --- | --- | --- |
-| Default (`.progress`) | #0B65C2 | #6CB0F5 | 4.9:1 / 5.3:1 |
-| Success (`.progress-success`) | #2E8540 | #4FA864 | 3.9:1 / 4.1:1 |
-| Warning (`.progress-warning`) | #B7740F | #D9A23F | 3.2:1 / 5.3:1 |
-| Danger (`.progress-danger`) | #C4362E | #E0645A | 4.5:1 / 3.6:1 |
+| Default (`.progress`) | #1A5AE0 | #79A8F7 | 5.1:1 / 6.0:1 |
+| Success (`.progress-success`) | #2E7D46 | #4FA864 | 4.4:1 / 4.9:1 |
+| Warning (`.progress-warning`) | #B07210 | #D9A23F | 3.5:1 / 6.3:1 |
+| Danger (`.progress-danger`) | #C2392A | #E0645A | 4.7:1 / 4.2:1 |
 
-Every bar keeps 3:1 against its track (WCAG 1.4.11). 2.0.0 had no warning bar, and its info bar is close enough to the default blue to leave out. Tokens follow `--bv-progress-<variant>`.
+Every bar keeps 3:1 against its track (WCAG 1.4.11). Tokens follow `--bv-progress-<variant>`.
 
 ### Form errors and code
 
 | Token | Light | Dark | Used for | Contrast, light / dark |
 | --- | --- | --- | --- | --- |
-| `--bv-color-error` | #B42318 | #F4A59C | Error label, legend, help text and field text | 6.6:1 / 9.0:1 on the field |
-| `--bv-color-error-border` | #C4362E | #E0645A | Field border in error | 5.4:1 / 5.2:1 on the field |
-| `--bv-color-code-bg` | #F0F2F4 | #2A2E34 | Inline `code` background | 14.1:1 / 11.0:1 for text |
+| `--bv-color-error` | #A12A1C | #F4A59C | Error label, legend, help text and field text | 7.3:1 / 9.4:1 on the field |
+| `--bv-color-error-border` | #C2392A | #E0645A | Field border and focus ring in error | 5.4:1 / 5.4:1 on the field |
+| `--bv-color-code-bg` | #F3EFE8 | #2A2622 | Inline `code` background | 13.8:1 / 12.1:1 for text |
 
 ## Typography
 
-Text is Helvetica Neue, 2.0's face, at 14px on a 20px line: a step up from 2.0's 13px on 18px, which reads small on today's screens. Nothing is downloaded.
+Text is the system's own interface font at 14px on a 20px line, so nothing is downloaded and a page reads like the platform it runs on.
 
 ### Families
 
 | Token | Stack | Renders as |
 | --- | --- | --- |
-| `--bv-font-sans` | "Helvetica Neue", Helvetica, Arial, sans-serif | 2.0's stack. Helvetica Neue on Apple systems, Arial on Windows, and the system's Helvetica substitute on Linux |
-| `--bv-font-mono` | ui-monospace, Menlo, "Cascadia Mono", Consolas, "Liberation Mono", monospace | For `code` and `pre` only. SF Mono in Safari, Menlo in other browsers on Apple systems, Cascadia Mono on Windows 11, Consolas on earlier Windows, Liberation Mono on Linux |
+| `--bv-font-sans` | system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif | San Francisco on Apple systems, Segoe UI on Windows, Roboto on Android, the desktop's UI font on Linux |
+| `--bv-font-mono` | ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, "Liberation Mono", monospace | For `code` and `pre` only |
 
-`--bv-font-size` is 14px (0.875rem) and `--bv-line-height` 20px (1.25rem). Helvetica Neue has Regular, Medium and Bold on Apple systems, so weight 500 is Medium and 600 and 700 are both Bold; Arial has no Medium, so 500 is Regular there.
+`--bv-font-size` is 14px (0.875rem) and `--bv-line-height` 20px (1.25rem).
 
 ### Scale
+
+The design language's sizes are 11, 12, 13, 14, 15, 20 and 28px. bevel keeps the 20px line from 0.6.0 so layouts don't move.
 
 | Role | Selector | Size | Line height | Weight and spacing | Color |
 | --- | --- | --- | --- | --- | --- |
 | Body | `body` | 14px (0.875rem) | 20px, as the ratio 1.4286 | 400 | `--bv-color-text` |
-| Lead | `.lead` | 18px (1.125rem) | 28px (1.75rem) | 400 | `--bv-color-text` |
-| Page header title | `.page-header h1` | 36px (2.25rem) | 40px (2.5rem) | 600, -0.015em | `--bv-color-text` |
-| Heading 1 | `h1` | 30px (1.875rem) | 36px (2.25rem) | 600, -0.015em | `--bv-color-text` |
-| Heading 2, a section label | `h2` | 12px (0.75rem) | 20px (1.25rem) | 700, uppercase, 0.1em | `--bv-color-text` |
-| Heading 3 | `h3` | 16px (1rem) | 24px (1.5rem) | 600 | `--bv-color-text` |
+| Lead | `.lead` | 15px (0.9375rem) | 24px (1.5rem) | 400 | `--bv-color-text-soft` |
+| Page header title | `.page-header h1` | 28px (1.75rem) | 40px (2.5rem) | 600, -0.02em | `--bv-color-text` |
+| Heading 1 | `h1` | 28px (1.75rem) | 36px (2.25rem) | 600, -0.02em | `--bv-color-text` |
+| Heading 2, a section label | `h2` | 11px (0.6875rem) | 20px (1.25rem) | 700, uppercase, 0.1em | `--bv-color-muted` |
+| Heading 3 | `h3` | 15px (0.9375rem) | 24px (1.5rem) | 600 | `--bv-color-text` |
 | Heading 4 | `h4` | 14px (0.875rem) | 20px (1.25rem) | 600 | `--bv-color-text` |
 | Heading 5 | `h5` | 13px (0.8125rem) | 20px (1.25rem) | 600 | `--bv-color-text` |
-| Heading 6 | `h6` | 12px (0.75rem) | 20px (1.25rem) | 600, uppercase, 0.1em | `--bv-color-muted` |
-| Heading subtitle | `h1 small` | 18px (1.125rem) | 1, so the heading keeps its line height | 400, no tracking | `--bv-color-muted` |
-| Leader subtitle | `h2 small` | 13px (0.8125rem) | 1 | 400, not uppercase, no tracking | `--bv-color-muted` |
-| Heading subtitle | `h3 small` | 14px (0.875rem) | 1 | 400 | `--bv-color-muted` |
+| Heading 6 | `h6` | 11px (0.6875rem) | 20px (1.25rem) | 600, uppercase, 0.1em | `--bv-color-muted` |
+| Heading subtitle | `h1 small` | 15px (0.9375rem) | 1, so the heading keeps its line height | 400, no tracking | `--bv-color-muted` |
+| Leader subtitle | `h2 small` | 12px (0.75rem) | 1 | 400, not uppercase, no tracking | `--bv-color-muted` |
+| Heading subtitle | `h3 small` | 13px (0.8125rem) | 1 | 400 | `--bv-color-muted` |
 | Field label, legend | `label`, `legend` | 14px (0.875rem) | 20px (1.25rem) | 500 | `--bv-color-text` |
-| Column head | `.table thead th` | 12px (0.75rem) | 20px (1.25rem) | 600, uppercase, 0.06em | `--bv-color-muted` |
-| Stat label | `.stats dt` | 12px (0.75rem) | 20px (1.25rem) | 400, uppercase, 0.06em | `--bv-color-muted` |
-| Stat figure | `.stats dd` | 30px (1.875rem) | 36px (2.25rem) | 500, -0.01em, tabular figures | `--bv-color-text` |
+| Button | `.btn` | 13px (0.8125rem); 12px small, 14px large | 18px; 20px large | 600 | per variant |
+| Navbar link | `.nav > a` | 13px (0.8125rem) | 18px | 400 | `--bv-color-navbar-link` |
+| Column head | `.table thead th` | 11px (0.6875rem) | 20px (1.25rem) | 700, uppercase, 0.08em | `--bv-color-muted` |
+| Label, badge | `.label`, `.badge` | 11px (0.6875rem) | 16px | 600 | per variant |
+| Stat label | `.stats dt` | 11px (0.6875rem) | 20px (1.25rem) | 700, uppercase, 0.1em | `--bv-color-muted` |
+| Stat figure | `.stats dd` | 28px (1.75rem) | 36px (2.25rem) | 600, -0.02em, tabular figures | `--bv-color-text` |
 | Inline code | `code` | 13px (0.8125rem) | 1, so a line with code stays 20px | 400 | `--bv-color-text` |
 | Code block | `pre` | 13px (0.8125rem) | 20px (1.25rem) | 400 | `--bv-color-text` |
-| Hero title | `.hero-unit h1` | 44px (2.75rem); 36px below 768px | 56px (3.5rem); 40px below 768px | 600, -0.015em | `--bv-color-text` |
-| Hero text | `.hero-unit p` | 18px (1.125rem) | 28px (1.75rem) | 400 | `--bv-color-text` |
-
-Buttons, labels and badges set their own sizes; see their sections. The lead and hero text are at the regular weight: 2.0's 200 maps to the hairline Thin cut today, and Light reads faint at 18px.
+| Hero title | `.hero-unit h1` | 36px (2.25rem); 28px below 768px | 48px (3rem); 36px below 768px | 600, -0.02em | `--bv-color-text` |
+| Hero text | `.hero-unit p` | 15px (0.9375rem) | 24px (1.5rem) | 400 | `--bv-color-text-soft` |
 
 ### Text elements
 
 - **Paragraphs:** margin 0 0 9px; at most 56ch wide, about 70 characters a line at any size. `.text-right` lifts the cap.
-- **Links:** `--bv-color-link` with a faint underline at 35% of the link color, so a link never relies on color alone, set 0.2em below the text so it clears descenders; on hover, `--bv-color-link-hover` and a full-strength underline. Navbar links, the brand and link buttons have no underline. Color transitions over 150ms linear.
-- **Body:** line height 1.4286, a ratio that gives 20px at 14px, so text an app sets larger keeps proportional leading; `overflow-wrap: break-word`, so long paths and hashes break instead of widening the page.
-- **Grid paper (`.grid-paper`):** opt in, on `<body>`, for the page that opens an app; other pages stay plain. A 320px band under the 40px navbar, ruled with 1px `--bv-color-grid` lines every 20px both ways and every fifth vertical one darker where two layers meet, fading into the page color over its last 120px, so it sits behind the page's opening and never behind its text. The 2.0 docs drew this grid as a page decoration; here it is the library's.
-- **Images and video:** at most 100% of their container's width, with height kept in proportion.
-- **Headings:** margin 0 0 9px, plus an 18px top margin when the heading isn't the first child of its parent, 36px for an `h2`. A heading so sits closer to what it introduces than to what came before it, and a heading at the top of a column, alert or well lines up with its neighbours. The page header, the hero unit and `.alert-heading` set their own. A deliberate change: 2.0.0 headings had no margin, which left a heading touching a form label or table beneath it. `h1` takes -0.015em letter-spacing, which closes up bold Helvetica at display sizes; a subtitle resets it.
-- **Section labels:** an `h2` that holds only text and a `<small>` is a flex row with a 12px gap: a 1px dotted `--bv-color-border-strong` leader, at least 18px long, runs from the label to the `<small>` at the end of the line, for a count or a date. Any other markup inside an `h2` keeps ordinary flow.
-- **`strong`, `b`:** weight 600. **`small`** outside headings keeps the surrounding size, as in 2.0; inside `h1` to `h3` it is the subtitle size above.
-- **`code`:** padding 2px 5px, radius 3px, `--bv-color-text` on `--bv-color-code-bg`, no border.
-- **`pre`:** block, padding 12px 16px, margin 0 0 9px, `--bv-color-surface-alt`, radius 4px, no border, `white-space: pre-wrap`, `overflow-wrap: anywhere`.
-- **`hr`:** margin 18px 0, no border except 1px top `--bv-color-border` and 1px bottom `--bv-color-etch`, giving 2.0's etched line.
+- **Links:** `--bv-color-link` with a faint underline at 35% of the link color, so a link never relies on color alone, set 0.2em below the text so it clears descenders; on hover, `--bv-color-link-hover` and a full-strength underline. Navbar links, the brand and link buttons have no underline.
+- **Body:** line height 1.4286, a ratio that gives 20px at 14px; `overflow-wrap: break-word`.
+- **Grid paper (`.grid-paper`):** opt in, on `<body>`, for the page that opens an app. A 320px band under the 40px navbar, ruled with 1px `--bv-color-grid` lines every 20px both ways and every fifth vertical one darker, fading into the page over its last 120px.
+- **Images and video:** at most 100% of their container's width.
+- **Headings:** margin 0 0 9px, plus an 18px top margin when the heading isn't the first child of its parent, 36px for an `h2`.
+- **Section labels:** an `h2` that holds only text and a `<small>` is a flex row with a 12px gap: a 1px dotted `--bv-color-border-strong` leader runs from the label to the `<small>` at the end of the line.
+- **`strong`, `b`:** weight 600. **`small`** outside headings keeps the surrounding size.
+- **`code`:** padding 2px 5px, radius 5px, `--bv-color-text` on `--bv-color-code-bg`, no border.
+- **`pre`:** block, padding 12px 16px, margin 0 0 9px, `--bv-color-surface-alt` with a 1px `--bv-color-border` hairline, radius 7px, `white-space: pre-wrap`.
+- **`hr`:** margin 18px 0, a single 1px `--bv-color-border` hairline.
 
 ## Spacing, radius, depth and motion
 
-Depth comes from light falling from above: 2.0's gloss over flat button fills, highlights and shadows, and 1px text emboss. Component padding is fixed in each component spec; the spacing tokens are for layout and shared gaps.
+Depth means you can press it. Controls are raised or sunk; content is flat, drawn with hairlines. Component padding is fixed in each component; the spacing tokens are for layout and shared gaps.
 
 ### Spacing
 
@@ -295,58 +314,42 @@ Depth comes from light falling from above: 2.0's gloss over flat button fills, h
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--bv-radius-sm` | 3px | Fields, add-ons, labels, inline code, progress track |
-| `--bv-radius` | 4px | Buttons, button groups, alerts, bordered tables, `pre`, the ends of a pagination strip, form actions bar, skip link |
-| `--bv-radius-lg` | 6px | Large buttons, hero unit, wells |
-| `--bv-radius-pill` | 9px | Badges |
+| `--bv-radius-sm` | 5px | Labels, inline code |
+| `--bv-radius` | 7px | Buttons, fields, add-ons, button groups, alerts, bordered tables, `pre`, the ends of a pagination strip, form actions bar, skip link |
+| `--bv-radius-lg` | 9px | Large buttons, hero unit, wells |
+| `--bv-radius-pill` | 999px | Badges, progress tracks |
 
-Every border is 1px, and solid except the dashed edge of an empty well. The navbar and full-width bars have no radius.
+Every border is 1px, and solid except the dashed edge of an empty well. The navbar and its links have no radius.
 
 ### Shadows
 
-Raised things have a highlight along their top edge and a soft shadow under them; sunken things have a shade along their top inside edge. Light values below; the dark ones are deeper.
+Raised controls have a white line along their top inside edge and a 1px shadow under them; sunk ones a shade along their top inside edge. Light-mode shadows are a warm brown, `--bv-shadow-rgb` (80, 55, 20), and `--bv-lift` (default 1) scales every resting shadow: 0 is flat, 2 heavier. Dark values are black and deeper.
 
 | Token | Light value | Used on |
 | --- | --- | --- |
-| `--bv-shadow-button` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(31,35,40,.08) | Default buttons at rest |
-| `--bv-shadow-button-accent` | inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(31,35,40,.18) | Primary and danger buttons at rest |
-| `--bv-shadow-pressed` | inset 0 2px 4px rgba(31,35,40,.15) | Pressed and latched buttons; the current page in pagination |
-| `--bv-shadow-raised` | 0 1px 2px rgba(31,35,40,.06) | Pagination links; the grid hero unit |
-| `--bv-shadow-field` | inset 0 1px 2px rgba(31,35,40,.07) | Text fields, selects, textareas |
-| `--bv-shadow-focus` | 0 0 0 3px rgba(11,101,194,.22) | Focused fields, over their own shadow |
-| `--bv-shadow-focus-error` | 0 0 0 3px rgba(196,54,46,.2) | Focused fields in error |
-| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(0,0,0,.15), 0 2px 6px rgba(31,35,40,.2) | Navbar: a highlight along its top, then a crisp 1px line and a soft shadow under it, so the bar sits above the page. The same three layers in dark, deeper |
-| `--bv-shadow-navbar-current` | inset 0 2px 6px rgba(0,0,0,.35) | The current navbar link |
-| `--bv-shadow-well` | inset 0 1px 2px rgba(31,35,40,.06) | Wells |
-| `--bv-shadow-track` | inset 0 1px 2px rgba(31,35,40,.12) | Progress track |
-| `--bv-shadow-label` | inset 0 0 0 1px rgba(31,35,40,.06) | The edge of labels and badges, a shadow so the chip keeps its size |
+| `--bv-shadow-button` | inset 0 1px 0 #FFF, 0 1px 1px rgba(80,55,20,.08 × lift) | Default buttons and pagination links at rest |
+| `--bv-shadow-button-accent` | inset 0 1px 0 rgba(255,255,255,.22), 0 1px 1px rgba(80,55,20,.14 × lift) | Primary and danger buttons at rest |
+| `--bv-shadow-pressed` | inset 0 1px 2px rgba(80,55,20,.14) | Pressed and latched default buttons and pagination links |
+| `--bv-shadow-pressed-accent` | inset 0 1px 3px rgba(80,55,20,.25) | Pressed primary and danger buttons; the current page in pagination |
+| `--bv-shadow-field` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Text fields, selects, textareas |
+| `--bv-shadow-track` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Progress track |
+| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #DDD5C8, 0 1px 4px rgba(80,55,20,.14 × lift) | A highlight along the navbar's top, the hairline under it and a faint shadow on the page, so the bar sits very slightly raised; shadows so the bar stays 40px. Dark: 0 1px 0 #34302A, 0 1px 4px rgba(0,0,0,.45 × lift) |
+| `--bv-shadow-navbar-current` | inset 0 2px 3px rgba(80,55,20,.1) | The current navbar link's sunken tab: a light shade inside its top edge; dark: inset 0 2px 4px rgba(0,0,0,.3) |
 
-### Sheen, emboss and etching
-
-| Token | Light value | Used on |
-| --- | --- | --- |
-| `--bv-sheen` | linear-gradient(#FFF, #FFF 16.67%, transparent 66.67%), drawn 150% tall: white over the top quarter of the face, fading to the fill at its bottom; in dark, white from .1 to .02 | Default buttons |
-| `--bv-sheen-accent` | linear-gradient(rgba(255,255,255,.2), transparent 33.33%, rgba(0,0,0,.12) 66.67%), drawn 150% tall: lighter at the top of the face, the fill alone at the middle, darker at the bottom; .14 white in dark | Primary and danger buttons, progress bars |
-| `--bv-emboss` | 0 1px 0 rgba(255,255,255,.7); none in dark | Text pressed into a light surface: default buttons, alerts, add-ons |
-| `--bv-emboss-dark` | 0 -1px 0 rgba(0,0,0,.25) | Text cut out of a dark one: primary and danger buttons, navbar links, the brand, the current page in pagination |
-| `--bv-glow` | 0 0 10px rgba(255,255,255,.35) | The current navbar link's text |
-| `--bv-color-etch` | #FFFFFF; rgba(255,255,255,.04) in dark | The light half of an etched line: `hr`, the top of the form actions bar |
-
-- The gloss is a translucent gradient over a flat fill, so a variant sets only its fill and every button is lit the same way, as 2.0's gradients were. It is drawn half again as tall as the face (`background-size: 100% 150%`), with its stops at 2/3 scale, and keeps its last color below the face's bottom edge. Hover slides it up; pressing removes it.
-- The navbar is the one opaque gradient, `--bv-color-navbar-top` to `--bv-color-navbar`, always top to bottom.
+- A button's face is a gradient from its `-top` color to its fill, under its own shadow. Hover changes the bottom color; pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
+- Wells, alerts, labels, badges, tables and the hero unit have no shadow.
 
 ### Motion
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--bv-duration-fast` | 100ms | Button gloss slide, background and shadow; table row and pagination hover |
-| `--bv-duration` | 150ms | Link and navbar link color |
-| `--bv-duration-slow` | 200ms | Field border and glow |
-| `--bv-ease` | linear | All transitions, as in 2.0 |
+| `--bv-duration-fast` | 80ms | A button's press: its transform and shadow |
+| `--bv-duration` | 150ms | Link and navbar link color; field border |
+| `--bv-ease` | ease | All transitions |
 
-- Only `color`, `background-color`, `background-position`, `border-color`, `box-shadow` and `opacity` may animate. Nothing that changes layout.
+- Only `color`, `border-color`, `box-shadow` and a button's 1px `transform` may animate. Nothing that changes layout.
 - Under `prefers-reduced-motion: reduce`, every transition and animation runs in 0.01ms.
-- The animated striped progress bar is the only looping animation: its stripes move 16px along over 2s, linear, forever, by `background-position`. Reduced motion stops it after one 0.01ms run.
+- The animated striped progress bar is the only looping animation, as before.
 
 ## Layout
 
@@ -397,7 +400,7 @@ Each v0.1 component is specified by its markup, its exact measurements and every
 
 ### Navbar
 
-The 2.0 docs top bar, in graphite: 40px tall, lit from above, links on the left, a white brand on the right. Put the brand before the links to move it to the left, and add `.nav-end` to push a group of links to the right. Add `.navbar-sticky` to keep it at the top while the page scrolls.
+A light warm bar across the top: 40px tall, a step darker than the page, very slightly raised, with a highlight along its top and a hairline under it; links on the left, the brand on the right. Put the brand before the links to move it to the left, and add `.nav-end` to push a group of links to the right. Add `.navbar-sticky` to keep it at the top while the page scrolls.
 
 ```html
 <a class="skip-link" href="#main">Skip to content</a>
@@ -418,18 +421,18 @@ The 2.0 docs top bar, in graphite: 40px tall, lit from above, links on the left,
 
 | Part | Spec |
 | --- | --- |
-| Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a highlight along its top edge and a shadow on the page under it; no radius; full viewport width. The same bar in light and dark |
+| Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a highlight along its top, a 1px hairline under it and a faint 4px shadow on the page, drawn as shadows so the bar stays 40px; no radius; full viewport width |
 | Row (`.navbar .container`) | Flex, wraps, items stretch to full bar height |
-| Link (`.nav > a`) | 14px on a 19px line; padding 10px 10px 11px; `--bv-color-navbar-link`; `--bv-emboss-dark`; no underline; never wraps |
-| Link, hover | `--bv-color-navbar-link-active` over 150ms linear; background unchanged; only on pointers that hover |
-| Link, current (`.active` or `aria-current="page"`) | `--bv-color-navbar-link-active` with `--bv-glow`, on a `--bv-color-navbar-current` tab the full height of the bar, sunk with `--bv-shadow-navbar-current`. The white is 3:1 brighter than the other links, so the current page doesn't rely on hue, and the link is no wider than at rest, so the bar looks the same on every page. A deliberate change from 0.2.0, which marked it with a 3px blue bar along the bottom |
+| Link (`.nav > a`) | 13px on an 18px line; padding 11px 10px, so it fills the 40px bar from top to bottom, as in 0.6.0; no radius; `--bv-color-navbar-link`; no underline; never wraps |
+| Link, hover | `--bv-color-navbar-link-active` over 150ms; background unchanged; only on pointers that hover |
+| Link, current (`.active` or `aria-current="page"`) | Sinks into the bar, as in 0.6.0: a tab the bar's full height, filled with `--bv-color-navbar-current` under `--bv-shadow-navbar-current`, a light shade inside its top edge; text in `--bv-color-navbar-link-active`. The tab's shape and the stronger text mark it, so it doesn't rely on color |
 | Button (`.nav > button`) | Looks like a link, for an action in the bar such as a light and dark switch: the link's type, padding and colors, no border or fill, `cursor: pointer`. Its content is centered in the bar with a 5px gap, so an icon on its own sits in the middle; name an icon-only button with a `.visually-hidden` span. A `hidden` button stays hidden |
 | Link and brand, focus | 2px `--bv-color-navbar-focus` outline with `outline-offset: -2px`, so it stays inside the bar and shows on it |
-| Divider (`.divider-vertical`) | 1px wide, margin 10px 9px; rgba(0,0,0,.35) with a 1px rgba(255,255,255,.07) end border, an etched line; hidden below 768px |
-| Brand (`.brand`) | 15px bold on a 22px line, uppercase, 0.12em letter-spacing; `--bv-color-brand`; `--bv-emboss-dark`; no underline; padding 9px 20px. Source order picks the side: first in the row, on the left with a -20px start margin; after a `.nav`, pushed right with `margin-inline-start: auto` and a -20px end margin. Either way the text sits on the content edge, as in 2.0, with room inside the box for the focus ring. After a `.nav-end`, it sits flush against those links, and still ends the last row if it wraps |
+| Divider (`.divider-vertical`) | 1px wide, margin 12px 9px; `--bv-color-field-border`, a hairline; hidden below 768px |
+| Brand (`.brand`) | 13px bold on a 20px line, uppercase, 0.14em letter-spacing; `--bv-color-brand`; no underline; padding 10px 20px. Source order picks the side: first in the row, on the left with a -20px start margin; after a `.nav`, pushed right with `margin-inline-start: auto` and a -20px end margin. Either way the text sits on the content edge, as in 2.0, with room inside the box for the focus ring. After a `.nav-end`, it sits flush against those links, and still ends the last row if it wraps |
 | End links (`.nav-end`) | Optional, on a `.nav`. `flex-grow: 1` with `justify-content: flex-end`: the group takes the free space and sets its links at the far end, pushing it and everything after it to the right |
 | Below 768px | Links wrap onto more rows; no hamburger; the brand ends the last row, or starts the first when it comes before the links |
-| Skip link (`.skip-link`) | First element in the page, pointing at `<main id="main">`. Off-screen until it takes keyboard focus, then a box over the top-left of the bar (z-index 1031, above the sticky bar): `--bv-color-link` on `--bv-color-surface`, 1px `--bv-color-border-strong` border, padding 4px 10px, radius 4px |
+| Skip link (`.skip-link`) | First element in the page, pointing at `<main id="main">`. Off-screen until it takes keyboard focus, then a box over the top-left of the bar (z-index 1031, above the sticky bar): `--bv-color-link` on `--bv-color-surface`, 1px `--bv-color-border-strong` border, padding 4px 10px, radius 7px |
 | Sticky (`.navbar-sticky`) | From 768px: `position: sticky` at the top, z-index 1030 (2.0's fixed-navbar layer), with the same shadow as the static bar. The page gets a 58px `scroll-padding-top` (bar plus 18px), so anchor jumps and keyboard focus land below the bar (WCAG 2.4.11). Below 768px the bar scrolls away with the page, as in 2.0 |
 
 ## Accessibility
@@ -437,14 +440,14 @@ The 2.0 docs top bar, in graphite: 40px tall, lit from above, links on the left,
 bevel targets WCAG 2.2 AA in light and dark, with the documented exceptions below.
 
 - **Text contrast:** at least 4.5:1, or 3:1 for text 24px and up or 18.66px bold, in both schemes. Every text color in *Color* lists its measured ratio.
-- **Focus:** every interactive element shows a visible indicator through `:focus-visible`: a 2px `--bv-color-focus` outline, 2px out, at 3:1 or more against everything it crosses; inside the navbar, `--bv-color-navbar-focus`. A focused field shows a blue border and a soft glow instead, with a transparent outline kept for forced-colors mode, where shadows are dropped. `outline: none` is never used without a replacement.
+- **Focus:** every interactive element shows a visible indicator through `:focus-visible`: a 2px `--bv-color-focus` outline, 1px out, at 3:1 or more against everything it crosses; inside the navbar, `--bv-color-navbar-focus`, inset. A text field shows the same ring whenever it has focus, by mouse or keyboard, in `--bv-color-error-border` when it's in error. `outline: none` is never used without a replacement.
 - **Bypass:** a `.skip-link` first in the page lets keyboard users jump past the navbar.
 - **Keyboard:** bevel uses only native elements and no JavaScript, so keyboard behavior is the browser's own.
-- **Target size:** the smallest control is 30px tall (buttons, fields), above WCAG 2.2's 24×24px minimum, and stacked checkboxes and radios sit 26px apart. Navbar links are 40px tall.
+- **Target size:** the smallest control is 30px tall (buttons, fields), above WCAG 2.2's 24×24px minimum, and 40px on a touch screen (`pointer: coarse`). Stacked checkboxes and radios sit 26px apart. Navbar links fill the 40px bar.
 - **Zoom and reflow:** type is in `rem`, so browser font settings apply. Pages reflow with no horizontal scrolling at 320px width and at 200% zoom, except inside `.table-scroll`.
 - **Motion:** `prefers-reduced-motion` is honored as described under *Motion*.
 - **State hooks:** `aria-current`, `aria-pressed`, `aria-disabled` and `aria-invalid` style components directly, so the accessible markup is also the styled markup. Error help is tied to its field with `aria-describedby`.
-- **Color is never the only signal:** labels carry words, badges carry numbers, errors carry text, links carry an underline, a pressed button and the current page in a pagination strip sink in, and the current navbar link is white, 3:1 brighter than the others, on a sunken tab.
+- **Color is never the only signal:** labels carry words, badges carry numbers, errors carry text, links carry an underline, a pressed button and the current page in a pagination strip sink in, and the current navbar link is a sunken tab in the stronger link color.
 - **Hidden text:** `.visually-hidden` gives a field a real `<label>`, or an icon-only button its words, without showing them. Prefer it to `aria-label`, so the name is translated with the page.
 
 ### Exceptions
@@ -452,7 +455,8 @@ bevel targets WCAG 2.2 AA in light and dark, with the documented exceptions belo
 | Item | Issue | Mitigation |
 | --- | --- | --- |
 | Field text size | Fields use 14px text, and iOS Safari zooms the page when a field under 16px takes focus | Zoom is reversible and doesn't block input; accepted to keep fields the size of the text around them |
-| Progress track | The track is 1.2:1 on the page in light and 1.3:1 in dark, so the full length of a bar is hard to see | The bar keeps 3:1 against the track; the value is always in words beside it or in its table row, and in `aria-valuenow` or `aria-valuetext` |
+| Field edges | `--bv-color-field-border` is 1.5:1 on the page in light and 2.0:1 in dark, under WCAG 1.4.11's 3:1 for a component's boundary. The design language chose a quiet edge | Every field has a visible label above it, a darker #C2BAAC top edge and a sunk shadow, and a 5.9:1 focus ring; accepted for the look |
+| Progress track | The track is 1.1:1 on the page in light and 1.2:1 in dark, so the full length of a bar is hard to see | The bar keeps 3:1 against the track; the value is always in words beside it or in its table row, and in `aria-valuenow` or `aria-valuetext` |
 
 ## Testing and quality gates
 
@@ -508,9 +512,10 @@ A component is styled locally inside an app first. When a second app needs it, i
 
 ## Open questions
 
-- [x] **Brand:** decided: white, bold, in tracked capitals, legible on the graphite bar. 0.2.0 used 2.0's weight 200.
+- [x] **Brand:** decided: bold, in tracked capitals, in the text color on the light bar. 0.2.0 used 2.0's weight 200; 0.3.0 to 0.6.0 set it white on a graphite bar.
+- [x] **Look:** decided in 0.7.0: the warm, depth-means-interactive design language, on 0.6.0's classes, layers, layout and dark mode, so apps upgrade by swapping the file.
 - [x] **Base size:** decided: 14px on a 20px line. 0.2.0 kept 2.0's 13px on 18px, which reads small on today's screens.
-- [x] **Field borders:** decided: #8C949E, 3:1 on white. 0.2.0 kept 2.0's #CCCCCC under an exception.
+- [x] **Field borders:** decided: #D6CFC3 with a #C2BAAC top edge, under an exception (see *Accessibility*). 0.3.0 to 0.6.0 used #8C949E, 3:1 on white.
 - [ ] **Size budget:** is 20 KB gzipped the right ceiling?
 - [x] **Naming:** decided: no import path or shared URL; each app ships its own copy as `bevel-<version>.css`.
 - [x] **Dark mode:** decided: it follows the system setting, unless `<html>` has `data-theme="light"` or `"dark"`. The demo and the site needed a switch, so the override was added. The dark tokens appear twice, under the media query and under `data-theme="dark"`, and a Go test keeps the two copies the same.
@@ -527,23 +532,25 @@ A component is styled locally inside an app first. When a second app needs it, i
 
 | Property | `.btn` | `.btn-small` | `.btn-large` |
 | --- | --- | --- | --- |
-| Font size / line height | 14px / 20px | 12px / 18px | 16px / 20px |
-| Weight | 500 | 500 | 500 |
-| Padding | 4px 12px | 5px 10px | 9px 16px |
-| Height, borders included | 30px | 30px | 40px |
-| Radius | 4px | 4px | 6px |
+| Font size / line height | 13px / 18px | 12px / 18px | 14px / 20px |
+| Weight | 600 | 600 | 600 |
+| Padding | 5px 12px | 5px 10px | 9px 16px |
+| Height, borders included | 30px; 40px on touch | 30px; 40px on touch | 40px |
+| Radius | 7px | 7px | 9px |
 
-| Variant | Fill / hover / pressed | Text | Border | Sheen and shadow |
+| Variant | Face: top / bottom / hovered bottom / pressed | Text | Border | Shadow, rest / pressed |
 | --- | --- | --- | --- | --- |
-| Default (`.btn`) | `--bv-color-button`, `-hover`, `-active` | `--bv-color-text`, `--bv-emboss` | `--bv-color-button-border` | `--bv-sheen`, `--bv-shadow-button` |
-| Primary (`.btn-primary`) | `--bv-color-primary`, `-hover`, `-active` | `--bv-color-on-accent`, `--bv-emboss-dark` | `--bv-color-primary-hover` | `--bv-sheen-accent`, `--bv-shadow-button-accent` |
-| Danger (`.btn-danger`) | `--bv-color-danger`, `-hover`, `-active` | `--bv-color-on-accent`, `--bv-emboss-dark` | `--bv-color-danger-hover` | `--bv-sheen-accent`, `--bv-shadow-button-accent` |
+| Default (`.btn`) | `--bv-color-button-top`, `--bv-color-button`, `-hover`, `-active` | `--bv-color-text` | `--bv-color-button-border` | `--bv-shadow-button` / `--bv-shadow-pressed` |
+| Primary (`.btn-primary`) | `--bv-color-primary-top`, `--bv-color-primary`, `-hover`; pressed `--bv-color-primary` | `--bv-color-on-accent` | `--bv-color-primary-active` | `--bv-shadow-button-accent` / `--bv-shadow-pressed-accent` |
+| Danger (`.btn-danger`) | `--bv-color-danger-top`, `--bv-color-danger`, `-hover`; pressed `--bv-color-danger` | `--bv-color-on-accent` | `--bv-color-danger-active` | `--bv-shadow-button-accent` / `--bv-shadow-pressed-accent` |
 
-- **Rest:** 2.0's gloss over the fill: a default button white over its top quarter and fading to `--bv-color-button` at the bottom, a colored one lighter at the top and darker at the bottom. A highlight along the top edge, a soft shadow under the button, and a bottom border mixed 12% toward black (`color-mix()`). `display: inline-flex`, content centered, 6px between an icon and text; links lose their underline.
-- **Hover** (pointers that hover only, so it never sticks after a tap): as in 2.0, the gloss slides up by half the face's height (`background-position: 0 100%`), so the light top leaves and the darker lower part fills the face, while the fill changes to the hover fill; both over 100ms linear. The gloss covers the whole face at every point of the slide, so nothing wipes across it either way. Text is unchanged.
-- **Pressed** (`:active`, `.active` or `aria-pressed="true"`): the pressed fill, the gloss removed, and `--bv-shadow-pressed`, so the face sinks into the page. The weight doesn't change, so a latched toggle doesn't push its neighbours.
-- **Focus** (`:focus-visible`): 2px solid `--bv-color-focus` outline, 2px offset.
-- **Disabled** (`:disabled`, `.disabled` or `aria-disabled="true"`): opacity .5, gloss and shadows removed, `cursor: not-allowed`, no hover or press change.
+Component variables: `--bv-btn-color`, `-top`, `-bg`, `-bg-hover`, `-bg-active`, `-border`, `-shadow`, `-shadow-pressed`, `-padding`, `-font-size`, `-line-height`, `-radius`.
+
+- **Rest:** a face from the `-top` color down to the fill, a white line along its top inside edge, a 1px warm shadow under it, and a bottom border mixed 10% toward black (`color-mix()`). `display: inline-flex`, content centered, 6px between an icon and text; links lose their underline.
+- **Hover** (pointers that hover only, so it never sticks after a tap): the bottom of the face darkens to the hover color. Text is unchanged.
+- **Pressed** (`:active`, `.active` or `aria-pressed="true"`): the face goes flat in the pressed fill and the pressed shadow sinks it into the page. While held (`:active`), it also moves down 1px over 80ms. The weight doesn't change, so a latched toggle doesn't push its neighbours.
+- **Focus** (`:focus-visible`): 2px solid `--bv-color-focus` outline, 1px offset.
+- **Disabled** (`:disabled`, `.disabled` or `aria-disabled="true"`): opacity .5, shadow removed, `cursor: not-allowed`, no hover or press change.
 
 ### Button groups and toolbars
 
@@ -583,20 +590,20 @@ Forms are stacked: label above field. Fields are styled as plain elements at zer
 | Part | Spec |
 | --- | --- |
 | Label | Block; 14px / 20px; weight 500; `--bv-color-text`; margin-bottom 5px |
-| Text fields: `input` (text, email, password, search, number, url, tel, date, datetime-local, month, week, time), `select` | Height 30px; padding 4px 8px; 14px / 20px; `--bv-color-text` on `--bv-color-field`; 1px `--bv-color-border-strong` border; radius 3px; `--bv-shadow-field`, so it sits slightly into the page; width 100% up to 280px |
+| Text fields: `input` (text, email, password, search, number, url, tel, date, datetime-local, month, week, time), `select` | Height 30px; padding 4px 8px; 14px / 20px; `--bv-color-text` on `--bv-color-field`; 1px `--bv-color-field-border` border with a `--bv-color-border-strong` top edge; radius 7px; `--bv-shadow-field`, so it sits into the page; width 100% up to 280px; 40px tall on a touch screen |
 | `textarea` | Same box; min-height 90px; `resize: vertical` where supported |
 | `select` | Same box with padding 3px 8px; native arrow kept. With `multiple` or `size`, height grows to show its rows |
 | Width modifiers | `.input-block` removes the 280px cap; `.input-small` caps at 90px |
 | Placeholder | `--bv-color-muted` at full opacity |
-| Focus | Border `--bv-color-focus` and `--bv-shadow-focus`, a soft 3px glow, over the field's own shadow; a transparent 2px outline, which still shows in forced-colors mode; border and shadow transition over 200ms linear |
+| Focus | The standard 2px `--bv-color-focus` ring, 1px out, whenever the field has focus, by mouse or keyboard |
 | Disabled and read-only | Background `--bv-color-surface-alt`; border `--bv-color-border`; `cursor: not-allowed` when disabled |
 | Checkbox and radio (`label.checkbox`, `label.radio`) | Flex, 6px gap, control aligned to the first text line, regular weight; `accent-color` = `--bv-color-link` where supported; 6px between stacked options, so they sit 26px apart |
 | Field group (`.control-group`) | Label, field and help; margin-bottom 18px |
 | Control group (`fieldset`, `legend`) | `fieldset` has no border, padding or margin; `legend` is styled as a label. Use it for radios and related checkboxes; it can also take `.control-group` |
 | Help (`.help-block`) | Block; margin-top 5px; 14px / 20px; `--bv-color-muted` |
 | Add-ons (`.input-prepend`, `.input-append`, `.add-on`) | See *Input add-ons* below |
-| Error (`.control-group.error`, or a field with `aria-invalid="true"`) | Label, legend and help `--bv-color-error`; field text `--bv-color-error` and border `--bv-color-error-border`; on focus, the same border and `--bv-shadow-focus-error` |
-| Actions bar (`.form-actions`) | Padding 17px 20px 18px; margin 18px 0; `--bv-color-surface-alt`; 1px `--bv-color-border` top border with an etched highlight under it; radius 4px; buttons in a row with a 5px gap, wrapping |
+| Error (`.control-group.error`, or a field with `aria-invalid="true"`) | Label, legend and help `--bv-color-error`; field text `--bv-color-error` and border `--bv-color-error-border`; on focus, the ring turns `--bv-color-error-border` |
+| Actions bar (`.form-actions`) | Padding 17px 20px 18px; margin 18px 0; `--bv-color-surface-alt`; 1px `--bv-color-border` top border; radius 7px; flat; buttons in a row with a 5px gap, wrapping |
 
 ### Input add-ons
 
@@ -613,9 +620,9 @@ A unit or fixed part of the value beside a field, such as `$`, `MB` or `git@`.
 | Part | Spec |
 | --- | --- |
 | Group (`.input-prepend`, `.input-append`) | Flex. The add-on's place in the markup picks its side, so the two classes do the same thing and 2.x markup works as written; a field with an add-on on each side uses both, or either. The field keeps its width and its modifier (`.input-small`, `.input-block`), and shrinks with `min-width: 0` when the add-ons leave too little room, so a group never widens the page |
-| Add-on (`.add-on`) | 14px / 20px; padding 4px 5px; at least 30px wide, so it's at least square; `--bv-color-muted` on `--bv-color-surface-alt`; `--bv-emboss`; 1px `--bv-color-border-strong` border; radius 3px; never wraps or shrinks |
+| Add-on (`.add-on`) | 14px / 20px; padding 4px 5px; at least 30px wide, so it's at least square; `--bv-color-muted` on `--bv-color-surface-alt`; 1px `--bv-color-field-border` border; radius 7px; never wraps or shrinks |
 | Join | The add-on drops its border on the side that touches the field, so one 1px line divides them; the joined corners are square |
-| Focus | The field's usual border and glow, lifted with `z-index: 1` so an add-on after it doesn't cover the glow |
+| Focus | The field's usual ring, lifted with `z-index: 1` so an add-on after it doesn't cover it |
 | Error (`.control-group.error`) | Add-on text `--bv-alert-error-text` on `--bv-alert-error-bg`, border `--bv-color-error-border`, following the error alert. With `aria-invalid` alone, only the field turns red, as with the label |
 | Disabled | The add-on is unchanged; the field shows its own disabled state |
 | Accessibility | The add-on isn't part of the field's accessible name. Give it an `id` and list it in the field's `aria-describedby` |
@@ -639,11 +646,10 @@ One table style with three modifiers; wide tables scroll inside their own box on
 | --- | --- |
 | Table (`.table`) | Width 100%; margin-bottom 18px; `border-collapse: separate`; `border-spacing: 0`; no outer frame |
 | Cells (`th`, `td`) | Padding 8px; 14px / 20px; left-aligned; `vertical-align: middle`; 1px `--bv-color-border-soft` top border; `font-variant-numeric: tabular-nums`, so figures line up down a column |
-| Header cells | Weight 600. In the head, column labels as small capitals: 12px, uppercase, 0.06em letter-spacing, `--bv-color-muted`, `vertical-align: bottom`, with a 1px `--bv-color-border` rule under them. Neither the first row nor the first row under the head has a top border |
+| Header cells | Weight 600. In the head, column labels as small capitals: 11px, weight 700, uppercase, 0.08em letter-spacing, `--bv-color-muted`, `vertical-align: bottom`, with a 1px `--bv-color-border` rule under them. Neither the first row nor the first row under the head has a top border |
 | Right-aligned cells (`.text-right`) | Never wrap, so a figure or an action stays on one line: a minus sign wrapped away from its amount reads as a different number |
-| Row hover | Body cells turn `--bv-color-surface-alt` over 100ms linear; only on pointers that hover |
-| `.table-striped` | Odd body rows `--bv-color-stripe`; hover still wins |
-| `.table-bordered` | 1px `--bv-color-border` outer border and a 1px start border on every cell after the first column; outer corners 4px, and the corner cells rounded to match |
+| `.table-striped` | Odd body rows `--bv-color-stripe`, a faint warm band. Rows are content, so they have no hover |
+| `.table-bordered` | 1px `--bv-color-border` outer border and a 1px start border on every cell after the first column; outer corners 4px, and the corner cells rounded to match, 7px |
 | `.table-condensed` | Cell padding 4px 5px |
 | `.table-scroll` | Wrapper with `overflow-x: auto`; the table keeps its natural width and scrolls inside it. Give it `role="region"`, an `aria-label` and `tabindex="0"`, so keyboard users can focus it and scroll; WebKit doesn't make a scroll box focusable on its own |
 
@@ -667,12 +673,12 @@ Numbered links to the pages of a long list, joined into one strip.
 | Part | Spec |
 | --- | --- |
 | Strip (`.pagination`) | Margin-bottom 18px and none on top, like a table; 2.0 had 18px both. The list is flex, wraps on a narrow screen with a 4px row gap, and has no bullets or padding |
-| Item (`li > a`, `li > span`) | 14px text on a 34px line; padding 0 14px; 36px tall; `--bv-color-surface`; 1px `--bv-color-border` border; `--bv-shadow-raised`; no underline; tabular figures; never wraps. Each item overlaps the one before by 1px, so neighbours share one border. The first item keeps its start corners and the last its end corners at 4px |
+| Item (`li > a`, `li > span`) | 14px text on a 34px line; padding 0 14px; 36px tall; raised like a default button: a face from `--bv-color-button-top` to `--bv-color-button`, a 1px `--bv-color-button-border` border and `--bv-shadow-button`; no underline; tabular figures; never wraps. Each item overlaps the one before by 1px, so neighbours share one border. The first item keeps its start corners and the last its end corners at 7px |
 | Link | `--bv-color-link`, and `--bv-color-link-hover` on hover |
-| Hover | Background `--bv-color-surface-alt` over 100ms linear; only on pointers that hover |
+| Hover | The bottom of the face darkens to `--bv-color-button-hover`; only on pointers that hover. Pressed, it goes flat in `--bv-color-button-active` with `--bv-shadow-pressed` |
 | Focus | Standard focus outline, lifted with `z-index: 1` so neighbours don't cover it |
-| Current (`aria-current="page"`, or `.active` on the `li`) | `--bv-color-on-accent` with `--bv-emboss-dark` on `--bv-color-primary`, a `--bv-color-primary-active` border, `--bv-shadow-pressed`, default cursor: filled and sunk like a pressed primary button, so it reads without color |
-| Disabled (a `span`, a link with `aria-disabled="true"`, or `.disabled` on the `li`) | `--bv-color-muted` on `--bv-color-surface`, default cursor, no hover. Use a `span` for Previous on the first page, Next on the last, and an ellipsis between page numbers |
+| Current (`aria-current="page"`, or `.active` on the `li`) | Weight 600 `--bv-color-on-accent` on flat `--bv-color-primary`, a `--bv-color-primary-active` border, `--bv-shadow-pressed-accent`, default cursor: filled and sunk like a pressed primary button, so it reads without color |
+| Disabled (a `span`, a link with `aria-disabled="true"`, or `.disabled` on the `li`) | `--bv-color-muted` on flat `--bv-color-surface` with no shadow, default cursor, no hover. Use a `span` for Previous on the first page, Next on the last, and an ellipsis between page numbers |
 | Arrows | Wrap `&lsaquo;` and `&rsaquo;` in `aria-hidden="true"`, so a screen reader reads only the word |
 
 ### Alerts
@@ -689,7 +695,7 @@ Four tinted boxes for feedback; the default is warning, as in 2.0.
 
 | Part | Spec |
 | --- | --- |
-| Box (`.alert`) | Padding 10px 35px 10px 14px; margin-bottom 18px; 1px border; radius 4px; 14px / 20px; `--bv-emboss`; warning colors by default |
+| Box (`.alert`) | Padding 10px 35px 10px 14px; margin-bottom 18px; 1px hairline border; radius 7px; 14px / 20px; flat; warning colors by default |
 | Variants | `.alert-error`, `.alert-success`, `.alert-info`; colors in *Color → Alerts* |
 | `.alert-block` | 14px top and bottom padding; paragraphs inside have no margin, 9px between consecutive ones |
 | `.alert-heading` | Usually an `h4`; inherits the alert's text color; margin-bottom 4px |
@@ -708,8 +714,8 @@ Labels are short status words; badges are counts.
 
 | Part | Spec |
 | --- | --- |
-| Label (`.label`) | Inline-block; padding 1px 6px; 12px on a 16px line, 18px tall; weight 500; radius 3px; `vertical-align: middle`; never wraps; the variant's text on its tint, with `--bv-shadow-label` for an edge |
-| Badge (`.badge`) | As a label, with padding 1px 8px, radius 9px and tabular figures |
+| Label (`.label`) | Inline-block; padding 1px 6px; 11px on a 16px line, 18px tall; weight 600; radius 5px; `vertical-align: middle`; never wraps; the variant's text on its tint, flat, with no edge |
+| Badge (`.badge`) | As a label, with padding 1px 8px, fully round ends and tabular figures |
 | Variants | `-success`, `-warning`, `-important`, `-info` and `-inverse`, applied as `.label-success`, `.badge-success` and so on; colors in *Color → Labels and badges* |
 | Meaning | The word or number always carries the meaning; color only reinforces it |
 
@@ -727,10 +733,10 @@ How far along some work is, or how full something is.
 
 | Part | Spec |
 | --- | --- |
-| Track (`.progress`) | 8px tall; at least 90px wide, so a column of bars keeps its size; margin-bottom 18px, none in a table cell; `--bv-color-track`; `--bv-shadow-track`, so it sits into the page; radius 3px; clips the bar |
-| Bar (`.bar`) | Full height; its width, set inline by the page, is the value, and it's empty without one; the variant's color under `--bv-sheen-accent`, with a darker 1px bottom edge. No text inside, and no width transition: 2.0 eased the width over 0.6s, which moves layout, and a server-rendered bar never changes |
+| Track (`.progress`) | 8px tall; at least 90px wide, so a column of bars keeps its size; margin-bottom 18px, none in a table cell; `--bv-color-track`; `--bv-shadow-track`, so it sits into the page; fully round ends; clips the bar |
+| Bar (`.bar`) | Full height; its width, set inline by the page, is the value, and it's empty without one; the variant's color, flat, a little lighter at its start. No text inside, and no width transition: 2.0 eased the width over 0.6s, which moves layout, and a server-rendered bar never changes |
 | Variants | `.progress-success`, `.progress-warning`, `.progress-danger` on the track; colors in *Color → Progress bars* |
-| Striped (`.progress-striped`) | Diagonal white stripes at 25%, 16px apart, over the gloss |
+| Striped (`.progress-striped`) | Diagonal white stripes at 25%, 16px apart, over the fill |
 | Animated (`.progress.active`) | The stripes move; see *Motion* |
 | Over the maximum | Set the width to 100%, `aria-valuenow` to the maximum, and the real value in `aria-valuetext` |
 | Accessibility | `role="progressbar"` for work under way, such as a backup or import; `role="meter"` for a level, such as disk space or a budget. Either needs `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and a name from `aria-labelledby` or `aria-label`. Say the value in words too: the track is faint (see *Accessibility → Exceptions*) |
@@ -749,9 +755,9 @@ A big figure with a small label above it, for the few numbers a home page opens 
 | Part | Spec |
 | --- | --- |
 | List (`.stats`) | On a `<dl>`; margin-bottom 18px. Add `.row` and a column count to set the pairs side by side, each `dt` and `dd` in a `<div>` |
-| Label (`dt`) | 12px on a 20px line, uppercase, 0.06em letter-spacing; `--bv-color-muted`, as a table's column head |
-| Figure (`dd`) | 30px, h1's size, on a 36px line; weight 500; -0.01em letter-spacing; tabular figures; `--bv-color-text` |
-| Unit (`dd small`) | 16px at weight 400, `--bv-color-muted`: "118 of 192 GB", "6 hours ago" |
+| Label (`dt`) | 11px bold on a 20px line, uppercase, 0.1em letter-spacing; `--bv-color-muted`, as a section label |
+| Figure (`dd`) | 28px, h1's size, on a 36px line; weight 600; -0.02em letter-spacing; tabular figures; `--bv-color-text` |
+| Unit (`dd small`) | 15px at weight 400, `--bv-color-muted`: "118 of 192 GB", "6 hours ago" |
 | In wells | Give each pair's `<div>` the `.well` class. A column in a `.row` drops its bottom margin, so the wells keep the row's spacing |
 
 ### Hero unit
@@ -768,16 +774,16 @@ A big figure with a small label above it, for the few numbers a home page opens 
 
 | Part | Spec |
 | --- | --- |
-| Box (`.hero-unit`) | Padding 60px; margin-bottom 30px; `--bv-color-surface-alt`; radius 6px; no border or shadow. Its last child drops its bottom margin, as in a well, so the space under the last line matches the space over the first |
-| Heading (`.hero-unit h1`) | 44px on a 56px line; weight 600; h1's -0.015em letter-spacing; no top margin and 9px below, so its descenders clear the text under it |
-| Text (`.hero-unit p`) | 18px on a 28px line at the regular weight; the usual 9px paragraph margin |
+| Box (`.hero-unit`) | Padding 60px; margin-bottom 30px; `--bv-color-surface-alt`; radius 9px; flat, with a 1px `--bv-color-border` hairline drawn as an inset shadow so the box keeps its size. Its last child drops its bottom margin, as in a well, so the space under the last line matches the space over the first |
+| Heading (`.hero-unit h1`) | 36px on a 48px line; weight 600; h1's -0.02em letter-spacing; no top margin and 9px below, so its descenders clear the text under it |
+| Text (`.hero-unit p`) | 15px on a 24px line at the regular weight, in `--bv-color-text-soft`; the usual 9px paragraph margin |
 | Actions | A button in its own paragraph; 2.0 used `.btn-primary.btn-large` |
-| Grid (`.hero-unit-grid`) | Optional. `--bv-color-surface` ruled with 1px `--bv-color-grid` lines every 20px both ways, every fifth vertical line darker where two layers meet, as in the band behind the top of the page; a 1px `--bv-color-border` inset edge, so the box keeps its size, and `--bv-shadow-raised` under it. On a `.grid-paper` page it drops its fill, grid, edge and shadow and sits on the page's grid paper, as the 2.0 docs' masthead did, since two grids that don't line up would show a seam. 2.0's hero had no grid |
-| Below 768px | Padding 20px; heading 36px on a 40px line, the page header title's size, so it fits a 320px screen without horizontal scrolling. 2.0 had no small-screen hero |
+| Grid (`.hero-unit-grid`) | Optional. `--bv-color-surface` ruled with 1px `--bv-color-grid` lines every 20px both ways, every fifth vertical line darker where two layers meet, as in the band behind the top of the page; the hero's 1px hairline. On a `.grid-paper` page it drops its fill, grid and edge and sits on the page's grid paper, as the 2.0 docs' masthead did, since two grids that don't line up would show a seam. 2.0's hero had no grid |
+| Below 768px | Padding 20px; heading 28px on a 36px line, the page header title's size, so it fits a 320px screen without horizontal scrolling. 2.0 had no small-screen hero |
 
 ### Wells and empty states
 
-2.0's inset panel, and the message that takes an empty list's place.
+A flat panel, and the message that takes an empty list's place.
 
 ```html
 <div class="well well-empty">
@@ -788,8 +794,8 @@ A big figure with a small label above it, for the few numbers a home page opens 
 
 | Part | Spec |
 | --- | --- |
-| Well (`.well`) | Padding 19px, 20px with the border; margin-bottom 18px, not 2.0's 20px; `--bv-color-surface-alt`; 1px `--bv-color-border-soft` border; radius 6px; `--bv-shadow-well`, so it sits into the page. Its last child drops its bottom margin, so the padding alone sets the space inside. 2.0 had no such rule, and a paragraph's margin showed below the text |
-| Empty state (`.well-empty`) | On a `.well`. Padding 35px top and bottom, 36px with the border; no fill or shadow, and a 1px dashed `--bv-color-border` edge, a space waiting to be filled; text centered in `--bv-color-muted`; paragraphs centered as blocks too, so their 56ch cap doesn't push them to one side |
+| Well (`.well`) | Padding 19px, 20px with the border; margin-bottom 18px, not 2.0's 20px; `--bv-color-surface-alt`; 1px `--bv-color-border` hairline; radius 9px; flat, with no shadow. Its last child drops its bottom margin, so the padding alone sets the space inside. 2.0 had no such rule, and a paragraph's margin showed below the text |
+| Empty state (`.well-empty`) | On a `.well`. Padding 35px top and bottom, 36px with the border; no fill, and a 1px dashed `--bv-color-field-border` edge, a space waiting to be filled; text centered in `--bv-color-muted`; paragraphs centered as blocks too, so their 56ch cap doesn't push them to one side |
 | Content | Say what would be here and how to add the first one, in a sentence or two; a lead-in in `<strong>`; a button or link for the next step in its own paragraph. Use it in place of the list, not inside an empty table |
 
 ### Patterns
