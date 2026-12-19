@@ -349,7 +349,8 @@
      These are worked out on every element rather than once on the root,
      so --bv-lift or --bv-shadow-rgb set on a sidebar or a single button
      reaches the shadows inside it. The flip side: to replace one of these
-     tokens, set it on the control's own class, or on *, not on :root. The
+     eight tokens, set it on the control's own class, or on *, not on :root
+     (--bv-lift and --bv-shadow-rgb themselves still work on :root). The
      dark pair must stay the same, as with the colors. */
   :where(*) {
     --bv-shadow-button: inset 0 1px 0 #FFFFFF, 0 1px 1px rgba(var(--bv-shadow-rgb), calc(0.08 * var(--bv-lift)));
@@ -1086,17 +1087,17 @@
 
   /* Pressed, or latched down as a toggle: the face goes flat, sinks into
      the page and moves down 1px, so the state doesn't rely on color
-     alone. */
+     alone. The fill changes in 80ms, as quickly as the gradient goes, so
+     a toggle latched by a script doesn't show a flat face mid-fade. */
   .btn:is(:active, .active, [aria-pressed="true"]) {
     background-color: var(--bv-btn-bg-active);
     background-image: none;
     box-shadow: var(--bv-btn-shadow-pressed);
+    transition-duration: var(--bv-duration-fast);
   }
 
-  /* A press is quicker than a change of state. */
   .btn:active {
     transform: translateY(1px);
-    transition-duration: var(--bv-duration-fast);
   }
 
   /* Forced colors drop the shadow and the fill, so a pressed or latched

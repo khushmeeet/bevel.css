@@ -23,6 +23,8 @@ Everything in bevel.css sits in `@layer bevel.*`. Write your app's CSS outside a
 }
 ```
 
+The eight shadow tokens (every `--bv-shadow-*` but `--bv-shadow-rgb`) are the exception: they're worked out on each element, so replace one on the control's class or on `*`. `--bv-lift` and `--bv-shadow-rgb` work on `:root` or on any element.
+
 ## Developing
 
 Needs Node and Go.

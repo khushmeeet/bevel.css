@@ -100,6 +100,7 @@ test("pagination press sinks the link and moves it down", async ({ page }) => {
 // --bv-lift and --bv-shadow-rgb reach the shadows inside whatever element
 // they're set on, not only from the root.
 test("--bv-lift set on part of the page scales the shadows inside it", async ({ page }) => {
+  await page.addStyleTag({ content: ":root { --bv-duration-fast: 0s; --bv-duration: 0s; }" });
   const shadow = () => page.locator("#btn-default").evaluate((el) => getComputedStyle(el).boxShadow);
   const before = await shadow();
   await page.locator("#buttons-variants").evaluate((el) => el.style.setProperty("--bv-lift", "0"));

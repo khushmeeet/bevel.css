@@ -180,7 +180,7 @@ White text on a colored button is measured from the tops of the letters, about a
 | `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.1:1 / 7.1:1 against the bar |
 | `--bv-color-brand` | #26221D | #ECE6DC | Brand | 13.7:1 / 13.2:1 |
 
-**Kept for later: the sand bar.** A stronger light bar, two steps darker than the page, was the runner-up when the bar's tone was chosen. To try it, set these in light mode; dark mode is unchanged.
+**Kept for later: the sand bar.** A stronger light bar, two steps darker than the page, was the runner-up when the bar's tone was chosen. To try it, set these in light mode, the colors on `:root` and `--bv-shadow-navbar` on `.navbar-inner`, since shadow tokens are worked out on each element; dark mode is unchanged.
 
 | Token | Sand value | Contrast |
 | --- | --- | --- |
@@ -343,11 +343,11 @@ Raised controls have a white line along their top inside edge and a 1px shadow u
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--bv-duration-fast` | 80ms | A button's press: its transform and shadow |
-| `--bv-duration` | 150ms | Link and navbar link color; field border |
+| `--bv-duration-fast` | 80ms | A press of a button or page link: its transform, shadow and fill; a toggle latching |
+| `--bv-duration` | 150ms | Link and navbar link color; field border; the hover fill of buttons and page links |
 | `--bv-ease` | ease | All transitions |
 
-- Only `color`, `border-color`, `box-shadow` and a button's 1px `transform` may animate. Nothing that changes layout.
+- Only `color`, `background-color`, `border-color`, `box-shadow` and the 1px press `transform` of a button or page link may animate. Nothing that changes layout.
 - Under `prefers-reduced-motion: reduce`, every transition and animation runs in 0.01ms.
 - The animated striped progress bar is the only looping animation, as before.
 
