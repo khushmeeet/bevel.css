@@ -3,261 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tasks, a bevel.css demo</title>
-  <!-- No CSS of its own: every class comes from bevel.css. The script below
-       only keeps the made-up data and swaps classes and text. -->
+  <title>Overview · money</title>
+  <!-- A made-up app to show bevel.css in use. It has no CSS of its own:
+       every class on these pages comes from bevel.css. -->
   <link rel="stylesheet" href="../bevel.css">
+  <script src="theme.js"></script>
 </head>
-<body>
-  <header class="bar">
-    <div class="wrap">
-      <span class="bar-name">Tasks</span>
-      <span id="total-open">0 open</span>
+<body class="grid-paper">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="navbar navbar-sticky">
+    <div class="navbar-inner">
+      <div class="container">
+        <a class="brand" href="index.html">money</a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" aria-current="page">Overview</a>
+          <a href="transactions.html">Transactions</a>
+          <a href="budgets.html">Budgets</a>
+          <a href="accounts.html">Accounts</a>
+        </nav>
+        <nav class="nav nav-end" aria-label="Preferences">
+          <a href="settings.html">Settings</a>
+          <button type="button" data-theme-toggle title="Switch to dark mode" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 10.1A6 6 0 0 1 5.9 2.5a6 6 0 1 0 7.6 7.6Z"/></svg>
+            <span class="visually-hidden">Switch to dark mode</span>
+          </button>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="shell">
-      <nav class="side" id="lists" aria-label="Lists">
-        <h2 class="label">Lists</h2>
-      </nav>
-
-      <main class="main stack">
-        <div class="cluster">
-          <h1 id="title">All tasks</h1>
-          <small id="summary"></small>
-          <span class="progress" id="progress" role="progressbar" aria-label="Done" aria-valuemin="0" aria-valuemax="100"><span></span></span>
+  <main class="container" id="main">
+    <section class="section">
+      <div class="hero-unit hero-unit-grid">
+        <h1>$464.42 left for October</h1>
+        <p>You&rsquo;ve spent $2,135.58 of the $2,600 you budgeted, with 20 days to go. Subscriptions ran over; everything else still has room.</p>
+        <div class="btn-toolbar">
+          <a class="btn btn-primary btn-large" href="add.html">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg>
+            Add a transaction
+          </a>
+          <a class="btn btn-large" href="accounts.html#import">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 10V2.5"/><path d="M4.5 6 8 2.5 11.5 6"/><path d="M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2"/></svg>
+            Import a statement
+          </a>
         </div>
+      </div>
 
-        <form class="cluster" id="add">
-          <input class="field" id="draft" type="text" aria-label="New task" autocomplete="off">
-          <button class="btn btn-primary" type="submit">Add</button>
-        </form>
+      <div class="alert alert-info" role="status">
+        <strong>2 imported transactions need a category</strong> before they count toward a budget. <a href="transactions.html?show=review">Review them</a>
+      </div>
+
+      <dl class="row cols-4 stats">
+        <div>
+          <dt>Income</dt>
+          <dd>$3,301.72</dd>
+        </div>
+        <div>
+          <dt>Spent</dt>
+          <dd>$2,135.58 <small>of $2,600</small></dd>
+        </div>
+        <div>
+          <dt>Moved to savings</dt>
+          <dd>$500.00</dd>
+        </div>
+        <div>
+          <dt>Net worth</dt>
+          <dd>$48,210.37</dd>
+        </div>
+      </dl>
+
+      <div class="row cols-2">
+        <div>
+          <h2>Recent</h2>
+          <table class="table table-condensed table-striped">
+            <thead>
+              <tr><th>Date</th><th>Payee</th><th class="text-right">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><time datetime="2026-10-11">Oct 11</time></td><td>Dog-eared Books <span class="label label-info">Pending</span></td><td class="text-right">&minus;$16.00</td></tr>
+              <tr><td><time datetime="2026-10-11">Oct 11</time></td><td>Northside Coffee <span class="label label-info">Pending</span></td><td class="text-right">&minus;$6.50</td></tr>
+              <tr><td><time datetime="2026-10-11">Oct 11</time></td><td>SQ *HILLTOP <span class="label label-warning">Needs category</span></td><td class="text-right">&minus;$12.00</td></tr>
+              <tr><td><time datetime="2026-10-10">Oct 10</time></td><td>Lucia&rsquo;s Pizzeria</td><td class="text-right">&minus;$58.30</td></tr>
+              <tr><td><time datetime="2026-10-10">Oct 10</time></td><td>AMZN MKTP US*2K4L1 <span class="label label-warning">Needs category</span></td><td class="text-right">&minus;$27.43</td></tr>
+              <tr><td><time datetime="2026-10-10">Oct 10</time></td><td>Offsite backup storage</td><td class="text-right">&minus;$13.00</td></tr>
+              <tr><td><time datetime="2026-10-09">Oct 9</time></td><td>Greenleaf Market</td><td class="text-right">&minus;$101.35</td></tr>
+              <tr><td><time datetime="2026-10-09">Oct 9</time></td><td>City Bikeshare</td><td class="text-right">&minus;$6.00</td></tr>
+            </tbody>
+          </table>
+          <p><a href="transactions.html">All 28 transactions</a></p>
+        </div>
 
         <div>
-          <div class="toolbar">
-            <div class="seg" role="group" aria-label="Show" id="filters">
-              <button class="seg-btn" type="button" data-filter="Open">Open</button>
-              <button class="seg-btn" type="button" data-filter="Done">Done</button>
-              <button class="seg-btn" type="button" data-filter="All">All</button>
-            </div>
-            <button class="btn" type="button" id="clear">Clear done</button>
-          </div>
-          <div class="banner" id="undo-banner" hidden>
-            <span id="undo-text"></span>
-            <button class="link-btn" type="button" id="undo">Undo</button>
-          </div>
-          <div id="rows"></div>
-          <div class="empty" id="empty" hidden>
-            <strong id="empty-title"></strong>
-            <small id="empty-text"></small>
-          </div>
+          <h2>Budgets <small>October</small></h2>
+          <table class="table table-condensed table-striped">
+            <thead>
+              <tr><th>Category</th><th class="text-right">Left</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rent</td><td class="text-right">$0.00</td><td><span class="label">Paid</span></td></tr>
+              <tr><td>Groceries</td><td class="text-right">$237.53</td><td><span class="label label-success">On track</span></td></tr>
+              <tr><td>Dining out</td><td class="text-right">$15.70</td><td><span class="label label-warning">Close</span></td></tr>
+              <tr><td>Transport</td><td class="text-right">$74.00</td><td><span class="label label-success">On track</span></td></tr>
+              <tr><td>Utilities</td><td class="text-right">$47.16</td><td><span class="label">Paid</span></td></tr>
+              <tr><td>Subscriptions</td><td class="text-right">&minus;$11.97</td><td><span class="label label-important">Over</span></td></tr>
+              <tr><td>Fun</td><td class="text-right">$102.00</td><td><span class="label label-success">On track</span></td></tr>
+            </tbody>
+          </table>
+          <p><a href="budgets.html">October budgets</a></p>
         </div>
-      </main>
-    </div>
-  </div>
-
-  <template id="row">
-    <div class="row">
-      <button class="check-hit" type="button" data-act="toggle">
-        <span class="check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      </button>
-      <div class="row-text">
-        <span class="row-title"></span>
-        <span class="meta"><span class="dot"></span><span data-list></span><span aria-hidden="true">·</span><span data-due></span></span>
       </div>
-      <button class="btn btn-icon" type="button" data-act="edit" aria-label="Edit task"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button>
-      <button class="btn btn-icon" type="button" data-act="delete" aria-label="Delete task"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
-      <form class="cluster" hidden>
-        <input class="field" type="text" aria-label="Edit task" autocomplete="off">
-        <button class="btn btn-primary" type="submit">Save</button>
-        <button class="btn" type="button" data-act="cancel">Cancel</button>
-      </form>
-    </div>
-  </template>
+    </section>
+  </main>
 
-  <script>
-    const lists = [
-      { id: "all", name: "All tasks", dot: "" },
-      { id: "personal", name: "Personal", dot: "coral" },
-      { id: "work", name: "Work", dot: "sky" },
-      { id: "errands", name: "Errands", dot: "sun" },
-    ];
-    const byId = Object.fromEntries(lists.map((l) => [l.id, l]));
-    const state = {
-      list: "all", filter: "Open", editing: null, deleted: null, nextId: 20,
-      tasks: [
-        { id: 1, title: "Renew car registration", list: "errands", due: "Overdue · Mon", overdue: true, done: false },
-        { id: 2, title: "Review hearth deploy logs", list: "work", due: "Today", done: false },
-        { id: 3, title: "Write the bevel.css README", list: "work", due: "Tomorrow", done: false },
-        { id: 4, title: "Call mom", list: "personal", due: "Today", done: false },
-        { id: 5, title: "Pick up dry cleaning", list: "errands", due: "Fri", done: false },
-        { id: 6, title: "Book dentist appointment", list: "personal", due: "Next week", done: false },
-        { id: 7, title: "Pay electricity bill", list: "personal", due: "Done Sat", done: true },
-        { id: 8, title: "Order printer ink", list: "errands", due: "Done Fri", done: true },
-      ],
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const rowEls = new Map();
-    const inList = (t) => state.list === "all" || t.list === state.list;
-
-    // Sidebar buttons, made once and updated in place.
-    for (const l of lists) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "side-btn";
-      b.innerHTML = '<span class="dot"></span><span></span><span class="count"></span>';
-      if (l.dot) b.firstChild.classList.add(l.dot);
-      b.children[1].textContent = l.name;
-      b.onclick = () => { state.list = l.id; state.editing = null; render(); };
-      l.el = b;
-      $("lists").append(b);
-    }
-
-    // Rows are kept by task id and updated in place, so a ticked checkbox
-    // pops once, when it is ticked, and not again on every redraw.
-    function rowFor(t) {
-      let el = rowEls.get(t.id);
-      if (el) return el;
-      el = $("row").content.firstElementChild.cloneNode(true);
-      el.querySelector(".check").style.animation = t.done ? "none" : "";
-      el.addEventListener("click", (e) => {
-        const act = e.target.closest("[data-act]")?.dataset.act;
-        if (act) actions[act](t.id);
-      });
-      el.querySelector("form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const text = e.target.elements[0].value.trim();
-        if (!text) return;
-        find(t.id).title = text;
-        state.editing = null;
-        render();
-        el.querySelector("[data-act=edit]").focus();
-      });
-      el.querySelector("form input").addEventListener("keydown", (e) => {
-        if (e.key === "Escape") actions.cancel(t.id);
-      });
-      rowEls.set(t.id, el);
-      return el;
-    }
-
-    const find = (id) => state.tasks.find((t) => t.id === id);
-    const actions = {
-      toggle(id) {
-        const t = find(id);
-        rowEls.get(id).querySelector(".check").style.animation = "";
-        if (t.done) Object.assign(t, { done: false, due: t.prevDue || "No date" });
-        else Object.assign(t, { done: true, prevDue: t.due, due: "Done today" });
-        render();
-      },
-      edit(id) {
-        state.editing = id;
-        render();
-        const input = rowEls.get(id).querySelector("form input");
-        input.value = find(id).title;
-        input.focus();
-      },
-      cancel(id) {
-        state.editing = null;
-        render();
-        rowEls.get(id).querySelector("[data-act=edit]").focus();
-      },
-      delete(id) {
-        const index = state.tasks.findIndex((t) => t.id === id);
-        state.deleted = { task: state.tasks[index], index };
-        state.tasks.splice(index, 1);
-        rowEls.get(id).remove();
-        rowEls.delete(id);
-        render();
-        $("undo").focus();
-      },
-    };
-
-    function render() {
-      const scoped = state.tasks.filter(inList);
-      const open = scoped.filter((t) => !t.done).length;
-      const done = scoped.length - open;
-      const shown = scoped.filter((t) => state.filter === "All" || (state.filter === "Open" ? !t.done : t.done));
-      const current = byId[state.list];
-      const pct = scoped.length ? Math.round((done / scoped.length) * 100) : 0;
-
-      $("total-open").textContent = state.tasks.filter((t) => !t.done).length + " open";
-      for (const l of lists) {
-        const on = l.id === state.list;
-        l.el.classList.toggle("on", on);
-        on ? l.el.setAttribute("aria-current", "true") : l.el.removeAttribute("aria-current");
-        l.el.lastChild.textContent = state.tasks.filter((t) => !t.done && (l.id === "all" || t.list === l.id)).length;
-      }
-
-      $("title").textContent = current.name;
-      $("summary").textContent = `${open} open · ${done} done`;
-      $("progress").setAttribute("aria-valuenow", pct);
-      $("progress").firstChild.style.width = pct + "%";
-      $("draft").placeholder = "Add a task to " + (state.list === "all" ? "Personal" : current.name);
-
-      for (const b of $("filters").children) {
-        const on = b.dataset.filter === state.filter;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", on);
-      }
-      $("clear").hidden = done === 0;
-      $("undo-banner").hidden = !state.deleted;
-      if (state.deleted) $("undo-text").textContent = `Deleted “${state.deleted.task.title}”`;
-
-      const rows = shown.map((t) => {
-        const el = rowFor(t);
-        const editing = state.editing === t.id;
-        el.classList.toggle("done", t.done);
-        el.querySelector(".check").classList.toggle("on", t.done);
-        const hit = el.querySelector(".check-hit");
-        hit.setAttribute("aria-pressed", t.done);
-        hit.setAttribute("aria-label", t.done ? "Mark as not done" : "Mark as done");
-        el.querySelector(".row-title").textContent = t.title;
-        el.querySelector(".meta .dot").className = "dot " + byId[t.list].dot;
-        el.querySelector("[data-list]").textContent = byId[t.list].name;
-        const due = el.querySelector("[data-due]");
-        due.textContent = t.due;
-        due.className = t.overdue && !t.done ? "bad" : "";
-        for (const child of el.children) child.hidden = editing ? child.tagName !== "FORM" : child.tagName === "FORM";
-        return el;
-      });
-      $("rows").replaceChildren(...rows);
-
-      $("empty").hidden = shown.length > 0;
-      $("empty-title").textContent = state.filter === "Done" ? "Nothing finished yet" : "All clear";
-      $("empty-text").textContent = state.filter === "Done" ? "Tasks you check off show up here." : "Add a task above to get started.";
-    }
-
-    $("add").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = $("draft").value.trim();
-      if (!title) return;
-      const list = state.list === "all" ? "personal" : state.list;
-      state.tasks.unshift({ id: state.nextId++, title, list, due: "No date", done: false });
-      if (state.filter === "Done") state.filter = "Open";
-      $("draft").value = "";
-      render();
-    });
-    $("filters").addEventListener("click", (e) => {
-      if (!e.target.dataset.filter) return;
-      state.filter = e.target.dataset.filter;
-      render();
-    });
-    $("clear").addEventListener("click", () => {
-      state.tasks = state.tasks.filter((t) => !(t.done && inList(t)));
-      state.deleted = null;
-      render();
-      $("draft").focus();
-    });
-    $("undo").addEventListener("click", () => {
-      const { task, index } = state.deleted;
-      state.tasks.splice(index, 0, task);
-      state.deleted = null;
-      render();
-    });
-
-    render();
-  </script>
+  <footer class="container">
+    <hr>
+    <p class="muted">money runs on hearth-01. Every figure here is made up. Styled with <a href="../site/index.html">bevel.css</a> 0.7.0 and no CSS of its own.</p>
+  </footer>
 </body>
 </html>

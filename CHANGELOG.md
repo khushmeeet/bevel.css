@@ -4,30 +4,29 @@ Each release ships as `bevel-<version>.css`. Before 1.0, breaking changes ship i
 
 ## [0.7.0] - 2026-12-19
 
-**Breaking: a new library.** bevel moves to a lean, warm-neutral look in which only interactive elements have depth, built to the new spec in `bevel.css — Product Spec.md`. Content sits flat on a white page; controls are bevelled; one blue marks the main action. Every class name, token and size is new, so an app upgrading from 0.6.0 must be rewritten against the [reference](site/reference.html). Each app keeps its own copy, so nothing changes until it does.
+A new look on the same classes: warm greys on a white page, one blue, and depth only on what you can press. Class names, markup, layers and layout are unchanged, so an app upgrades by swapping the file. Every component is redrawn, so check each app after upgrading.
 
 ### Added
 
-- Design tokens on `:root`, with short names and no prefix: surfaces, lines, text, action, status pairs, category dots, depth, type, sizing, spacing, radius and motion. Overriding `--accent`, `--accent-top` and `--accent-edge` rethemes every blue part, and `--lift` scales every resting shadow from 0 (flat) to 2 (heavy).
-- Components: `.bar` (navbar), `.btn` with `.btn-primary` and `.btn-icon`, `.field`, `.seg` and `.seg-btn`, a switch (`.row-btn`, `.track`, `.knob`), a checkbox (`.check-hit`, `.check`), `.side-btn`, `.row`, `table.list`, `.pill`, `.dot`, `.banner` with `.link-btn`, `.progress` and `.label`. States are `.on`, `.done`, `disabled` and the status classes `.ok`, `.warn`, `.bad` and `.neutral`.
-- Layout helpers: `.wrap`, `.stack`, `.cluster`, `.toolbar`, `.section`, `.shell` with `.side` and `.main`, `.scroll` and `.empty`. Parts that the demo needs: `.bar-name`, `.count`, `.row-text`, `.row-title`, `.meta`, `.lead` and `.display`.
-- Small rewards: a pressed button moves down 1px; a switch knob overshoots and settles; a ticked checkbox pops once; a progress bar eases forward. All three motions are off under `prefers-reduced-motion`.
-- On a touch screen (`pointer: coarse`), controls grow to 40px.
-- `[hidden]` always hides, even on a component that sets `display`.
-- The demo is now Tasks, the app from the design canvas, built with bevel.css classes and inline SVG only.
+- `--bv-lift` scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength.
+- Tokens: `--bv-color-text-soft` (the lead and hero text), `--bv-color-field-border` (field, add-on and empty-well edges), `--bv-color-button-top`, `--bv-color-primary-top` and `--bv-color-danger-top` (the top of each button face), `--bv-shadow-rgb` (the warm brown shadows are drawn in) and `--bv-shadow-pressed-accent`.
+- On a touch screen (`pointer: coarse`), buttons and single-line fields grow to 40px.
 
 ### Changed
 
-- **Breaking:** controls are 30px tall and text is 13–14px in the system font; rows are 36px.
-- **Breaking:** cool greys are now warm greys, shadows are warm brown, and the blue is #1A5AE0.
-- **Breaking:** the navbar is a light raised bar instead of a dark one.
-- The file is under 12 KB unminified and starts with its version, `/* bevel.css v0.7.0 */`, so a release is the file as it is.
+- **Breaking:** the palette is warm greys: text #26221D, muted #726B61, the page #FFFFFF, wells and the hero #F7F3ED, hairlines #ECE7DE. The one blue is #1A5AE0 for links, primary buttons and focus; danger is #B5301E. Every text pair still reaches 4.5:1, in light and dark. Dark mode takes the same warm cast.
+- **Breaking:** type is the system's own interface font (`system-ui`) in place of Helvetica Neue, still 14px on a 20px line. `h1` is 28px, an `h2` section label 11px and muted, the lead and hero text 15px on a 24px line, stat figures 28px.
+- **Breaking:** radii are 5px, 7px and 9px, up from 3px, 4px and 6px; badges are fully round.
+- Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised the same way.
+- Content is flat, drawn with hairlines only: wells, alerts, labels, badges and the hero unit lose their shadows and emboss, and the hero unit gains a hairline edge. Tables lose row hover; `.table-striped` keeps a faint warm band. The `hr` is a single hairline.
+- **Breaking:** the navbar is a light bar, white at the top, with a hairline under it, in place of the graphite bar. Links are 13px muted; the current one is a raised chip with darker, bolder text. The brand is 13px bold with 0.14em tracking.
+- Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px.
+- Progress tracks are round-ended and sunk; bars are flat with a lighter start, in place of the gloss.
+- Transitions: a press takes 80ms and a change of state 150ms, eased.
 
 ### Removed
 
-- **Breaking:** dark mode and `data-theme`, grid paper, the hero unit, alerts, labels and badges, pagination, wells, stats, input add-ons, the striped and bordered table variants, `.btn-small` and `.btn-large`, `.btn-danger`, `.btn-group` and `.btn-toolbar`, the `.row` column grid, `.visually-hidden`, and every `--bv-` token. Build these in an app if it needs them, or add them to the spec first.
-- **Breaking:** cascade layers. bevel.css no longer uses `@layer`; its selectors stay at three classes or fewer, so an app's own CSS loaded after it wins on ordinary specificity.
-- The money demo and `GAPS.md`, which described the old library.
+- **Breaking:** the tokens for the gloss, emboss and glow, and the shadows of flat things: `--bv-sheen`, `--bv-sheen-accent`, `--bv-emboss`, `--bv-emboss-dark`, `--bv-glow`, `--bv-color-etch`, `--bv-shadow-raised`, `--bv-shadow-focus`, `--bv-shadow-focus-error`, `--bv-shadow-well`, `--bv-shadow-label` and `--bv-duration-slow`. An app that sets or reads one should drop it.
 
 ## [0.6.0] - 2026-10-18
 
