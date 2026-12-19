@@ -174,7 +174,7 @@ White text on a colored button is measured from the tops of the letters, about a
 | --- | --- | --- | --- | --- |
 | `--bv-color-navbar-top` | #F7F3EC | #27231F | Top of the bar's gradient |  |
 | `--bv-color-navbar` | #EFEAE1 | #1F1C19 | Bottom of the gradient; flat fallback |  |
-| `--bv-color-navbar-current` | #E2DBCF | #161411 | Top and bottom edges of the current link's tab, which lifts to `--bv-color-navbar-top` at its middle |  |
+| `--bv-color-navbar-current` | #E2DBCF | #161411 | The current link's sunken tab |  |
 | `--bv-color-navbar-link` | #6E675D | #A39B8E | Links | 4.8:1 / 5.9:1 at the bar's midpoint; 4.7:1 light at its bottom |
 | `--bv-color-navbar-link-active` | #26221D | #ECE6DC | Hovered and current links | 11.5:1 / 14.8:1 on the tab |
 | `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.1:1 / 7.1:1 against the bar |
@@ -334,7 +334,7 @@ Raised controls have a white line along their top inside edge and a 1px shadow u
 | `--bv-shadow-field` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Text fields, selects, textareas |
 | `--bv-shadow-track` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Progress track |
 | `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #DDD5C8 | A highlight along the navbar's top and the hairline under it, shadows so the bar stays 40px |
-| `--bv-shadow-navbar-current` | inset 0 4px 6px -4px rgba(80,55,20,.2), inset 0 -4px 6px -4px rgba(80,55,20,.2) | The current navbar link's tab: a soft shade along its top and bottom edges that fades out a few pixels in; dark: the same in rgba(0,0,0,.5) |
+| `--bv-shadow-navbar-current` | inset 0 2px 3px rgba(80,55,20,.1) | The current navbar link's sunken tab: a light shade inside its top edge; dark: inset 0 2px 4px rgba(0,0,0,.3) |
 
 - A button's face is a gradient from its `-top` color to its fill, under its own shadow. Hover changes the bottom color; pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
 - Wells, alerts, labels, badges, tables and the hero unit have no shadow.
@@ -425,7 +425,7 @@ A light warm bar across the top: 40px tall, a step darker than the page, with a 
 | Row (`.navbar .container`) | Flex, wraps, items stretch to full bar height |
 | Link (`.nav > a`) | 13px on an 18px line; padding 11px 10px, so it fills the 40px bar from top to bottom, as in 0.6.0; no radius; `--bv-color-navbar-link`; no underline; never wraps |
 | Link, hover | `--bv-color-navbar-link-active` over 150ms; background unchanged; only on pointers that hover |
-| Link, current (`.active` or `aria-current="page"`) | Sinks into the bar, as in 0.6.0: a tab the bar's full height, sunk at its top and bottom edges and lifting gently through the middle: a gradient from `--bv-color-navbar-current` at both ends to `--bv-color-navbar-top` at the center, under `--bv-shadow-navbar-current`, a soft shade along each edge; text in `--bv-color-navbar-link-active`. The tab's shape and the stronger text mark it, so it doesn't rely on color |
+| Link, current (`.active` or `aria-current="page"`) | Sinks into the bar, as in 0.6.0: a tab the bar's full height, filled with `--bv-color-navbar-current` under `--bv-shadow-navbar-current`, a light shade inside its top edge; text in `--bv-color-navbar-link-active`. The tab's shape and the stronger text mark it, so it doesn't rely on color |
 | Button (`.nav > button`) | Looks like a link, for an action in the bar such as a light and dark switch: the link's type, padding and colors, no border or fill, `cursor: pointer`. Its content is centered in the bar with a 5px gap, so an icon on its own sits in the middle; name an icon-only button with a `.visually-hidden` span. A `hidden` button stays hidden |
 | Link and brand, focus | 2px `--bv-color-navbar-focus` outline with `outline-offset: -2px`, so it stays inside the bar and shows on it |
 | Divider (`.divider-vertical`) | 1px wide, margin 12px 9px; `--bv-color-field-border`, a hairline; hidden below 768px |
