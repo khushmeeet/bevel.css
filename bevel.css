@@ -75,11 +75,11 @@
     --bv-color-link: #1A5AE0;
     --bv-color-link-hover: #1448BD;
     --bv-color-primary: #1A5AE0;
-    --bv-color-primary-top: #467DE6;
+    --bv-color-primary-top: #4379E5;
     --bv-color-primary-hover: #1752D2;
     --bv-color-primary-active: #1448BD;
     --bv-color-danger: #B5301E;
-    --bv-color-danger-top: #D65848;
+    --bv-color-danger-top: #D35444;
     --bv-color-danger-hover: #A62B1B;
     --bv-color-danger-active: #93241A;
     --bv-color-on-accent: #FFFFFF;
@@ -215,11 +215,11 @@
       --bv-color-link: #79A8F7;
       --bv-color-link-hover: #A3C3FA;
       --bv-color-primary: #2360DA;
-      --bv-color-primary-top: #487CE7;
+      --bv-color-primary-top: #4477E4;
       --bv-color-primary-hover: #1F58CB;
       --bv-color-primary-active: #1A4BAF;
       --bv-color-danger: #B93A2B;
-      --bv-color-danger-top: #D3574A;
+      --bv-color-danger-top: #CF5245;
       --bv-color-danger-hover: #AA3427;
       --bv-color-danger-active: #8F2B20;
       --bv-color-button: #2B2723;
@@ -301,11 +301,11 @@
     --bv-color-link: #79A8F7;
     --bv-color-link-hover: #A3C3FA;
     --bv-color-primary: #2360DA;
-    --bv-color-primary-top: #487CE7;
+    --bv-color-primary-top: #4477E4;
     --bv-color-primary-hover: #1F58CB;
     --bv-color-primary-active: #1A4BAF;
     --bv-color-danger: #B93A2B;
-    --bv-color-danger-top: #D3574A;
+    --bv-color-danger-top: #CF5245;
     --bv-color-danger-hover: #AA3427;
     --bv-color-danger-active: #8F2B20;
     --bv-color-button: #2B2723;
@@ -1218,8 +1218,13 @@
   }
 
   /* Square at least, as tall as the field. */
+  /* Its content is centered, so it stays level with the field's text
+     when a touch screen makes the field 40px tall. */
   .add-on {
+    display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     min-width: 1.875rem;
     padding: var(--bv-space-1) var(--bv-space-2);
     font-size: var(--bv-font-size);

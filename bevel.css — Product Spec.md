@@ -150,11 +150,11 @@ Warm greys on a white page, one blue for everything you can press or follow, and
 | --- | --- | --- | --- | --- |
 | `--bv-color-link` | #1A5AE0 | #79A8F7 | Links, checkbox and radio tint | 5.9:1 / 7.3:1 on the page; 5.3:1 / 6.4:1 or more on every warm surface and alert tint |
 | `--bv-color-link-hover` | #1448BD | #A3C3FA | Hovered links | 7.8:1 / 9.8:1 |
-| `--bv-color-primary-top` | #467DE6 | #487CE7 | Top of a primary button's face |  |
+| `--bv-color-primary-top` | #4379E5 | #4477E4 | Top of a primary button's face |  |
 | `--bv-color-primary` | #1A5AE0 | #2360DA | Bottom of a primary button's face; its pressed fill; the current page in pagination | 5.9:1 / 5.6:1 for white text |
 | `--bv-color-primary-hover` | #1752D2 | #1F58CB | Bottom of a hovered primary button's face | 6.6:1 / 6.3:1 |
 | `--bv-color-primary-active` | #1448BD | #1A4BAF | A primary button's edge; the current page's edge in pagination |  |
-| `--bv-color-danger-top` | #D65848 | #D3574A | Top of a danger button's face |  |
+| `--bv-color-danger-top` | #D35444 | #CF5245 | Top of a danger button's face |  |
 | `--bv-color-danger` | #B5301E | #B93A2B | Bottom of a danger button's face; its pressed fill | 6.2:1 / 5.7:1 for white text |
 | `--bv-color-danger-hover` | #A62B1B | #AA3427 | Bottom of a hovered danger button's face | 7.0:1 / 6.5:1 |
 | `--bv-color-danger-active` | #93241A | #8F2B20 | A danger button's edge |  |
@@ -166,7 +166,7 @@ Warm greys on a white page, one blue for everything you can press or follow, and
 | `--bv-color-button-border` | #D6CFC3 | #48423A | Default button border; its bottom edge is mixed 10% toward black |  |
 | `--bv-color-focus` | #1A5AE0 | #79A8F7 | Focus outline | 5.9:1 / 7.3:1 on the page; 5.3:1 / 6.7:1 on `--bv-color-surface-alt` |
 
-White text on a colored button is measured from the tops of the letters, about a third of the way down the face, to the bottom: the face darkens toward the bottom, and every pair stays at 4.5:1 or more. The design reference's #4A85F5 top is darkened to #467DE6 for this.
+White text on a colored button is measured from the tops of the letters, about a third of the way down the face, to the bottom: the face darkens toward the bottom, and every pair stays at 4.5:1 or more, about 4.6:1 at the letter tops. The design reference's #4A85F5 top is darkened to #4379E5 for this.
 
 ### Navbar
 
