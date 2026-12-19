@@ -90,8 +90,8 @@
     --bv-color-button-border: #D6CFC3;
     --bv-color-focus: #1A5AE0;
 
-    /* Navbar: a light warm bar, a step darker than the page, with a
-       highlight along its top and a hairline under it.
+    /* Navbar: a light warm bar, a step darker than the page, raised very
+       slightly, with a highlight along its top and a hairline under it.
        The current link sinks into it, as a pressed button does. */
     --bv-color-navbar: #EFEAE1;
     --bv-color-navbar-top: #F7F3EC;
@@ -185,7 +185,7 @@
     --bv-shadow-pressed-accent: inset 0 1px 3px rgba(var(--bv-shadow-rgb), 0.25);
     --bv-shadow-field: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
     --bv-shadow-track: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
-    --bv-shadow-navbar: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #DDD5C8;
+    --bv-shadow-navbar: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #DDD5C8, 0 1px 3px rgba(var(--bv-shadow-rgb), calc(0.08 * var(--bv-lift)));
     --bv-shadow-navbar-current: inset 0 2px 3px rgba(var(--bv-shadow-rgb), 0.1);
 
     /* Motion: a press takes 80ms, a change of state 150ms. */
@@ -279,7 +279,7 @@
       --bv-shadow-pressed-accent: inset 0 1px 3px rgba(0, 0, 0, 0.5);
       --bv-shadow-field: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
       --bv-shadow-track: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
-      --bv-shadow-navbar: 0 1px 0 #34302A;
+      --bv-shadow-navbar: 0 1px 0 #34302A, 0 1px 3px rgba(0, 0, 0, calc(0.3 * var(--bv-lift)));
       --bv-shadow-navbar-current: inset 0 2px 4px rgba(0, 0, 0, 0.3);
     }
   }
@@ -365,7 +365,7 @@
     --bv-shadow-pressed-accent: inset 0 1px 3px rgba(0, 0, 0, 0.5);
     --bv-shadow-field: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
     --bv-shadow-track: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
-    --bv-shadow-navbar: 0 1px 0 #34302A;
+    --bv-shadow-navbar: 0 1px 0 #34302A, 0 1px 3px rgba(0, 0, 0, calc(0.3 * var(--bv-lift)));
     --bv-shadow-navbar-current: inset 0 2px 4px rgba(0, 0, 0, 0.3);
   }
 
@@ -860,8 +860,9 @@
   }
 
   /* A light warm bar, a step darker than the page, with a highlight along
-     its top and a hairline under it. Both lines are shadows, not borders,
-     so the bar stays 40px tall. */
+     its top, a hairline under it and a faint shadow on the page, so it
+     sits just above the page. The lines are shadows, not borders, so the
+     bar stays 40px tall. */
   .navbar-inner {
     min-height: 2.5rem;
     background-color: var(--bv-color-navbar);
