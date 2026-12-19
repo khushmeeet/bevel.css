@@ -37,49 +37,33 @@ test("navbar-sticky-scrolled", async ({ page }) => {
   });
 });
 
-// Leaving a button slides the gloss back down as gradually as hovering slid
-// it up, and fades the fill back with it, under a gloss that covers the
-// whole face throughout, so nothing wipes across it. The screenshots above
-// freeze animations, so this reads the styles halfway through instead. The
-// motion token is stretched to 10s here so the test can't miss a 100ms
-// transition on a busy machine.
-test("button-unhover slides back under the gloss", async ({ page }) => {
-  await page.addStyleTag({ content: ":root { --bv-duration-fast: 10s; }" });
-  const button = page.locator("#btn-primary");
-  const rest = await button.evaluate((el) => {
-    const style = getComputedStyle(el);
-    return { fill: style.backgroundColor, gloss: style.backgroundImage, position: style.backgroundPosition };
-  });
-  await button.hover();
-  const hover = await button.evaluate((el) => {
-    el.getAnimations().forEach((a) => a.finish());
-    const style = getComputedStyle(el);
-    return { fill: style.backgroundColor, position: style.backgroundPosition };
-  });
-  await page.mouse.move(0, 0);
+// Buttons have no gloss in 0.7.0: the face is a gradient from the top
+// color down to the fill. Hover darkens the bottom of the face, and pressing
+// flattens it, sinks it and moves it down 1px. The screenshots below catch
+// how that looks; this checks the behaviour itself, on any platform. The
+// motion tokens are set to 0 so a press is read at its end, not mid-way.
+test("button hover darkens the face and a press sinks it", async ({ page }) => {
+  await page.addStyleTag({ content: ":root { --bv-duration-fast: 0s; --bv-duration: 0s; }" });
+  const button = page.locator("#btn-default");
+  const read = () =>
+    button.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { image: style.backgroundImage, transform: style.transform, shadow: style.boxShadow };
+    });
 
-  const halfway = await button.evaluate((el) => {
-    const transitions = el.getAnimations();
-    for (const transition of transitions) {
-      transition.pause();
-      transition.currentTime = 5000;
-    }
-    const style = getComputedStyle(el);
-    return {
-      properties: transitions.map((t) => t.transitionProperty).sort(),
-      fill: style.backgroundColor,
-      gloss: style.backgroundImage,
-      position: style.backgroundPosition,
-    };
-  });
-  expect(hover.position).not.toBe(rest.position);
-  expect(halfway.properties).toContain("background-color");
-  expect(halfway.properties.some((p) => p.startsWith("background-position"))).toBe(true);
-  expect(halfway.gloss).toBe(rest.gloss);
-  expect(halfway.position).not.toBe(rest.position);
-  expect(halfway.position).not.toBe(hover.position);
-  expect(halfway.fill).not.toBe(rest.fill);
-  expect(halfway.fill).not.toBe(hover.fill);
+  const rest = await read();
+  await button.hover();
+  const hover = await read();
+  await page.mouse.down();
+  const pressed = await read();
+  await page.mouse.up();
+
+  expect(rest.image).toContain("linear-gradient");
+  expect(hover.image).toContain("linear-gradient");
+  expect(hover.image).not.toBe(rest.image);
+  expect(pressed.image).toBe("none");
+  expect(pressed.transform).not.toBe(rest.transform);
+  expect(pressed.shadow).not.toBe(rest.shadow);
 });
 
 // Each state puts `target` into a state, then captures the `capture` region.
