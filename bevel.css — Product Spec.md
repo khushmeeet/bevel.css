@@ -188,7 +188,7 @@ White text on a colored button is measured from the tops of the letters, about a
 | `--bv-color-navbar` | #E4DDD0 |  |
 | `--bv-color-navbar-current` | #D6CDBF |  |
 | `--bv-color-navbar-link` | #665F55 | 4.7:1 at the bar's bottom |
-| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #D2C9BA, 0 1px 3px rgba(80,55,20,.08 × lift) |  |
+| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #D2C9BA, 0 1px 4px rgba(80,55,20,.14 × lift) |  |
 | Divider (`.divider-vertical` background) | #C9C0B1 |  |
 
 The current link's text, #26221D, is 10.0:1 on the sand tab.
@@ -333,7 +333,7 @@ Raised controls have a white line along their top inside edge and a 1px shadow u
 | `--bv-shadow-pressed-accent` | inset 0 1px 3px rgba(80,55,20,.25) | Pressed primary and danger buttons; the current page in pagination |
 | `--bv-shadow-field` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Text fields, selects, textareas |
 | `--bv-shadow-track` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Progress track |
-| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #DDD5C8, 0 1px 3px rgba(80,55,20,.08 × lift) | A highlight along the navbar's top, the hairline under it and a faint shadow on the page, so the bar sits very slightly raised; shadows so the bar stays 40px. Dark: 0 1px 0 #34302A, 0 1px 3px rgba(0,0,0,.3 × lift) |
+| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #DDD5C8, 0 1px 4px rgba(80,55,20,.14 × lift) | A highlight along the navbar's top, the hairline under it and a faint shadow on the page, so the bar sits very slightly raised; shadows so the bar stays 40px. Dark: 0 1px 0 #34302A, 0 1px 4px rgba(0,0,0,.45 × lift) |
 | `--bv-shadow-navbar-current` | inset 0 2px 3px rgba(80,55,20,.1) | The current navbar link's sunken tab: a light shade inside its top edge; dark: inset 0 2px 4px rgba(0,0,0,.3) |
 
 - A button's face is a gradient from its `-top` color to its fill, under its own shadow. Hover changes the bottom color; pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
@@ -421,7 +421,7 @@ A light warm bar across the top: 40px tall, a step darker than the page, very sl
 
 | Part | Spec |
 | --- | --- |
-| Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a highlight along its top, a 1px hairline under it and a faint 3px shadow on the page, drawn as shadows so the bar stays 40px; no radius; full viewport width |
+| Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a highlight along its top, a 1px hairline under it and a faint 4px shadow on the page, drawn as shadows so the bar stays 40px; no radius; full viewport width |
 | Row (`.navbar .container`) | Flex, wraps, items stretch to full bar height |
 | Link (`.nav > a`) | 13px on an 18px line; padding 11px 10px, so it fills the 40px bar from top to bottom, as in 0.6.0; no radius; `--bv-color-navbar-link`; no underline; never wraps |
 | Link, hover | `--bv-color-navbar-link-active` over 150ms; background unchanged; only on pointers that hover |
