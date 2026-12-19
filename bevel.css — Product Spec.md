@@ -180,7 +180,7 @@ White text on a colored button is measured from the tops of the letters, about a
 | `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.1:1 / 7.1:1 against the bar |
 | `--bv-color-brand` | #26221D | #ECE6DC | Brand | 13.7:1 / 13.2:1 |
 
-**Kept for later: the sand bar.** A stronger light bar, two steps darker than the page, was the runner-up when the bar's tone was chosen. To try it, set these in light mode; dark mode is unchanged.
+**Kept for later: the sand bar.** A stronger light bar, two steps darker than the page, was the runner-up when the bar's tone was chosen. To try it, set these in light mode, the colors on `:root` and `--bv-shadow-navbar` on `.navbar-inner`, since shadow tokens are worked out on each element; dark mode is unchanged.
 
 | Token | Sand value | Contrast |
 | --- | --- | --- |
@@ -323,7 +323,7 @@ Every border is 1px, and solid except the dashed edge of an empty well. The navb
 
 ### Shadows
 
-Raised controls have a white line along their top inside edge and a 1px shadow under them; sunk ones a shade along their top inside edge. Light-mode shadows are a warm brown, `--bv-shadow-rgb` (80, 55, 20), and `--bv-lift` (default 1) scales every resting shadow: 0 is flat, 2 heavier. Dark values are black and deeper.
+Raised controls have a white line along their top inside edge and a 1px shadow under them; sunk ones a shade along their top inside edge. Light-mode shadows are a warm brown, `--bv-shadow-rgb` (80, 55, 20), and `--bv-lift` (default 1) scales every resting shadow: 0 is flat, 2 heavier. Dark values are black and deeper. The shadow tokens are declared on every element (`:where(*)`), not once on `:root`, so `--bv-lift` and `--bv-shadow-rgb` set on any element reach the shadows inside it; the cost is that an app replaces a shadow token on the control's class or on `*`, not on `:root`.
 
 | Token | Light value | Used on |
 | --- | --- | --- |
@@ -336,18 +336,18 @@ Raised controls have a white line along their top inside edge and a 1px shadow u
 | `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #DDD5C8, 0 1px 4px rgba(80,55,20,.14 × lift) | A highlight along the navbar's top, the hairline under it and a faint shadow on the page, so the bar sits very slightly raised; shadows so the bar stays 40px. Dark: 0 1px 0 #34302A, 0 1px 4px rgba(0,0,0,.45 × lift) |
 | `--bv-shadow-navbar-current` | inset 0 2px 3px rgba(80,55,20,.1) | The current navbar link's sunken tab: a light shade inside its top edge; dark: inset 0 2px 4px rgba(0,0,0,.3) |
 
-- A button's face is a gradient from its `-top` color to its fill, under its own shadow. Hover changes the bottom color; pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
+- A button's face is a gradient from its `-top` color to transparent over its fill, which draws the same as a gradient to the fill, under its own shadow. Hover changes the fill, easing over 150ms (a gradient can't ease); pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
 - Wells, alerts, labels, badges, tables and the hero unit have no shadow.
 
 ### Motion
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--bv-duration-fast` | 80ms | A button's press: its transform and shadow |
-| `--bv-duration` | 150ms | Link and navbar link color; field border |
+| `--bv-duration-fast` | 80ms | A press of a button or page link: its transform, shadow and fill; a toggle latching |
+| `--bv-duration` | 150ms | Link and navbar link color; field border; the hover fill of buttons and page links |
 | `--bv-ease` | ease | All transitions |
 
-- Only `color`, `border-color`, `box-shadow` and a button's 1px `transform` may animate. Nothing that changes layout.
+- Only `color`, `background-color`, `border-color`, `box-shadow` and the 1px press `transform` of a button or page link may animate. Nothing that changes layout.
 - Under `prefers-reduced-motion: reduce`, every transition and animation runs in 0.01ms.
 - The animated striped progress bar is the only looping animation, as before.
 
@@ -547,7 +547,7 @@ A component is styled locally inside an app first. When a second app needs it, i
 Component variables: `--bv-btn-color`, `-top`, `-bg`, `-bg-hover`, `-bg-active`, `-border`, `-shadow`, `-shadow-pressed`, `-padding`, `-font-size`, `-line-height`, `-radius`.
 
 - **Rest:** a face from the `-top` color down to the fill, a white line along its top inside edge, a 1px warm shadow under it, and a bottom border mixed 10% toward black (`color-mix()`). `display: inline-flex`, content centered, 6px between an icon and text; links lose their underline.
-- **Hover** (pointers that hover only, so it never sticks after a tap): the bottom of the face darkens to the hover color. Text is unchanged.
+- **Hover** (pointers that hover only, so it never sticks after a tap): the bottom of the face darkens to the hover color over 150ms. Text is unchanged.
 - **Pressed** (`:active`, `.active` or `aria-pressed="true"`): the face goes flat in the pressed fill and the pressed shadow sinks it into the page. While held (`:active`), it also moves down 1px over 80ms. The weight doesn't change, so a latched toggle doesn't push its neighbours.
 - **Focus** (`:focus-visible`): 2px solid `--bv-color-focus` outline, 1px offset.
 - **Disabled** (`:disabled`, `.disabled` or `aria-disabled="true"`): opacity .5, shadow removed, `cursor: not-allowed`, no hover or press change.
@@ -620,7 +620,7 @@ A unit or fixed part of the value beside a field, such as `$`, `MB` or `git@`.
 | Part | Spec |
 | --- | --- |
 | Group (`.input-prepend`, `.input-append`) | Flex. The add-on's place in the markup picks its side, so the two classes do the same thing and 2.x markup works as written; a field with an add-on on each side uses both, or either. The field keeps its width and its modifier (`.input-small`, `.input-block`), and shrinks with `min-width: 0` when the add-ons leave too little room, so a group never widens the page |
-| Add-on (`.add-on`) | 14px / 20px; padding 4px 5px; at least 30px wide, so it's at least square; `--bv-color-muted` on `--bv-color-surface-alt`; 1px `--bv-color-field-border` border; radius 7px; never wraps or shrinks |
+| Add-on (`.add-on`) | 14px / 20px; padding 4px 5px; at least 30px wide, 40px on a touch screen, so it's at least square beside the field; `--bv-color-muted` on `--bv-color-surface-alt`; 1px `--bv-color-field-border` border with the field's `--bv-color-border-strong` top, so the top line doesn't change shade at the join; radius 7px; never wraps or shrinks |
 | Join | The add-on drops its border on the side that touches the field, so one 1px line divides them; the joined corners are square |
 | Focus | The field's usual ring, lifted with `z-index: 1` so an add-on after it doesn't cover it |
 | Error (`.control-group.error`) | Add-on text `--bv-alert-error-text` on `--bv-alert-error-bg`, border `--bv-color-error-border`, following the error alert. With `aria-invalid` alone, only the field turns red, as with the label |
@@ -675,7 +675,7 @@ Numbered links to the pages of a long list, joined into one strip.
 | Strip (`.pagination`) | Margin-bottom 18px and none on top, like a table; 2.0 had 18px both. The list is flex, wraps on a narrow screen with a 4px row gap, and has no bullets or padding |
 | Item (`li > a`, `li > span`) | 14px text on a 34px line; padding 0 14px; 36px tall; raised like a default button: a face from `--bv-color-button-top` to `--bv-color-button`, a 1px `--bv-color-button-border` border and `--bv-shadow-button`; no underline; tabular figures; never wraps. Each item overlaps the one before by 1px, so neighbours share one border. The first item keeps its start corners and the last its end corners at 7px |
 | Link | `--bv-color-link`, and `--bv-color-link-hover` on hover |
-| Hover | The bottom of the face darkens to `--bv-color-button-hover`; only on pointers that hover. Pressed, it goes flat in `--bv-color-button-active` with `--bv-shadow-pressed` |
+| Hover | The bottom of the face darkens to `--bv-color-button-hover` over 150ms; only on pointers that hover. Pressed, it goes flat in `--bv-color-button-active` with `--bv-shadow-pressed` and moves down 1px over 80ms, as a button does; the current page and pages you can't go to don't move |
 | Focus | Standard focus outline, lifted with `z-index: 1` so neighbours don't cover it |
 | Current (`aria-current="page"`, or `.active` on the `li`) | Weight 600 `--bv-color-on-accent` on flat `--bv-color-primary`, a `--bv-color-primary-active` border, `--bv-shadow-pressed-accent`, default cursor: filled and sunk like a pressed primary button, so it reads without color |
 | Disabled (a `span`, a link with `aria-disabled="true"`, or `.disabled` on the `li`) | `--bv-color-muted` on flat `--bv-color-surface` with no shadow, default cursor, no hover. Use a `span` for Previous on the first page, Next on the last, and an ellipsis between page numbers |

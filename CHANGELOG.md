@@ -8,7 +8,7 @@ A new look on the same classes: warm greys on a white page, one blue, and depth 
 
 ### Added
 
-- `--bv-lift` scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength.
+- `--bv-lift` scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength. Set it on `:root` for the whole page, or on any element, such as a sidebar or one button, for the shadows inside it; `--bv-shadow-rgb` works the same way.
 - Tokens: `--bv-color-text-soft` (the lead and hero text), `--bv-color-field-border` (field, add-on and empty-well edges), `--bv-color-button-top`, `--bv-color-primary-top` and `--bv-color-danger-top` (the top of each button face), `--bv-shadow-rgb` (the warm brown shadows are drawn in) and `--bv-shadow-pressed-accent`.
 - On a touch screen (`pointer: coarse`), buttons and single-line fields grow to 40px.
 
@@ -17,10 +17,11 @@ A new look on the same classes: warm greys on a white page, one blue, and depth 
 - **Breaking:** the palette is warm greys: text #26221D, muted #726B61, the page #FFFFFF, wells and the hero #F7F3ED, hairlines #ECE7DE. The one blue is #1A5AE0 for links, primary buttons and focus; danger is #B5301E. Every text pair still reaches 4.5:1, in light and dark. Dark mode takes the same warm cast.
 - **Breaking:** type is the system's own interface font (`system-ui`) in place of Helvetica Neue, still 14px on a 20px line. `h1` is 28px, an `h2` section label 11px and muted, the lead and hero text 15px on a 24px line, stat figures 28px.
 - **Breaking:** radii are 5px, 7px and 9px, up from 3px, 4px and 6px; badges are fully round.
-- Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised the same way.
+- Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face over 150ms, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised, hovered and pressed the same way.
 - Content is flat, drawn with hairlines only: wells, alerts, labels, badges and the hero unit lose their shadows and emboss, and the hero unit gains a hairline edge. Tables lose row hover; `.table-striped` keeps a faint warm band. The `hr` is a single hairline.
 - **Breaking:** the navbar is a light warm bar, #F7F3EC to #EFEAE1, a step darker than the page, with a hairline under it, in place of the graphite bar. Links are 13px muted; the current one still sinks into the bar as a tab its full height, now a warm grey shade with darker text. The brand is 13px bold with 0.14em tracking.
-- Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px.
+- Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px. An add-on shares the field's darker top edge, and on a touch screen grows to 40px wide so it stays square beside the 40px field.
+- **Breaking:** the eight shadow tokens (every `--bv-shadow-*` but `--bv-shadow-rgb`) are worked out on every element instead of once on the root, which is what lets `--bv-lift` and `--bv-shadow-rgb` work on part of a page. To replace one, set it on the control's own class, or on `*`; set on `:root` alone it no longer reaches the controls.
 - Progress tracks are round-ended and sunk; bars are flat with a lighter start, in place of the gloss.
 - Transitions: a press takes 80ms and a change of state 150ms, eased.
 
