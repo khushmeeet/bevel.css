@@ -46,7 +46,7 @@
 
       <h3>Added</h3>
       <ul data-list>
-        <li><code>--bv-lift</code> scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength.</li>
+        <li><code>--bv-lift</code> scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength. Set it on <code>:root</code> for the whole page, or on any element, such as a sidebar or one button, for the shadows inside it; <code>--bv-shadow-rgb</code> works the same way.</li>
         <li>Tokens: <code>--bv-color-text-soft</code> (the lead and hero text), <code>--bv-color-field-border</code> (field, add-on and empty-well edges), <code>--bv-color-button-top</code>, <code>--bv-color-primary-top</code> and <code>--bv-color-danger-top</code> (the top of each button face), <code>--bv-shadow-rgb</code> (the warm brown shadows are drawn in) and <code>--bv-shadow-pressed-accent</code>.</li>
         <li>On a touch screen (<code>pointer: coarse</code>), buttons and single-line fields grow to 40px.</li>
       </ul>
@@ -56,10 +56,11 @@
         <li><strong>Breaking:</strong> the palette is warm greys: text #26221D, muted #726B61, the page #FFFFFF, wells and the hero #F7F3ED, hairlines #ECE7DE. The one blue is #1A5AE0 for links, primary buttons and focus; danger is #B5301E. Every text pair still reaches 4.5:1, in light and dark. Dark mode takes the same warm cast.</li>
         <li><strong>Breaking:</strong> type is the system&rsquo;s own interface font (<code>system-ui</code>) in place of Helvetica Neue, still 14px on a 20px line. <code>h1</code> is 28px, an <code>h2</code> section label 11px and muted, the lead and hero text 15px on a 24px line, stat figures 28px.</li>
         <li><strong>Breaking:</strong> radii are 5px, 7px and 9px, up from 3px, 4px and 6px; badges are fully round.</li>
-        <li>Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised the same way.</li>
+        <li>Depth means you can press it. Buttons have a face that runs from a white top down to the fill, a white line along the top inside edge and a 1px warm shadow, with no gloss; hover darkens the bottom of the face over 150ms, and pressing flattens it, sinks it and moves it down 1px. Button text is 13px semibold. Pagination links are raised, hovered and pressed the same way.</li>
         <li>Content is flat, drawn with hairlines only: wells, alerts, labels, badges and the hero unit lose their shadows and emboss, and the hero unit gains a hairline edge. Tables lose row hover; <code>.table-striped</code> keeps a faint warm band. The <code>hr</code> is a single hairline.</li>
         <li><strong>Breaking:</strong> the navbar is a light warm bar, #F7F3EC to #EFEAE1, a step darker than the page, with a hairline under it, in place of the graphite bar. Links are 13px muted; the current one still sinks into the bar as a tab its full height, now a warm grey shade with darker text. The brand is 13px bold with 0.14em tracking.</li>
-        <li>Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px.</li>
+        <li>Fields are sunk, with a #D6CFC3 edge and a darker #C2BAAC top, and a 7px radius. A focused field shows the same 2px blue ring as everything else, 1px out, in place of a blue border and a glow; red in an error state. Every focus ring now sits 1px out instead of 2px. An add-on shares the field&rsquo;s darker top edge, and on a touch screen grows to 40px wide so it stays square beside the 40px field.</li>
+        <li><strong>Breaking:</strong> the <code>--bv-shadow-*</code> tokens are worked out on every element instead of once on the root, which is what lets <code>--bv-lift</code> and <code>--bv-shadow-rgb</code> work on part of a page. To replace one, set it on the control&rsquo;s own class, or on <code>*</code>; set on <code>:root</code> alone it no longer reaches the controls.</li>
         <li>Progress tracks are round-ended and sunk; bars are flat with a lighter start, in place of the gloss.</li>
         <li>Transitions: a press takes 80ms and a change of state 150ms, eased.</li>
       </ul>

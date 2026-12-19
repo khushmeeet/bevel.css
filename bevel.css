@@ -170,23 +170,12 @@
     --bv-radius-lg: 9px;
     --bv-radius-pill: 999px;
 
-    /* Depth means you can press it. Controls are raised: a white line
-       along the top inside edge and a 1px shadow under them. Fields and
-       tracks are sunk: a shade along their top inside edge. Pressed
-       controls sink further. Content (tables, alerts, labels, wells, the
-       hero) is flat, drawn with hairlines only. The shadows are a warm
-       brown, not grey, and --bv-lift scales them: 0 flat, 1 as designed,
-       2 heavier. */
+    /* Depth: the warm brown the shadows are drawn in, and how strong
+       resting shadows are: 0 flat, 1 as designed, 2 heavier. Both can be
+       set on any element, not only here; the shadows themselves are under
+       Shadows below. */
     --bv-lift: 1;
     --bv-shadow-rgb: 80, 55, 20;
-    --bv-shadow-button: inset 0 1px 0 #FFFFFF, 0 1px 1px rgba(var(--bv-shadow-rgb), calc(0.08 * var(--bv-lift)));
-    --bv-shadow-button-accent: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 1px rgba(var(--bv-shadow-rgb), calc(0.14 * var(--bv-lift)));
-    --bv-shadow-pressed: inset 0 1px 2px rgba(var(--bv-shadow-rgb), 0.14);
-    --bv-shadow-pressed-accent: inset 0 1px 3px rgba(var(--bv-shadow-rgb), 0.25);
-    --bv-shadow-field: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
-    --bv-shadow-track: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
-    --bv-shadow-navbar: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #DDD5C8, 0 1px 4px rgba(var(--bv-shadow-rgb), calc(0.14 * var(--bv-lift)));
-    --bv-shadow-navbar-current: inset 0 2px 3px rgba(var(--bv-shadow-rgb), 0.1);
 
     /* Motion: a press takes 80ms, a change of state 150ms. */
     --bv-duration-fast: 80ms;
@@ -272,15 +261,6 @@
       --bv-color-error: #F4A59C;
       --bv-color-error-border: #E0645A;
       --bv-color-code-bg: #2A2622;
-
-      --bv-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, calc(0.4 * var(--bv-lift)));
-      --bv-shadow-button-accent: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 1px rgba(0, 0, 0, calc(0.5 * var(--bv-lift)));
-      --bv-shadow-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.45);
-      --bv-shadow-pressed-accent: inset 0 1px 3px rgba(0, 0, 0, 0.5);
-      --bv-shadow-field: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
-      --bv-shadow-track: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
-      --bv-shadow-navbar: 0 1px 0 #34302A, 0 1px 4px rgba(0, 0, 0, calc(0.45 * var(--bv-lift)));
-      --bv-shadow-navbar-current: inset 0 2px 4px rgba(0, 0, 0, 0.3);
     }
   }
 
@@ -358,7 +338,44 @@
     --bv-color-error: #F4A59C;
     --bv-color-error-border: #E0645A;
     --bv-color-code-bg: #2A2622;
+  }
 
+  /* Shadows. Depth means you can press it. Controls are raised: a white
+     line along the top inside edge and a 1px shadow under them. Fields and
+     tracks are sunk: a shade along their top inside edge. Pressed controls
+     sink further. Content (tables, alerts, labels, wells, the hero) is
+     flat, drawn with hairlines only.
+
+     These are worked out on every element rather than once on the root,
+     so --bv-lift or --bv-shadow-rgb set on a sidebar or a single button
+     reaches the shadows inside it. The flip side: to replace one of these
+     tokens, set it on the control's own class, or on *, not on :root. The
+     dark pair must stay the same, as with the colors. */
+  :where(*) {
+    --bv-shadow-button: inset 0 1px 0 #FFFFFF, 0 1px 1px rgba(var(--bv-shadow-rgb), calc(0.08 * var(--bv-lift)));
+    --bv-shadow-button-accent: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 1px rgba(var(--bv-shadow-rgb), calc(0.14 * var(--bv-lift)));
+    --bv-shadow-pressed: inset 0 1px 2px rgba(var(--bv-shadow-rgb), 0.14);
+    --bv-shadow-pressed-accent: inset 0 1px 3px rgba(var(--bv-shadow-rgb), 0.25);
+    --bv-shadow-field: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
+    --bv-shadow-track: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
+    --bv-shadow-navbar: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #DDD5C8, 0 1px 4px rgba(var(--bv-shadow-rgb), calc(0.14 * var(--bv-lift)));
+    --bv-shadow-navbar-current: inset 0 2px 3px rgba(var(--bv-shadow-rgb), 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      --bv-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, calc(0.4 * var(--bv-lift)));
+      --bv-shadow-button-accent: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 1px rgba(0, 0, 0, calc(0.5 * var(--bv-lift)));
+      --bv-shadow-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      --bv-shadow-pressed-accent: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+      --bv-shadow-field: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
+      --bv-shadow-track: inset 0 1px 2px rgba(0, 0, 0, calc(0.35 * var(--bv-lift)));
+      --bv-shadow-navbar: 0 1px 0 #34302A, 0 1px 4px rgba(0, 0, 0, calc(0.45 * var(--bv-lift)));
+      --bv-shadow-navbar-current: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  :where(:root[data-theme="dark"], :root[data-theme="dark"] *) {
     --bv-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 1px rgba(0, 0, 0, calc(0.4 * var(--bv-lift)));
     --bv-shadow-button-accent: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 1px rgba(0, 0, 0, calc(0.5 * var(--bv-lift)));
     --bv-shadow-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.45);
@@ -1014,7 +1031,10 @@
 @layer bevel.components {
   /* The face runs from a lighter top down to the fill, under a white
      line along its top edge: lit from above, and the one thing on the page
-     that is raised, because you can press it. 30px tall. */
+     that is raised, because you can press it. 30px tall. The top color
+     fades to transparent over the fill rather than to the fill itself:
+     it looks the same, and hover can then change the fill, a color that
+     eases over 150ms, where a gradient can only swap at once. */
   .btn {
     --bv-btn-color: var(--bv-color-text);
     --bv-btn-top: var(--bv-color-button-top);
@@ -1045,21 +1065,22 @@
     vertical-align: middle;
     cursor: pointer;
     background-color: var(--bv-btn-bg);
-    background-image: linear-gradient(var(--bv-btn-top), var(--bv-btn-bg));
+    background-image: linear-gradient(var(--bv-btn-top), transparent);
     border: 1px solid var(--bv-btn-border);
     border-block-end-color: color-mix(in srgb, var(--bv-btn-border), #000000 10%);
     border-radius: var(--bv-btn-radius);
     box-shadow: var(--bv-btn-shadow);
     transition:
       transform var(--bv-duration-fast) var(--bv-ease),
-      box-shadow var(--bv-duration-fast) var(--bv-ease);
+      box-shadow var(--bv-duration-fast) var(--bv-ease),
+      background-color var(--bv-duration) var(--bv-ease);
   }
 
   /* The bottom of the face darkens. Pointers that hover only: on touch it
      would stick after a tap. */
   @media (hover: hover) {
     .btn:hover {
-      background-image: linear-gradient(var(--bv-btn-top), var(--bv-btn-bg-hover));
+      background-color: var(--bv-btn-bg-hover);
     }
   }
 
@@ -1072,8 +1093,10 @@
     box-shadow: var(--bv-btn-shadow-pressed);
   }
 
+  /* A press is quicker than a change of state. */
   .btn:active {
     transform: translateY(1px);
+    transition-duration: var(--bv-duration-fast);
   }
 
   /* Forced colors drop the shadow and the fill, so a pressed or latched
@@ -1089,7 +1112,7 @@
   .btn:is(:disabled, .disabled, [aria-disabled="true"]) {
     cursor: not-allowed;
     background-color: var(--bv-btn-bg);
-    background-image: linear-gradient(var(--bv-btn-top), var(--bv-btn-bg));
+    background-image: linear-gradient(var(--bv-btn-top), transparent);
     box-shadow: none;
     opacity: 0.5;
     transform: none;
@@ -1217,9 +1240,10 @@
     z-index: 1;
   }
 
-  /* Square at least, as tall as the field. */
-  /* Its content is centered, so it stays level with the field's text
-     when a touch screen makes the field 40px tall. */
+  /* Square at least, as tall as the field, with the same darker top
+     edge, so the line along the top doesn't change shade where they meet.
+     Its content is centered, so it stays level with the field's text when
+     a touch screen makes the field 40px tall. */
   .add-on {
     display: flex;
     flex-shrink: 0;
@@ -1234,7 +1258,16 @@
     white-space: nowrap;
     background-color: var(--bv-color-surface-alt);
     border: 1px solid var(--bv-color-field-border);
+    border-block-start-color: var(--bv-color-border-strong);
     border-radius: var(--bv-radius);
+  }
+
+  /* On a touch screen the field grows to 40px, so the add-on grows as wide
+     to stay square. */
+  @media (pointer: coarse) {
+    .add-on {
+      min-width: 2.5rem;
+    }
   }
 
   /* One line between the add-on and the field: the add-on gives up its
@@ -1643,9 +1676,13 @@
     text-decoration: none;
     white-space: nowrap;
     background-color: var(--bv-color-button);
-    background-image: linear-gradient(var(--bv-color-button-top), var(--bv-color-button));
+    background-image: linear-gradient(var(--bv-color-button-top), transparent);
     border: 1px solid var(--bv-color-button-border);
     box-shadow: var(--bv-shadow-button);
+    transition:
+      transform var(--bv-duration-fast) var(--bv-ease),
+      box-shadow var(--bv-duration-fast) var(--bv-ease),
+      background-color var(--bv-duration) var(--bv-ease);
   }
 
   .pagination :where(li:first-child) > :where(a, span) {
@@ -1660,14 +1697,17 @@
 
   @media (hover: hover) {
     .pagination :where(li > a:hover) {
-      background-image: linear-gradient(var(--bv-color-button-top), var(--bv-color-button-hover));
+      background-color: var(--bv-color-button-hover);
     }
   }
 
+  /* Pressed, as a button is: flat, sunk and down 1px. */
   .pagination :where(li > a:active) {
     background-color: var(--bv-color-button-active);
     background-image: none;
     box-shadow: var(--bv-shadow-pressed);
+    transform: translateY(1px);
+    transition-duration: var(--bv-duration-fast);
   }
 
   /* Over its neighbours, and over the current page, so the whole ring
@@ -1685,6 +1725,7 @@
     background-color: var(--bv-color-surface);
     background-image: none;
     box-shadow: none;
+    transform: none;
   }
 
   /* The current page is filled with the blue and sunk in, so it doesn't
@@ -1699,6 +1740,7 @@
     background-image: none;
     border-color: var(--bv-color-primary-active);
     box-shadow: var(--bv-shadow-pressed-accent);
+    transform: none;
   }
 
   /* Forced colors drop the fill, so the current page takes the system's

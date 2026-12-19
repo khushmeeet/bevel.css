@@ -166,14 +166,15 @@
       </ul>
       <h2>Depth</h2>
       <p>Depth means you can press it. Buttons and pagination links are raised: a white line along their top inside edge and a 1px shadow under them. Fields, progress tracks and the current navbar link are sunk. Pressed controls sink further and move down 1px. Content &mdash; tables, alerts, labels, wells, the hero unit &mdash; is flat, drawn with hairlines only. Dark mode has deeper shadows.</p>
+      <p>The shadow tokens are worked out on every element, so <code>--bv-lift</code> and <code>--bv-shadow-rgb</code> can be set on part of a page. To replace a <code>--bv-shadow-</code> token, set it on the control&rsquo;s own class, or on <code>*</code>, rather than on <code>:root</code>.</p>
       <div class="table-scroll" role="region" aria-label="Depth tokens" tabindex="0">
       <table class="table table-condensed" id="depth-tokens">
         <thead>
           <tr><th>Token</th><th>Used on</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>--bv-lift</code></td><td>Scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength</td></tr>
-          <tr><td><code>--bv-shadow-rgb</code></td><td>The warm brown the light-mode shadows are drawn in, as an <code>r, g, b</code> triple</td></tr>
+          <tr><td><code>--bv-lift</code></td><td>Scales every resting shadow: 0 is flat, 1 as designed, 2 heavier. Pressed shadows keep their strength. Set it on <code>:root</code> or on any element, for the shadows inside it</td></tr>
+          <tr><td><code>--bv-shadow-rgb</code></td><td>The warm brown the light-mode shadows are drawn in, as an <code>r, g, b</code> triple. Like <code>--bv-lift</code>, it works on any element</td></tr>
           <tr><td><code>--bv-shadow-button</code></td><td>Default buttons and pagination links at rest: a white line along the top inside edge and a 1px shadow under</td></tr>
           <tr><td><code>--bv-shadow-button-accent</code></td><td>Primary and danger buttons at rest</td></tr>
           <tr><td><code>--bv-shadow-pressed</code></td><td>Pressed and latched default buttons and pagination links</td></tr>

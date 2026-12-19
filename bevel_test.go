@@ -91,7 +91,7 @@ func TestCoverage(t *testing.T) {
 }
 
 // data-theme="dark" forces the same dark values the system setting brings
-// in, so the two copies of the dark tokens can't drift apart.
+// in, so the two copies of each set of dark tokens can't drift apart.
 func TestForcedDark(t *testing.T) {
 	css := read(t, "bevel.css")
 	block := func(selector string) []string {
@@ -109,13 +109,24 @@ func TestForcedDark(t *testing.T) {
 		}
 		return lines
 	}
-	system := block(`:where(:root:not([data-theme="light"]))`)
-	forced := block(`:where(:root[data-theme="dark"])`)
-	if len(system) < 50 {
-		t.Fatalf("the system dark block has only %d declarations", len(system))
+	pairs := []struct {
+		what, system, forced string
+		min                  int
+	}{
+		{"colors", `:where(:root:not([data-theme="light"]))`, `:where(:root[data-theme="dark"])`, 50},
+		// The shadows are worked out on every element, so they have a pair
+		// of their own.
+		{"shadows", `:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *)`, `:where(:root[data-theme="dark"], :root[data-theme="dark"] *)`, 8},
 	}
-	if !slices.Equal(system, forced) {
-		t.Errorf("the data-theme=\"dark\" block differs from the prefers-color-scheme: dark block")
+	for _, pair := range pairs {
+		system := block(pair.system)
+		forced := block(pair.forced)
+		if len(system) < pair.min {
+			t.Fatalf("the system dark %s block has only %d declarations", pair.what, len(system))
+		}
+		if !slices.Equal(system, forced) {
+			t.Errorf("the data-theme=\"dark\" %s block differs from the prefers-color-scheme: dark one", pair.what)
+		}
 	}
 }
 
