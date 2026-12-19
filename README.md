@@ -30,6 +30,7 @@ Needs Node and Go.
 ```sh
 make test              # every gate: lint, size, tokens, coverage, visual, accessibility
 make update-snapshots  # after reviewing a visual diff; commit baselines with the CSS change
+make update-snapshots-linux  # the same for the Linux baselines CI checks (needs Docker)
 make release           # runs the gates, then writes dist/bevel-<version>.css
 ```
 
@@ -39,6 +40,6 @@ make release           # runs the gates, then writes dist/bevel-<version>.css
 | Size, tokens, coverage, releases | `bevel_test.go` |
 | Visual, accessibility | `tests/`, `playwright.config.js` |
 
-Visual baselines live in `tests/__screenshots__/<platform>/`, so each OS keeps its own.
+Visual baselines live in `tests/__screenshots__/<platform>/`, so each OS keeps its own. CI (`.github/workflows/ci.yml`) runs every gate on each push and pull request, with the browser tests in the Playwright image on arm64 Linux, so a visual change needs both the macOS and the Linux baselines updated. A push to `main` that passes is deployed to bevel.khush.sh.
 
 A component is styled inside an app first and promoted here when a second app needs it: add it to the spec and to `site/reference.html` with every state, build it in `bevel.components` using `--bv-` variables only, pass every gate, then add a changelog entry to `CHANGELOG.md` and `site/changelog.html` and bump the minor version.

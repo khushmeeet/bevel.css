@@ -4,7 +4,7 @@
 
 VERSION := $(shell sed -n 's/^\#\# \[\([0-9][0-9.]*\)\].*/\1/p' CHANGELOG.md | head -n 1)
 
-.PHONY: test lint test-go test-browser update-snapshots release site deploy clean
+.PHONY: test lint test-go test-browser update-snapshots test-browser-linux update-snapshots-linux release site deploy clean
 
 test: lint test-go test-browser
 
@@ -28,6 +28,19 @@ test-browser: node_modules
 # Review the diffs first, then commit the new baselines with the CSS change.
 update-snapshots: node_modules
 	npx playwright test --update-snapshots
+
+# CI runs the browser tests on arm64 Linux, in the Playwright image below, so it
+# needs its own baselines. This makes them in the same image (Docker needed).
+# Keep the tag in step with @playwright/test in package.json.
+PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.64.0-noble
+DOCKER_PLAYWRIGHT := docker run --rm --platform linux/arm64 --ipc=host \
+	-v "$(CURDIR)":/work -v /work/node_modules -w /work $(PLAYWRIGHT_IMAGE)
+
+test-browser-linux:
+	$(DOCKER_PLAYWRIGHT) sh -c "npm ci && npx playwright test"
+
+update-snapshots-linux:
+	$(DOCKER_PLAYWRIGHT) sh -c "npm ci && npx playwright test --update-snapshots"
 
 release: test
 	@test -n "$(VERSION)" || { echo "No version found in CHANGELOG.md"; exit 1; }
