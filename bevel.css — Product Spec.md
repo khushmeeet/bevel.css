@@ -172,13 +172,13 @@ White text on a colored button is measured from the tops of the letters, about a
 
 | Token | Light | Dark | Used for | Contrast, light / dark |
 | --- | --- | --- | --- | --- |
-| `--bv-color-navbar-top` | #FFFFFF | #27231F | Top of the bar's gradient |  |
-| `--bv-color-navbar` | #FAF8F4 | #1F1C19 | Bottom of the gradient; flat fallback |  |
-| `--bv-color-navbar-current` | #EBE5DB | #161411 | The current link's sunken tab |  |
-| `--bv-color-navbar-link` | #726B61 | #A39B8E | Links | 5.1:1 / 5.9:1 at the bar's midpoint |
-| `--bv-color-navbar-link-active` | #26221D | #ECE6DC | Hovered and current links | 12.6:1 / 14.8:1 on the tab |
-| `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.5:1 / 7.1:1 against the bar |
-| `--bv-color-brand` | #26221D | #ECE6DC | Brand | 15.3:1 / 13.2:1 |
+| `--bv-color-navbar-top` | #F7F3EC | #27231F | Top of the bar's gradient |  |
+| `--bv-color-navbar` | #EFEAE1 | #1F1C19 | Bottom of the gradient; flat fallback |  |
+| `--bv-color-navbar-current` | #E2DBCF | #161411 | The current link's sunken tab |  |
+| `--bv-color-navbar-link` | #6E675D | #A39B8E | Links | 4.8:1 / 5.9:1 at the bar's midpoint; 4.7:1 light at its bottom |
+| `--bv-color-navbar-link-active` | #26221D | #ECE6DC | Hovered and current links | 11.5:1 / 14.8:1 on the tab |
+| `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.1:1 / 7.1:1 against the bar |
+| `--bv-color-brand` | #26221D | #ECE6DC | Brand | 13.7:1 / 13.2:1 |
 
 ### Labels and badges
 
@@ -320,7 +320,7 @@ Raised controls have a white line along their top inside edge and a 1px shadow u
 | `--bv-shadow-pressed-accent` | inset 0 1px 3px rgba(80,55,20,.25) | Pressed primary and danger buttons; the current page in pagination |
 | `--bv-shadow-field` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Text fields, selects, textareas |
 | `--bv-shadow-track` | inset 0 1px 2px rgba(80,55,20,.07 × lift) | Progress track |
-| `--bv-shadow-navbar` | 0 1px 0 #E6E0D6 | The hairline under the navbar, a shadow so the bar stays 40px |
+| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #DDD5C8 | A highlight along the navbar's top and the hairline under it, shadows so the bar stays 40px |
 | `--bv-shadow-navbar-current` | inset 0 2px 4px rgba(80,55,20,.2) | The current navbar link's sunken tab; dark: inset 0 2px 6px rgba(0,0,0,.5) |
 
 - A button's face is a gradient from its `-top` color to its fill, under its own shadow. Hover changes the bottom color; pressing drops the gradient for the flat `-active` fill, swaps in the pressed shadow and moves the button down 1px.
@@ -387,7 +387,7 @@ Each v0.1 component is specified by its markup, its exact measurements and every
 
 ### Navbar
 
-A light bar across the top: 40px tall, white at the top, with a hairline under it; links on the left, the brand on the right. Put the brand before the links to move it to the left, and add `.nav-end` to push a group of links to the right. Add `.navbar-sticky` to keep it at the top while the page scrolls.
+A light warm bar across the top: 40px tall, a step darker than the page, with a highlight along its top and a hairline under it; links on the left, the brand on the right. Put the brand before the links to move it to the left, and add `.nav-end` to push a group of links to the right. Add `.navbar-sticky` to keep it at the top while the page scrolls.
 
 ```html
 <a class="skip-link" href="#main">Skip to content</a>
@@ -408,7 +408,7 @@ A light bar across the top: 40px tall, white at the top, with a hairline under i
 
 | Part | Spec |
 | --- | --- |
-| Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a 1px hairline under it, drawn as a shadow so the bar stays 40px; no radius; full viewport width |
+| Bar (`.navbar-inner`) | Min-height 40px; `linear-gradient(--bv-color-navbar-top, --bv-color-navbar)` over `--bv-color-navbar`; `--bv-shadow-navbar`, a highlight along its top and a 1px hairline under it, drawn as shadows so the bar stays 40px; no radius; full viewport width |
 | Row (`.navbar .container`) | Flex, wraps, items stretch to full bar height |
 | Link (`.nav > a`) | 13px on an 18px line; padding 11px 10px, so it fills the 40px bar from top to bottom, as in 0.6.0; no radius; `--bv-color-navbar-link`; no underline; never wraps |
 | Link, hover | `--bv-color-navbar-link-active` over 150ms; background unchanged; only on pointers that hover |

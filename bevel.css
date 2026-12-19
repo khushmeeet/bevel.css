@@ -90,12 +90,13 @@
     --bv-color-button-border: #D6CFC3;
     --bv-color-focus: #1A5AE0;
 
-    /* Navbar: a light bar, white at the top, with a hairline under it.
+    /* Navbar: a light warm bar, a step darker than the page, with a
+       highlight along its top and a hairline under it.
        The current link sinks into it, as a pressed button does. */
-    --bv-color-navbar: #FAF8F4;
-    --bv-color-navbar-top: #FFFFFF;
-    --bv-color-navbar-current: #EBE5DB;
-    --bv-color-navbar-link: #726B61;
+    --bv-color-navbar: #EFEAE1;
+    --bv-color-navbar-top: #F7F3EC;
+    --bv-color-navbar-current: #E2DBCF;
+    --bv-color-navbar-link: #6E675D;
     --bv-color-navbar-link-active: #26221D;
     --bv-color-navbar-focus: #1A5AE0;
     --bv-color-brand: #26221D;
@@ -184,7 +185,7 @@
     --bv-shadow-pressed-accent: inset 0 1px 3px rgba(var(--bv-shadow-rgb), 0.25);
     --bv-shadow-field: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
     --bv-shadow-track: inset 0 1px 2px rgba(var(--bv-shadow-rgb), calc(0.07 * var(--bv-lift)));
-    --bv-shadow-navbar: 0 1px 0 #E6E0D6;
+    --bv-shadow-navbar: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 #DDD5C8;
     --bv-shadow-navbar-current: inset 0 2px 4px rgba(var(--bv-shadow-rgb), 0.2);
 
     /* Motion: a press takes 80ms, a change of state 150ms. */
@@ -858,8 +859,9 @@
     inset-inline-start: var(--bv-space-6);
   }
 
-  /* A light bar, white at the top, with a hairline under it. The line is
-     a shadow, not a border, so the bar stays 40px tall. */
+  /* A light warm bar, a step darker than the page, with a highlight along
+     its top and a hairline under it. Both lines are shadows, not borders,
+     so the bar stays 40px tall. */
   .navbar-inner {
     min-height: 2.5rem;
     background-color: var(--bv-color-navbar);
