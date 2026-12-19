@@ -1,5 +1,6 @@
-# `make test` runs every gate. `make release` runs them, then writes
-# dist/bevel-<version>.css with the version from the top of CHANGELOG.md.
+# `make test` runs every gate. `make release` runs them, then copies bevel.css
+# to dist/bevel-<version>.css with the version from the top of CHANGELOG.md.
+# bevel.css carries that version in its first line; the Go tests check it.
 # `make deploy` publishes the site to bevel.khush.sh.
 
 VERSION := $(shell sed -n 's/^\#\# \[\([0-9][0-9.]*\)\].*/\1/p' CHANGELOG.md | head -n 1)
@@ -17,7 +18,7 @@ node_modules: package.json package-lock.json
 lint: node_modules
 	npx stylelint bevel.css
 
-# Size, tokens and coverage.
+# Size, version, tokens, colours, assets, order, coverage and releases.
 test-go:
 	go test .
 
@@ -32,7 +33,7 @@ update-snapshots: node_modules
 release: test
 	@test -n "$(VERSION)" || { echo "No version found in CHANGELOG.md"; exit 1; }
 	mkdir -p dist
-	{ printf '/*! bevel.css %s */\n' "$(VERSION)"; cat bevel.css; } > dist/bevel-$(VERSION).css
+	cp bevel.css dist/bevel-$(VERSION).css
 	@echo "Wrote dist/bevel-$(VERSION).css"
 
 # The site as served: site/ at the root, with bevel.css and demo/ beside it.

@@ -1,89 +1,78 @@
 /* Page-only styles for the bevel.css docs: the reference, changelog and
-   source pages. Like 2.0's docs.css, none of this is part of the library.
-   The home page and the demo don't load it: they use bevel.css alone.
+   source pages. None of this is part of the library. The home page and the
+   demo don't load it: they use bevel.css alone.
 
    These styles use data attributes rather than classes, so the coverage
    gate stays exact: every class on these pages comes from bevel.css. */
 
-/* Reference: a grey box that shows where a layout column is. */
+/* Reference: a hairline box around an example, as the demo canvas has. */
 [data-demo] {
-  padding: 0.5625rem 0.75rem;
-  background-color: var(--bv-color-surface-alt);
-  border: 1px solid var(--bv-color-border);
-  border-radius: var(--bv-radius);
+  padding: var(--s6);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
 }
 
-[data-spaced] {
-  margin-block-end: var(--bv-space-5);
+/* Reference: a box that only shows where a layout region is. */
+[data-region] {
+  padding: var(--s3) var(--s4);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  border: 1px dashed var(--edge);
+  border-radius: var(--r);
 }
 
-[data-demo] > :last-child {
-  margin-block-end: 0;
-}
-
-/* Reference: a whole page shown inside this one, such as a confirmation
-   page. */
-[data-page] {
-  padding-inline: 1.25rem;
-  margin-block-end: var(--bv-space-5);
-  border: 1px solid var(--bv-color-border);
-  border-radius: var(--bv-radius);
-}
-
-/* Reference: token swatches and the monospace samples. */
-[data-chips] {
-  row-gap: var(--bv-space-3);
+/* Reference: token swatches. */
+[data-swatches] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--s4);
   padding: 0;
-  margin-block-end: var(--bv-space-5);
   list-style: none;
 }
 
-[data-chips] li {
+[data-swatches] li {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--s4);
   align-items: center;
   min-width: 0;
 }
 
-[data-chips] code {
+[data-swatches] code {
   overflow-wrap: anywhere;
-}
-
-[data-samples] td:last-child code {
-  white-space: nowrap;
 }
 
 [data-swatch] {
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: var(--bv-radius);
-  box-shadow: inset 0 0 0 1px var(--bv-color-border);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
 
-/* Changelog and source: bevel.css doesn't style lists yet, so give items
-   that run to several lines a paragraph's measure and space, and end the
-   list like a table. The 25px indent is 2.0's. */
+/* Changelog and source: lists that run to several lines get a paragraph's
+   measure and space. */
 [data-list] {
-  padding-inline-start: 1.5625rem;
-  margin-block-end: var(--bv-space-5);
+  padding-left: 20px;
 }
 
 [data-list] > li {
-  max-inline-size: 56ch;
+  max-width: 64ch;
 }
 
 [data-list] > li + li {
-  margin-block-start: var(--bv-space-3);
+  margin-top: var(--s3);
 }
 
-/* Source: the whole of bevel.css in a box framed like a pre, 32 lines tall. */
+/* Changelog: each release starts a section. */
+[data-release] {
+  margin-top: var(--s9);
+}
+
+/* Source: the whole of bevel.css in a framed box. */
 [data-source] {
   display: block;
-  inline-size: 100%;
-  block-size: 36rem;
-  margin-block-end: var(--bv-space-5);
-  background-color: var(--bv-color-surface);
-  border: 1px solid var(--bv-color-border);
-  border-radius: var(--bv-radius);
+  width: 100%;
+  height: 36rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
 }

@@ -5,43 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changelog · bevel.css</title>
   <link rel="stylesheet" href="../bevel.css">
-  <script src="../demo/theme.js"></script>
   <link rel="stylesheet" href="docs.css">
 </head>
-<body class="grid-paper">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="navbar navbar-sticky">
-    <div class="navbar-inner">
-      <div class="container">
-        <nav class="nav" aria-label="Main">
-          <a href="index.html">Overview</a>
-          <a href="reference.html">Reference</a>
-          <a href="changelog.html" aria-current="page">Changelog</a>
-          <a href="source.html">Source</a>
-          <span class="divider-vertical"></span>
-          <a href="../demo/index.html">Demo</a>
-        </nav>
-        <nav class="nav nav-end" aria-label="Preferences">
-          <button type="button" data-theme-toggle title="Switch to dark mode" hidden>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 10.1A6 6 0 0 1 5.9 2.5a6 6 0 1 0 7.6 7.6Z"/></svg>
-            <span class="visually-hidden">Switch to dark mode</span>
-          </button>
-        </nav>
-        <a class="brand" href="index.html">bevel.css</a>
-      </div>
-    </div>
+<body>
+  <header class="bar">
+    <nav class="wrap" aria-label="Main">
+      <a class="bar-name" href="index.html">bevel</a>
+      <a href="reference.html">Reference</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="source.html">Source</a>
+      <a href="../demo/index.html">Demo</a>
+    </nav>
   </header>
 
   <!-- Keep in step with CHANGELOG.md: the Go tests check that every release
        there has a section here, in the same order. -->
-  <main class="container" id="main">
+  <main class="wrap" id="main">
     <section class="section">
-      <div class="page-header">
-        <h1>Changelog</h1>
-      </div>
-      <p>Each release ships as <code>bevel-&lt;version&gt;.css</code>, with its files on <a href="https://github.com/khushmeeet/bevel.css/releases">GitHub</a>. Before 1.0, breaking changes ship in minor versions and are flagged here.</p>
+      <h1 class="display">Changelog</h1>
+      <p>Each release ships as <code>bevel-&lt;version&gt;.css</code>, with its files on <a href="https://github.com/khushmeeet/bevel.css/releases">GitHub</a>. Before 1.0, breaking changes ship in minor versions and are flagged here. Releases before 0.7.0 describe the old library, whose classes no longer exist.</p>
 
-      <h2 id="v0.6.0">0.6.0 <small><time datetime="2026-10-18">Oct 18, 2026</time></small></h2>
+      <h2 id="v0.7.0" data-release>0.7.0 <small><time datetime="2026-12-19">Dec 19, 2026</time></small></h2>
+      <p><strong>Breaking: a new library.</strong> bevel moves to a lean, warm-neutral look in which only interactive elements have depth, built to the new spec in <code>bevel.css — Product Spec.md</code>. Content sits flat on a white page; controls are bevelled; one blue marks the main action. Every class name, token and size is new, so an app upgrading from 0.6.0 must be rewritten against the <a href="reference.html">reference</a>. Each app keeps its own copy, so nothing changes until it does.</p>
+      <h3>Added</h3>
+      <ul data-list>
+        <li>Design tokens on <code>:root</code>, with short names and no prefix: surfaces, lines, text, action, status pairs, category dots, depth, type, sizing, spacing, radius and motion. Overriding <code>--accent</code>, <code>--accent-top</code> and <code>--accent-edge</code> rethemes every blue part, and <code>--lift</code> scales every resting shadow from 0 (flat) to 2 (heavy).</li>
+        <li>Components: <code>.bar</code> (navbar), <code>.btn</code> with <code>.btn-primary</code> and <code>.btn-icon</code>, <code>.field</code>, <code>.seg</code> and <code>.seg-btn</code>, a switch (<code>.row-btn</code>, <code>.track</code>, <code>.knob</code>), a checkbox (<code>.check-hit</code>, <code>.check</code>), <code>.side-btn</code>, <code>.row</code>, <code>table.list</code>, <code>.pill</code>, <code>.dot</code>, <code>.banner</code> with <code>.link-btn</code>, <code>.progress</code> and <code>.label</code>. States are <code>.on</code>, <code>.done</code>, <code>disabled</code> and the status classes <code>.ok</code>, <code>.warn</code>, <code>.bad</code> and <code>.neutral</code>.</li>
+        <li>Layout helpers: <code>.wrap</code>, <code>.stack</code>, <code>.cluster</code>, <code>.toolbar</code>, <code>.section</code>, <code>.shell</code> with <code>.side</code> and <code>.main</code>, <code>.scroll</code> and <code>.empty</code>. Parts that the demo needs: <code>.bar-name</code>, <code>.count</code>, <code>.row-text</code>, <code>.row-title</code>, <code>.meta</code>, <code>.lead</code> and <code>.display</code>.</li>
+        <li>Small rewards: a pressed button moves down 1px; a switch knob overshoots and settles; a ticked checkbox pops once; a progress bar eases forward. All three motions are off under <code>prefers-reduced-motion</code>.</li>
+        <li>On a touch screen (<code>pointer: coarse</code>), controls grow to 40px.</li>
+        <li><code>[hidden]</code> always hides, even on a component that sets <code>display</code>.</li>
+        <li>The demo is now Tasks, the app from the design canvas, built with bevel.css classes and inline SVG only.</li>
+      </ul>
+      <h3>Changed</h3>
+      <ul data-list>
+        <li><strong>Breaking:</strong> controls are 30px tall and text is 13&ndash;14px in the system font; rows are 36px.</li>
+        <li><strong>Breaking:</strong> cool greys are now warm greys, shadows are warm brown, and the blue is #1A5AE0.</li>
+        <li><strong>Breaking:</strong> the navbar is a light raised bar instead of a dark one.</li>
+        <li>The file is under 12 KB unminified and starts with its version, <code>/* bevel.css v0.7.0 */</code>, so a release is the file as it is.</li>
+      </ul>
+      <h3>Removed</h3>
+      <ul data-list>
+        <li><strong>Breaking:</strong> dark mode and <code>data-theme</code>, grid paper, the hero unit, alerts, labels and badges, pagination, wells, stats, input add-ons, the striped and bordered table variants, <code>.btn-small</code> and <code>.btn-large</code>, <code>.btn-danger</code>, <code>.btn-group</code> and <code>.btn-toolbar</code>, the <code>.row</code> column grid, <code>.visually-hidden</code>, and every <code>--bv-</code> token. Build these in an app if it needs them, or add them to the spec first.</li>
+        <li><strong>Breaking:</strong> cascade layers. bevel.css no longer uses <code>@layer</code>; its selectors stay at three classes or fewer, so an app&rsquo;s own CSS loaded after it wins on ordinary specificity.</li>
+        <li>The money demo and <code>GAPS.md</code>, which described the old library.</li>
+      </ul>
+
+      <h2 id="v0.6.0" data-release>0.6.0 <small><time datetime="2026-10-18">Oct 18, 2026</time></small></h2>
       <p>Dark mode is lighter, the navbar stands apart from the page in light and dark, and a page can pick its scheme.</p>
 
       <h3>Added</h3>
@@ -58,7 +68,7 @@
         <li>On a <code>.grid-paper</code> page, <code>.hero-unit-grid</code> drops its own grid, edge and shadow and sits on the page&rsquo;s grid paper, so its edge no longer shows where the two grids don&rsquo;t line up.</li>
       </ul>
 
-      <h2 id="v0.5.0">0.5.0 <small><time datetime="2026-10-18">Oct 18, 2026</time></small></h2>
+      <h2 id="v0.5.0" data-release>0.5.0 <small><time datetime="2026-10-18">Oct 18, 2026</time></small></h2>
       <p>Fixes for forced colors and three layout edge cases.</p>
 
       <h3>Changed</h3>
@@ -73,7 +83,7 @@
         <li>Checkboxes and radios in <code>.checkbox</code> and <code>.radio</code> are 13px in every browser, so they centre on the first line of text. Firefox drew them at 14px and WebKit at 12px, half a pixel off.</li>
       </ul>
 
-      <h2 id="v0.4.0">0.4.0 <small><time datetime="2026-10-16">Oct 16, 2026</time></small></h2>
+      <h2 id="v0.4.0" data-release>0.4.0 <small><time datetime="2026-10-16">Oct 16, 2026</time></small></h2>
       <p>Button hover is back to 0.2.0&rsquo;s strength.</p>
 
       <h3>Changed</h3>
@@ -81,7 +91,7 @@
         <li>Hovering a button slides its gloss up by half the button&rsquo;s height, as 0.2.0 did, so the light top leaves and the darker lower part fills the face. 0.3.0 only changed the fill under the gloss, which barely showed on a default button. The gloss is now drawn half again as tall as the button, with its stops at 2/3 scale, and <code>--bv-sheen</code> and <code>--bv-sheen-accent</code> changed to match; an app that overrides either needs the same. Primary and danger hover fills are a step lighter, #0A5EB5 and #B6322A, since the slide darkens them too; the default hover fill matches the rest fill in light, as 2.0&rsquo;s did, and is #30353B in dark.</li>
       </ul>
 
-      <h2 id="v0.3.0">0.3.0 <small><time datetime="2026-10-16">Oct 16, 2026</time></small></h2>
+      <h2 id="v0.3.0" data-release>0.3.0 <small><time datetime="2026-10-16">Oct 16, 2026</time></small></h2>
       <p>A new look on 2.0&rsquo;s frame: Helvetica Neue at 14px, neutral greys and one blue, controls still lit from above, and a dark mode. Class names and markup are unchanged, but every component looks different and most color and depth tokens are new or renamed, so check each app after upgrading. An app that overrides a removed token loses that override without warning.</p>
 
       <h3>Added</h3>
@@ -119,7 +129,7 @@
         <li>Right-aligned table cells (<code>.text-right</code>) don&rsquo;t wrap. On a narrow screen an amount such as &minus;$101.35 could break between its sign and its digits.</li>
       </ul>
 
-      <h2 id="v0.2.0">0.2.0 <small><time datetime="2026-10-11">Oct 11, 2026</time></small></h2>
+      <h2 id="v0.2.0" data-release>0.2.0 <small><time datetime="2026-10-11">Oct 11, 2026</time></small></h2>
       <p>Everything the money demo had to work around or would have been better with, apart from the file input.</p>
 
       <h3>Added</h3>
@@ -140,7 +150,7 @@
         <li><code>.row</code> ends with an 18px margin, and each column, and the last block in it, drops its own, so the space after a row is always 18px. Rows whose columns ended in text or a paragraph had 0 or 9px after them and now have 18px. On a narrow screen, stacked columns that ended in a table or form sit 18px closer together.</li>
       </ul>
 
-      <h2 id="v0.1.0">0.1.0 <small><time datetime="2026-10-11">Oct 11, 2026</time></small></h2>
+      <h2 id="v0.1.0" data-release>0.1.0 <small><time datetime="2026-10-11">Oct 11, 2026</time></small></h2>
       <p>First release: enough for a page, a nav, text, a form, a table and feedback.</p>
 
       <h3>Added</h3>
@@ -160,9 +170,9 @@
     </section>
   </main>
 
-  <footer class="container">
+  <footer class="wrap">
     <hr>
-    <p class="muted">bevel.css 0.6.0, MIT licensed. Styles after Bootstrap 2.0 by @mdo and @fat. Source on <a href="https://github.com/khushmeeet/bevel.css">GitHub</a>.</p>
+    <p class="meta">bevel.css 0.7.0 · MIT licensed · on <a href="https://github.com/khushmeeet/bevel.css">GitHub</a></p>
   </footer>
 </body>
 </html>

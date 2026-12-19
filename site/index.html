@@ -4,80 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bevel.css</title>
-  <meta name="description" content="A simple stylesheet that decorates your apps with a hint of nostalgia: Bootstrap 2.0's look, in one file built on CSS that will still work in ten years.">
+  <meta name="description" content="One plain stylesheet for small apps: lean, warm, and only the things you can touch have depth.">
   <!-- This page has no CSS of its own: every class on it comes from
        bevel.css. -->
   <link rel="stylesheet" href="../bevel.css">
-  <script src="../demo/theme.js"></script>
 </head>
-<body class="grid-paper">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="navbar navbar-sticky">
-    <div class="navbar-inner">
-      <div class="container">
-        <nav class="nav" aria-label="Main">
-          <a href="index.html" aria-current="page">Overview</a>
-          <a href="reference.html">Reference</a>
-          <a href="changelog.html">Changelog</a>
-          <a href="source.html">Source</a>
-          <span class="divider-vertical"></span>
-          <a href="../demo/index.html">Demo</a>
-        </nav>
-        <nav class="nav nav-end" aria-label="Preferences">
-          <button type="button" data-theme-toggle title="Switch to dark mode" hidden>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 10.1A6 6 0 0 1 5.9 2.5a6 6 0 1 0 7.6 7.6Z"/></svg>
-            <span class="visually-hidden">Switch to dark mode</span>
-          </button>
-        </nav>
-        <a class="brand" href="index.html">bevel.css</a>
-      </div>
-    </div>
+<body>
+  <header class="bar">
+    <nav class="wrap" aria-label="Main">
+      <a class="bar-name" href="index.html">bevel</a>
+      <a href="reference.html">Reference</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="source.html">Source</a>
+      <a href="../demo/index.html">Demo</a>
+    </nav>
   </header>
 
-  <main class="container" id="main">
+  <main class="wrap" id="main">
     <section class="section">
-      <div class="hero-unit hero-unit-grid">
-        <h1>bevel.css</h1>
-        <p>A stylesheet with a hint of nostalgia: Bootstrap 2.0&rsquo;s shaded buttons, dark top bar and sunken fields, built to last ten years.</p>
-        <p>
-          <a class="btn btn-primary btn-large" href="https://github.com/khushmeeet/bevel.css/releases/download/v0.6.0/bevel-0.6.0.css">Download bevel-0.6.0.css</a>
-          <a class="btn btn-large" href="reference.html">Read the reference</a>
-        </p>
+      <h1 class="display">Depth means you can touch it.</h1>
+      <p class="lead">bevel.css is one plain stylesheet for small server-rendered apps. Content lies flat on a white page with thin warm-grey rules. Controls are raised or sunken. One blue marks the action that matters.</p>
+      <div class="cluster">
+        <a class="btn btn-primary" href="https://github.com/khushmeeet/bevel.css/releases/download/v0.7.0/bevel-0.7.0.css">Download bevel-0.7.0.css</a>
+        <a class="btn" href="reference.html">Read the reference</a>
+        <a class="btn" href="../demo/index.html">Try the demo</a>
       </div>
+    </section>
 
-      <div class="row cols-3">
-        <div>
-          <h2>Who it&rsquo;s for</h2>
-          <p>Small server-rendered apps with little or no JavaScript: a dashboard, a tracker, a tool for one. Each app keeps its own copy and upgrades when it likes.</p>
-          <p>Not for old browsers, or for sites that want all of Bootstrap: there are no jQuery plugins, no 12-column grid and no Sass.</p>
-        </div>
-
-        <div>
-          <h2>Why bevel</h2>
-          <p><strong>Light from above.</strong> Glossy buttons, sunken fields, embossed text and grid paper, in Helvetica Neue.</p>
-          <p><strong>Light and dark.</strong> It follows the system&rsquo;s setting, or the one your app picks.</p>
-          <p><strong>Built to last.</strong> One plain file and no build step, on CSS every major browser has had for 30 months.</p>
-          <p><strong>Nothing else to load.</strong> Under 20 KB gzipped, with no web fonts, images or JavaScript.</p>
-          <p><strong>Your CSS wins.</strong> It all sits in <code>@layer bevel.*</code>.</p>
-          <p><strong>Today&rsquo;s contrast.</strong> WCAG 2.2 AA, with focus rings.</p>
-        </div>
-
-        <div>
-          <h2>Get started</h2>
-          <p>Copy <a href="https://github.com/khushmeeet/bevel.css/releases/download/v0.6.0/bevel-0.6.0.css">bevel-0.6.0.css</a> into your app&rsquo;s static folder and link it before your own stylesheet:</p>
-          <pre><code>&lt;link rel="stylesheet"
-      href="/static/bevel-0.6.0.css"&gt;
-&lt;link rel="stylesheet"
-      href="/static/app.css"&gt;</code></pre>
-          <p>Override any <code>--bv-</code> token in your own <code>:root</code>. Before 1.0, breaking changes are flagged in the <a href="changelog.html">changelog</a>.</p>
-        </div>
+    <section class="section">
+      <h2 class="label">Rules</h2>
+      <div class="stack">
+        <p><strong>Depth means interactive</strong><br><small>Gradients, bevels and shadows only on things you click, type into, toggle or drag. Raised means press it; sunken means fill it.</small></p>
+        <p><strong>Content lies flat</strong><br><small>Text, rows and tables sit on white with a hairline rule. No shadows, no hover lift.</small></p>
+        <p><strong>Colour is a signal</strong><br><small>Warm greys do the work. One blue for the main action, links, on states and focus; tints only for status.</small></p>
+        <p><strong>Lean, with small rewards</strong><br><small>30px controls, 36px rows. A 1px press, a switch that settles, a tick that pops.</small></p>
       </div>
+    </section>
+
+    <section class="section">
+      <h2 class="label">Get started</h2>
+      <p>Copy <a href="https://github.com/khushmeeet/bevel.css/releases/download/v0.7.0/bevel-0.7.0.css">bevel-0.7.0.css</a> into your app&rsquo;s static folder and link it before your own stylesheet. Each app keeps its own copy of one version.</p>
+      <pre tabindex="0"><code>&lt;link rel="stylesheet" href="/static/bevel-0.7.0.css"&gt;
+&lt;link rel="stylesheet" href="/static/app.css"&gt;</code></pre>
+      <p>Retheme by overriding <code>--accent</code>, <code>--accent-top</code> and <code>--accent-edge</code>, and set <code>--lift</code> from 0 (flat) to 2 (heavy). No web fonts, no images, no JavaScript, under 12 KB. Before 1.0, breaking changes are flagged in the <a href="changelog.html">changelog</a>.</p>
     </section>
   </main>
 
-  <footer class="container">
+  <footer class="wrap">
     <hr>
-    <p class="muted">After Bootstrap 2.0 by @mdo and @fat. MIT licensed, on <a href="https://github.com/khushmeeet/bevel.css">GitHub</a>.</p>
+    <p class="meta">bevel.css 0.7.0 · MIT licensed · on <a href="https://github.com/khushmeeet/bevel.css">GitHub</a></p>
   </footer>
 </body>
 </html>

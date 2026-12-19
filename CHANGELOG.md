@@ -2,6 +2,33 @@
 
 Each release ships as `bevel-<version>.css`. Before 1.0, breaking changes ship in minor versions and are flagged here.
 
+## [0.7.0] - 2026-12-19
+
+**Breaking: a new library.** bevel moves to a lean, warm-neutral look in which only interactive elements have depth, built to the new spec in `bevel.css — Product Spec.md`. Content sits flat on a white page; controls are bevelled; one blue marks the main action. Every class name, token and size is new, so an app upgrading from 0.6.0 must be rewritten against the [reference](site/reference.html). Each app keeps its own copy, so nothing changes until it does.
+
+### Added
+
+- Design tokens on `:root`, with short names and no prefix: surfaces, lines, text, action, status pairs, category dots, depth, type, sizing, spacing, radius and motion. Overriding `--accent`, `--accent-top` and `--accent-edge` rethemes every blue part, and `--lift` scales every resting shadow from 0 (flat) to 2 (heavy).
+- Components: `.bar` (navbar), `.btn` with `.btn-primary` and `.btn-icon`, `.field`, `.seg` and `.seg-btn`, a switch (`.row-btn`, `.track`, `.knob`), a checkbox (`.check-hit`, `.check`), `.side-btn`, `.row`, `table.list`, `.pill`, `.dot`, `.banner` with `.link-btn`, `.progress` and `.label`. States are `.on`, `.done`, `disabled` and the status classes `.ok`, `.warn`, `.bad` and `.neutral`.
+- Layout helpers: `.wrap`, `.stack`, `.cluster`, `.toolbar`, `.section`, `.shell` with `.side` and `.main`, `.scroll` and `.empty`. Parts that the demo needs: `.bar-name`, `.count`, `.row-text`, `.row-title`, `.meta`, `.lead` and `.display`.
+- Small rewards: a pressed button moves down 1px; a switch knob overshoots and settles; a ticked checkbox pops once; a progress bar eases forward. All three motions are off under `prefers-reduced-motion`.
+- On a touch screen (`pointer: coarse`), controls grow to 40px.
+- `[hidden]` always hides, even on a component that sets `display`.
+- The demo is now Tasks, the app from the design canvas, built with bevel.css classes and inline SVG only.
+
+### Changed
+
+- **Breaking:** controls are 30px tall and text is 13–14px in the system font; rows are 36px.
+- **Breaking:** cool greys are now warm greys, shadows are warm brown, and the blue is #1A5AE0.
+- **Breaking:** the navbar is a light raised bar instead of a dark one.
+- The file is under 12 KB unminified and starts with its version, `/* bevel.css v0.7.0 */`, so a release is the file as it is.
+
+### Removed
+
+- **Breaking:** dark mode and `data-theme`, grid paper, the hero unit, alerts, labels and badges, pagination, wells, stats, input add-ons, the striped and bordered table variants, `.btn-small` and `.btn-large`, `.btn-danger`, `.btn-group` and `.btn-toolbar`, the `.row` column grid, `.visually-hidden`, and every `--bv-` token. Build these in an app if it needs them, or add them to the spec first.
+- **Breaking:** cascade layers. bevel.css no longer uses `@layer`; its selectors stay at three classes or fewer, so an app's own CSS loaded after it wins on ordinary specificity.
+- The money demo and `GAPS.md`, which described the old library.
+
 ## [0.6.0] - 2026-10-18
 
 Dark mode is lighter, the navbar stands apart from the page in light and dark, and a page can pick its scheme.

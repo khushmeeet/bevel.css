@@ -1,11 +1,10 @@
-// Gates that read bevel.css and the docs pages directly: size, tokens,
-// coverage and releases. The lint, visual and accessibility gates live in Stylelint and
-// Playwright; `make test` runs them all.
+// Gates that read bevel.css and the docs pages directly: size, version,
+// tokens, colours, assets, ordering, coverage and releases. The lint, visual
+// and accessibility gates live in Stylelint and Playwright; `make test` runs
+// them all.
 package bevel
 
 import (
-	"bytes"
-	"compress/gzip"
 	"os"
 	"regexp"
 	"slices"
@@ -13,59 +12,134 @@ import (
 	"testing"
 )
 
-const maxGzipBytes = 20 * 1024
+// The spec's size budget: under 12 KB unminified.
+const maxBytes = 12 * 1024
+
+// Every token in the spec's Design tokens block. bevel.css may define more,
+// but never fewer.
+var specTokens = []string{
+	"--page", "--well", "--well-2", "--bar-top", "--bar-bottom",
+	"--rule", "--rule-soft", "--rule-bar", "--edge", "--edge-strong",
+	"--text", "--text-2", "--muted", "--faint",
+	"--accent", "--accent-top", "--accent-edge", "--accent-tint", "--accent-tint-edge",
+	"--ok-bg", "--ok", "--warn-bg", "--warn", "--bad-bg", "--bad", "--neutral-bg", "--neutral",
+	"--dot-coral", "--dot-sky", "--dot-sun", "--dot-lilac", "--dot-gray",
+	"--lift", "--shadow-rgb", "--raise", "--raise-accent", "--sink", "--press", "--press-accent",
+	"--font", "--mono", "--fs-label", "--fs-meta", "--fs-small", "--fs-body", "--fs-lead",
+	"--fs-title", "--fs-display", "--lh",
+	"--control-h", "--icon-btn", "--seg-h", "--nav-item-h", "--row-h", "--bar-h",
+	"--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8", "--s9", "--s10",
+	"--r", "--r-sm", "--r-seg", "--r-pill",
+	"--t-press", "--t-state", "--ease-settle",
+}
+
+// The spec's Ordering: tokens, base, layout helpers, components in the order
+// of the Components table, touch query, reduced-motion query. Each section
+// opens with one of these comments.
+var sections = []string{
+	"/* Base */", "/* Layout */",
+	"/* Navbar */", "/* Button */", "/* Text field */", "/* Segmented control */",
+	"/* Switch", "/* Checkbox", "/* Sidebar item */", "/* List row", "/* Table */",
+	"/* Status pill", "/* Category dot */", "/* Info banner */", "/* Progress",
+	"/* Section label */", "/* Touch */", "/* Reduced motion */",
+}
 
 var (
 	commentRE   = regexp.MustCompile(`(?s)/\*.*?\*/`)
 	attributeRE = regexp.MustCompile(`\[[^\]]*\]`)
 	classRE     = regexp.MustCompile(`\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)`)
-	tokenDefRE  = regexp.MustCompile(`(--bv-[a-z0-9-]+)\s*:`)
-	tokenUseRE  = regexp.MustCompile(`var\(\s*(--bv-[a-z0-9-]+)`)
+	tokenDefRE  = regexp.MustCompile(`(--[a-z0-9-]+)\s*:`)
+	tokenUseRE  = regexp.MustCompile(`var\(\s*(--[a-z0-9-]+)`)
+	hexRE       = regexp.MustCompile(`(#[0-9a-fA-F]{3,8})\b`)
 	htmlClassRE = regexp.MustCompile(`(?s)<[a-zA-Z][^>]*?\sclass\s*=\s*"([^"]*)"`)
+	versionRE   = regexp.MustCompile(`^/\* bevel\.css v(\d+\.\d+\.\d+) \*/\n`)
 
 	releaseRE      = regexp.MustCompile(`(?m)^## \[(\d+\.\d+\.\d+)\]`)
 	releaseIDRE    = regexp.MustCompile(`<h2 id="v(\d+\.\d+\.\d+)"`)
-	namedReleaseRE = regexp.MustCompile(`(?:bevel-|bevel\.css |download/v)(\d+\.\d+\.\d+)`)
+	namedReleaseRE = regexp.MustCompile(`(?:bevel-|bevel\.css v?|download/v)(\d+\.\d+\.\d+)`)
 )
 
-// The docs pages. Each may use only classes bevel.css defines: their
-// page-only styles, in site/docs.css, hang off data attributes instead.
-var pages = []string{"site/index.html", "site/reference.html", "site/changelog.html", "site/source.html"}
-
-// Pages may use these without bevel.css defining them.
-func allowedPageClass(class string) bool {
-	return strings.HasPrefix(class, "js-") // JavaScript hooks
+// The docs pages and the demo. Each may use only classes bevel.css defines:
+// the docs' page-only styles, in site/docs.css, hang off data attributes.
+var pages = []string{
+	"site/index.html", "site/reference.html", "site/changelog.html", "site/source.html",
+	"demo/index.html",
 }
 
 func TestSize(t *testing.T) {
 	css := read(t, "bevel.css")
+	t.Logf("bevel.css: %d bytes (limit %d)", len(css), maxBytes)
+	if len(css) >= maxBytes {
+		t.Errorf("bevel.css is %d bytes, over the %d byte budget", len(css), maxBytes)
+	}
+}
 
-	var buf bytes.Buffer
-	zw := gzip.NewWriter(&buf)
-	zw.Write([]byte(css))
-	zw.Close()
-
-	t.Logf("bevel.css: %d bytes, %d bytes gzipped (limit %d)", len(css), buf.Len(), maxGzipBytes)
-	if buf.Len() > maxGzipBytes {
-		t.Errorf("bevel.css is %d bytes gzipped, over the %d byte limit", buf.Len(), maxGzipBytes)
+// Line 1 names the version, and it is the newest release in CHANGELOG.md.
+func TestVersion(t *testing.T) {
+	m := versionRE.FindStringSubmatch(read(t, "bevel.css"))
+	if m == nil {
+		t.Fatal(`bevel.css must start with a "/* bevel.css vX.Y.Z */" line`)
+	}
+	releases := allMatches(releaseRE, read(t, "CHANGELOG.md"))
+	if len(releases) == 0 || m[1] != releases[0] {
+		t.Errorf("bevel.css says v%s; the newest release in CHANGELOG.md is %v", m[1], releases[:min(1, len(releases))])
 	}
 }
 
 func TestTokens(t *testing.T) {
-	css := commentRE.ReplaceAllString(read(t, "bevel.css"), "")
+	root, rest := splitRoot(t)
+	defined := matches(tokenDefRE, root)
+	used := matches(tokenUseRE, root+rest)
 
-	defined := matches(tokenDefRE, css)
-	used := matches(tokenUseRE, css)
-
-	for _, name := range used {
+	for _, name := range specTokens {
 		if !slices.Contains(defined, name) {
-			t.Errorf("%s is used but never defined", name)
+			t.Errorf("%s is in the spec but not defined on :root", name)
 		}
 	}
-	for _, name := range defined {
-		if !slices.Contains(used, name) {
-			t.Errorf("%s is defined but never used", name)
+	for _, name := range used {
+		if !slices.Contains(defined, name) {
+			t.Errorf("%s is used but never defined on :root", name)
 		}
+	}
+	if extra := matches(tokenDefRE, rest); len(extra) > 0 {
+		t.Errorf("tokens must be defined once, on :root; also defined elsewhere: %v", extra)
+	}
+}
+
+// No component uses a raw hex value except #fff in gradient stops and
+// highlights.
+func TestNoRawHex(t *testing.T) {
+	_, rest := splitRoot(t)
+	for _, hex := range allMatches(hexRE, rest) {
+		if strings.ToLower(hex) != "#fff" {
+			t.Errorf("raw colour %s outside :root; use a token", hex)
+		}
+	}
+}
+
+// No imports and no assets: no images, web fonts or icon fonts.
+func TestNoAssets(t *testing.T) {
+	css := commentRE.ReplaceAllString(read(t, "bevel.css"), "")
+	for _, banned := range []string{"@import", "url(", "@font-face", "@layer"} {
+		if strings.Contains(css, banned) {
+			t.Errorf("bevel.css contains %s", banned)
+		}
+	}
+}
+
+func TestOrder(t *testing.T) {
+	css := read(t, "bevel.css")
+	last := strings.Index(css, ":root {")
+	for _, section := range sections {
+		at := strings.Index(css, section)
+		if at < 0 {
+			t.Errorf("no %q section", section)
+			continue
+		}
+		if at < last {
+			t.Errorf("%q is out of order", section)
+		}
+		last = at
 	}
 }
 
@@ -83,39 +157,10 @@ func TestCoverage(t *testing.T) {
 	}
 	for _, page := range pages {
 		for _, class := range classesInHTML(read(t, page)) {
-			if !slices.Contains(cssClasses, class) && !allowedPageClass(class) {
+			if !slices.Contains(cssClasses, class) {
 				t.Errorf(".%s is used in %s but bevel.css doesn't define it", class, page)
 			}
 		}
-	}
-}
-
-// data-theme="dark" forces the same dark values the system setting brings
-// in, so the two copies of the dark tokens can't drift apart.
-func TestForcedDark(t *testing.T) {
-	css := read(t, "bevel.css")
-	block := func(selector string) []string {
-		start := strings.Index(css, selector+" {")
-		if start < 0 {
-			t.Fatalf("no %s block in bevel.css", selector)
-		}
-		body := css[start+len(selector)+2:]
-		body = body[:strings.Index(body, "}")]
-		var lines []string
-		for _, line := range strings.Split(body, "\n") {
-			if line = strings.TrimSpace(line); line != "" {
-				lines = append(lines, line)
-			}
-		}
-		return lines
-	}
-	system := block(`:where(:root:not([data-theme="light"]))`)
-	forced := block(`:where(:root[data-theme="dark"])`)
-	if len(system) < 50 {
-		t.Fatalf("the system dark block has only %d declarations", len(system))
-	}
-	if !slices.Equal(system, forced) {
-		t.Errorf("the data-theme=\"dark\" block differs from the prefers-color-scheme: dark block")
 	}
 }
 
@@ -141,6 +186,19 @@ func TestReleases(t *testing.T) {
 	}
 }
 
+// splitRoot returns the body of the :root block and everything after it,
+// both without comments.
+func splitRoot(t *testing.T) (root, rest string) {
+	t.Helper()
+	css := commentRE.ReplaceAllString(read(t, "bevel.css"), "")
+	start := strings.Index(css, ":root {")
+	if start < 0 {
+		t.Fatal("no :root block in bevel.css")
+	}
+	end := start + strings.Index(css[start:], "}")
+	return css[start:end], css[end+1:]
+}
+
 // classesInCSS returns every class named in a selector of a style rule.
 func classesInCSS(css string) []string {
 	var classes []string
@@ -152,23 +210,32 @@ func classesInCSS(css string) []string {
 }
 
 // selectors returns the selector list of every style rule, skipping at-rule
-// preludes such as "@layer bevel.base" and every declaration block. Style
-// rules hold only declarations: bevel.css doesn't use native nesting.
+// preludes such as "@media (pointer: coarse)" and every declaration block,
+// keyframe selectors included. bevel.css doesn't use native nesting.
 func selectors(css string) []string {
 	css = commentRE.ReplaceAllString(css, "")
 
 	var out []string
-	start := 0
+	start, inKeyframes := 0, false
 	for i := 0; i < len(css); i++ {
 		switch css[i] {
 		case '{':
 			prelude := strings.TrimSpace(css[start:i])
-			if !strings.HasPrefix(prelude, "@") {
-				out = append(out, prelude)
+			switch {
+			case strings.HasPrefix(prelude, "@keyframes"):
+				inKeyframes = true
+			case strings.HasPrefix(prelude, "@"):
+			default:
+				if !inKeyframes {
+					out = append(out, prelude)
+				}
 				i += strings.IndexByte(css[i:], '}')
 			}
 			start = i + 1
-		case '}', ';':
+		case '}':
+			inKeyframes = false
+			start = i + 1
+		case ';':
 			start = i + 1
 		}
 	}
