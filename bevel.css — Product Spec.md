@@ -180,6 +180,19 @@ White text on a colored button is measured from the tops of the letters, about a
 | `--bv-color-navbar-focus` | #1A5AE0 | #79A8F7 | Focus ring inside the bar | 5.1:1 / 7.1:1 against the bar |
 | `--bv-color-brand` | #26221D | #ECE6DC | Brand | 13.7:1 / 13.2:1 |
 
+**Kept for later: the sand bar.** A stronger light bar, two steps darker than the page, was the runner-up when the bar's tone was chosen. To try it, set these in light mode; dark mode is unchanged.
+
+| Token | Sand value | Contrast |
+| --- | --- | --- |
+| `--bv-color-navbar-top` | #EFE9DF |  |
+| `--bv-color-navbar` | #E4DDD0 |  |
+| `--bv-color-navbar-current` | #D6CDBF |  |
+| `--bv-color-navbar-link` | #665F55 | 4.7:1 at the bar's bottom |
+| `--bv-shadow-navbar` | inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 #D2C9BA |  |
+| Divider (`.divider-vertical` background) | #C9C0B1 |  |
+
+The current link's text, #26221D, is 10.0:1 on the sand tab.
+
 ### Labels and badges
 
 | Variant | Light background / text | Dark background / text | Text contrast, light / dark |
